@@ -1,0 +1,1213 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
+platform :ios, '11.0'
+
+abstract_target 'available_pods' do
+  
+  permissions_path = '../node_modules/react-native-permissions/ios'
+  rn_maps_path = '../node_modules/react-native-maps'
+   config = use_native_modules!
+   use_react_native!(:path => config["reactNativePath"])
+   pod 'react-native-google-maps', :path => rn_maps_path
+   pod 'react-native-restart', :path => '../node_modules/react-native-restart'
+   pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
+   pod 'Permission-LocationAlways', :path => "#{permissions_path}/LocationAlways"
+   pod 'Permission-LocationWhenInUse', :path => "#{permissions_path}/LocationWhenInUse"
+   pod 'react-native-contacts', :path => '../node_modules/react-native-contacts'
+
+##RoyoOrder Target
+target 'RoyoOrder' do
+  
+    
+ end
+
+#Runrun Target
+target 'Runrun' do
+  
+end
+
+# ##Tranzit Target
+target 'Tranzit' do
+  
+end
+
+
+##Hmoobhub Target
+target 'Hmoobhub' do
+  
+end
+
+##Capcorp Target
+target 'Capcorp' do
+  
+end
+
+##Masa Target
+target 'Masa' do
+  
+end
+
+##Yogo Food Target
+target 'Yogo Food' do
+  
+end
+
+##InstaMobile Target
+target 'InstaMobile' do
+  
+end
+
+ ##BottomsUp Target
+ target 'BottomsUp' do
+  
+ end
+
+##Spidbi Target
+target 'Spidbi' do
+  
+end
+
+
+##UFood Target
+target 'UFood' do
+  
+end
+
+##BLIP Target
+target 'BLIP' do
+  
+end
+
+#HelpNowRightNow Target
+target 'HelpNowRightNow' do
+  
+end
+
+#MartiniOnWheels Target
+target 'MartiniOnWheels' do
+  
+end
+
+#Cannabus Target
+target 'Cannabus' do
+  
+end
+
+#ClickEat Target
+target 'ClickEat' do
+  
+end
+
+#AfricanVillageMarket Target
+target 'AfricanVillageMarket' do
+  
+end
+
+#GovaChow Target
+target 'GovaChow' do
+  
+end
+
+#GajaMove Target
+target 'GajaMove' do
+  
+end
+
+#Bustan Target
+target 'BustanFakieh' do
+  
+end
+
+ 
+
+#Getme Target
+target 'Getme' do
+  
+end
+
+#Shariff Target
+target 'Shariff' do
+  
+end
+
+#Orbit Target
+target 'Orbit' do
+  
+end
+
+#Tasmeem Target
+target 'Tasmeem' do
+  
+end
+
+#Thehouse Target
+target 'TheHouse' do
+  
+end
+
+#LastMinuteDress Target
+target 'LastMinuteDress' do
+  
+end
+
+#Specialhalal Target
+target 'Specialhalal' do
+  
+end
+
+#Snabbhem Target
+target 'Snabbhem' do
+ 
+end
+
+#Rerak Target
+target 'Rerak' do
+  
+end
+
+#Yoho Target
+target 'Yoho' do
+  
+end
+
+#Glamsouq Target
+target 'Glamsouq' do
+  
+end
+
+#DoctaTransportation Target
+target 'DoctaTransportation' do
+  
+end
+
+#WashValley Target
+target 'WashValley' do
+  
+end
+
+#EquaMD Target
+target 'EquaMD' do
+  
+end
+
+#HelloDeliver Target
+target 'HelloDeliver' do
+  
+end
+
+#HoganChef Target
+target 'HoganChef' do
+  
+end
+
+#Servze Target
+target 'Servze' do
+  
+end
+
+#Travo Target
+target 'Travo' do
+  
+end
+
+#Cabdelivr Target
+target 'Cabdelivr' do
+  
+end
+
+#Drus Target
+target 'Drus' do
+  
+end
+
+#Yahu Target
+target 'Yahu' do
+  
+end
+
+# #ZuzuClean Target
+target 'ZuzuClean' do
+  
+end
+
+#TowTrek Target
+target 'TowTrek' do
+ 
+end
+
+#ArenaGrub Target
+target 'ArenaGrub' do
+ 
+end
+
+#Jet Target
+target 'Jet' do
+  
+end
+
+#Africanize Target
+target 'Africanize' do
+  
+end
+
+#Yummiidash Target
+target 'Yummiidash' do
+  
+end
+
+#Markita Target
+target 'Markita' do
+  
+end
+
+#SirVU Target
+target 'SirVU' do
+  
+end
+
+#Ublue Target
+target 'Ublue' do
+  
+end
+
+#MsTechy Target
+target 'MsTechy' do
+  
+end
+
+#Senshive Target
+target 'Senshive' do
+  
+end
+
+#Ridemate Target
+target 'Ridemate' do
+  
+end
+
+# Codiner Target
+target 'Codiner' do
+  
+end
+
+#Housekeeper4Hire Target
+target 'Housekeeper4Hire' do
+  
+end
+
+#HairstonExpress Target
+target 'HairstonExpress' do
+  
+end
+
+#DiamondDashers Target
+target 'DiamondDashers' do
+  
+end
+
+#DestinationOps Target
+target 'DestinationOps' do
+  
+end
+
+#CarHop Target
+target 'CarHop' do
+  
+end
+
+# Vici Target
+target 'Vici' do
+  
+end
+
+#LoopWhole Target
+target 'LoopWhole' do
+  
+end
+
+#YogoLift Target
+target 'YogoLift' do
+  
+end
+
+#Fleety Target
+target 'Fleety' do
+  
+end
+
+#FlyingHorse Target
+target 'FlyingHorse' do
+  
+end
+
+#Errand Target
+target 'Errand' do
+  
+end
+
+#PartnerProject Target
+target 'PartnerProject' do
+  
+end
+
+#Menus Target
+target 'Menus' do
+  
+end
+
+#DoorStep Target
+target 'DoorStep' do
+  
+end
+
+#SunshineRideshare Target
+target 'SunshineRideshare' do
+  
+end
+
+#Autotek Target
+target 'Autotek' do
+  
+end
+
+#WeGotit Target
+target 'WeGotit' do
+  
+end
+
+#Survuhs Target
+target 'Survuhs' do
+  
+end
+
+#IGoLux Target
+target 'IGoLux' do
+  
+end
+
+#Toda Target
+target 'Toda' do
+  
+end
+#YourLaundryApp Target
+target 'YourLaundryApp' do
+  
+end
+
+#MOBI Target
+target 'MOBI' do
+  
+end
+
+#HemptiFy Target
+target 'HemptiFy' do
+  
+end
+
+#Sharu Target
+target 'Sharu' do
+  
+end
+#SMCompany Target
+target 'SMCompany' do
+  
+end
+
+#Totum4U Target
+target 'Totum4U' do
+  
+end
+
+ #HMC Target
+ target 'HMC' do
+  
+ end
+
+#Groupy Target
+target 'Groupy' do
+  
+end
+
+#WeEat Target
+target 'WeEat' do
+  
+end
+
+#Gorillas Target
+target 'Gorillas' do
+  
+end
+#Baytukom Target
+target 'Baytukom' do
+  
+end
+#eBOYO Target
+target 'eBOYO' do
+  
+end
+
+#Carlito Target
+target 'Carlitoo' do
+  
+end
+
+#Share Target
+target 'Share' do
+  
+end
+
+#PickMeUp Target
+target 'PickMeUp' do
+  
+end
+
+#Vecto Target
+target 'Vecto' do
+  
+end
+
+# #Taquick Target
+target 'Taquick' do
+  
+end
+
+#Goody Target
+target 'Goody' do
+  
+end
+
+#Grub Target
+target 'Grub' do
+  
+end
+
+#Gusto Target
+target 'Gusto' do
+  
+end
+
+#Punnet Target
+target 'Punnet' do
+  
+end
+
+#Homeric Target
+target 'Homeric' do
+  
+end
+
+#Voltaic Target
+target 'Voltaic' do
+  
+end
+
+#Zest Target
+target 'Zest' do
+  
+end
+
+#Suel Target
+target 'Suel' do
+  
+end
+
+#Ace Target
+target 'Ace' do
+  
+end
+
+#Elixir Target
+target 'Elixir' do
+  
+end
+
+#GoKab Target
+target 'GoKab' do
+  
+end
+
+#Empire Target
+target 'Empire' do
+  
+end
+
+#ExpressDeliveryLLC Target
+target 'ExpressDeliveryLLC' do
+  
+end
+
+#BoozieDoozie Target
+target 'BoozieDoozie' do
+  
+end
+
+#ZestyClickz Target
+target 'ZestyClickz' do
+  
+end
+
+#BakeSale Target
+target 'BakeSale' do
+  
+end
+
+#ElCheRegio Target
+target 'ElCheRegio' do
+  
+end
+
+#Yaawi Target
+target 'Yaawi' do
+  
+end
+
+#Hosta Target
+target 'Hosta' do
+  
+end
+
+#Somame Target
+target 'Somame' do
+   
+end
+
+#Tranznet Target
+target 'Tranznet' do
+  
+end
+
+#GoodWheelz Target
+target 'GoodWheelz' do
+  
+end
+
+#Agrionline Target
+target 'Agrionline' do
+  
+end
+
+#Sambiga Target
+target 'Sambiga' do
+  
+end
+
+#QuickQuick Target
+target 'QuickQuick' do
+  
+end
+
+#CaribeClean Target
+target 'CaribeClean' do
+  
+end
+
+#Stonses Target
+target 'Stonses' do
+  
+end
+
+#AGBDeliveries Target
+target 'AGBDeliveries' do
+  
+end
+
+#TwoFinder Target
+target 'TwoFinder' do
+  
+end
+
+#Bookem Target
+target 'Bookem' do
+  
+end
+
+#Zip Target
+target 'Zip' do
+  
+end
+
+#RIDETCI Target
+target 'RIDETCI' do
+  
+end
+
+#Noki Target
+target 'Noki' do
+  
+end
+
+#SeaChangeVending Target
+target 'SeaChangeVending' do
+  
+end
+
+#RXNow Target
+target 'RXNow' do
+  
+end
+
+#OrderChekout Target
+target 'OrderChekout' do
+  
+end
+
+#Driveree Target
+target 'Driveree' do
+  
+end
+
+#Ored Target
+target 'Ored' do
+  
+end
+
+#MaxisDelivery Target
+target 'MaxisDelivery' do
+  
+end
+
+#Donepacked Target
+target 'Donepacked' do
+  
+end
+
+#CareWorks Target
+target 'CareWorks' do
+  
+end
+
+#ThubaeRides Target
+target 'ThubaeRides' do
+  
+end
+
+#PinkJet Target
+target 'PinkJet' do
+  
+end
+
+#MokabFix Target
+target 'MokabFix' do
+  
+end
+
+#BotsEats Target
+target 'BotsEats' do
+  
+end
+
+#Gumastas Target
+target 'Gumastas' do
+  
+end
+
+#Dishefs Target
+target 'Dishefs' do
+  
+end
+
+#Bilionza Target
+target 'Bilionza' do
+  
+end
+
+#DoleyPharmacy Target
+target 'DoleyPharmacy' do
+  
+end
+
+#Bezalio Target
+target 'Bezalio' do
+  
+end
+
+#YouChillax Target
+target 'YouChillax' do
+  
+end
+
+#InstaShop Target
+target 'InstaShop' do
+  
+end
+
+#ShooraFresh Target
+target 'ShooraFresh' do
+  
+end
+
+#Click2Deliver Target
+target 'Click2Deliver' do
+  
+end
+
+#TruckTireNow Target
+target 'TruckTireNow' do
+  
+end
+
+#Yeboy Target
+target 'Yeboy' do
+  
+end
+
+#MobosErrandsService Target
+target 'MobosErrandsService' do
+  
+end
+
+#Kel360 Target
+target 'Kel360' do
+  
+end
+
+#CabWay Target
+target 'CabWay' do
+  
+end
+
+#Tajammul Target
+target 'Tajammul' do
+  
+end
+
+#Carroai Target
+target 'Carroai' do
+  
+end
+
+#Ssuum Target
+target 'Ssuum' do
+  
+end
+
+#BlacNetwork Target
+target 'BlacNetwork' do
+  
+end
+
+#ThreadAgain Target
+target 'ThreadAgain' do
+  
+end
+
+#EzMobileFuel Target
+target 'EzMobileFuel' do
+  
+end
+
+#RunaRound Target
+target 'RunaRound' do
+  
+end
+
+#SwiftandValu Target
+target 'SwiftandValu' do
+  
+end
+
+#Trucxi Target
+target 'Trucxi' do
+  
+end
+
+#PaySic Target
+target 'PaySic' do
+  
+end
+
+#ChipeTaxi Target
+target 'ChipeTaxi' do
+  
+end
+
+#LaundryOrders Target
+target 'LaundryOrders' do
+  
+end
+
+#INeed Target
+target 'INeed' do
+  
+end
+
+#NaDelivery Target
+target 'NaDelivery' do
+  
+end
+
+#Marasym Target
+target 'Marasym' do
+  
+end
+
+#Silvestre Target
+target 'Silvestre' do
+  
+end
+
+#SamakeeMart Target
+target 'SamakeeMart' do
+  
+end
+
+#SeaEats Target
+target 'SeaEats' do
+  
+end
+
+#EnExt Target
+target 'EnExt' do
+  
+end
+
+#Hokitch Target
+target 'Hokitch' do
+  
+end
+
+#FoodNests Target
+target 'FoodNests' do
+ 
+ end
+
+#Sponge Target
+target 'Sponge' do
+  
+ end
+
+#Skidoo Target
+target 'Skidoo' do
+
+ end
+
+#GoMeat Target
+target 'GoMeat' do
+ 
+ end
+
+#ShopCentral Target
+target 'ShopCentral' do
+  
+end
+
+#ADMCourier Target
+target 'ADMCourier' do
+ 
+ end
+
+#KurbsideKings Target
+target 'KurbsideKings' do
+  
+ end
+
+#MovingWheelsDelivery Target
+target 'MovingWheelsDelivery' do
+  
+ end
+
+#SafeWalks Target
+target 'SafeWalks' do
+  
+ end
+
+#DimaVega Target
+target 'DimaVega' do
+  
+end
+
+#Skoop Target
+target 'Skoop' do
+  
+ end
+
+#Kudhyo Target
+target 'Kudhyo' do
+  
+end
+
+#BharatMove Target
+target 'BharatMove' do
+  
+end
+
+#Sofia Target
+target 'Sofia' do
+  
+end
+
+#MML Target
+target 'MML' do
+  
+end
+
+#Bimol Target
+target 'Bimol' do
+  
+end
+
+#PinkyDeli Target
+target 'PinkyDeli' do
+  
+end
+
+#SXM2GO Target
+target 'SXM2GO' do
+  
+end
+
+#JadorDrive Target
+target 'JadorDrive' do
+  
+end
+
+#Kongafood Target
+target 'Kongafood' do
+  
+end
+
+#UBERCANN Target
+target 'UBERCANN' do
+  
+end
+
+#Launch Target
+target 'Launch' do
+  
+end
+
+#Kampick Target
+target 'Kampick' do
+  
+end
+
+
+# #VendorSpot Target
+# target 'VendorSpot' do
+  
+# end
+
+# #GasGiant Target
+# target 'GasGiant' do
+  
+# end
+
+# #Releezer Target
+# target 'Releezer' do
+  
+# end
+
+# #Vendoor Target
+# target 'Vendoor' do
+  
+# end
+
+#FARMER SOUQ Target
+target 'FARMER SOUQ' do
+  
+end
+
+#TMGShops Target
+target 'TMGShops' do
+  
+end
+
+#StitchesonSite Target
+target 'StitchesonSite' do
+  
+end
+
+#Easyu Target
+target 'Easyu' do
+
+end
+
+#Mozmarcas Target
+target 'Mozmarcas' do
+ 
+end
+
+#Myfiji Target
+target 'Myfiji' do
+
+end
+
+
+ #FastMikes Target
+ target 'Fastmikes' do
+   
+ end
+
+#CitySuds Target
+target 'CitySuds' do
+
+end
+
+#HomeTownDelivery Target
+target 'HomeTownDelivery' do
+
+end
+
+#Ritenow Target
+target 'Ritenow' do
+  
+end
+
+#Flit Target
+target 'Flit' do
+ 
+end
+
+#IHELP Target
+target 'IHELP' do
+  
+end
+
+#Ullaz Target
+target 'Ullaz' do
+ 
+end
+
+#Privatepremiumpickups Target
+target 'Privatepremiumpickups' do
+  
+end
+
+#FidesDelivery Target
+target 'FidesDelivery' do
+  
+end
+
+#BKSTaxi Target
+target 'BKSTaxi' do
+  
+end
+
+#OXO Target
+target 'OXO' do
+  
+end
+
+#Sijang Target
+target 'Sijang' do
+  
+end
+
+#Everywhere Target
+target 'Everywhere' do
+  
+end
+
+#Fairex Target
+target 'Fairex' do
+  
+end
+
+#CannabisClubSF Target
+target 'CannabisClubSF' do
+  
+end
+
+#HalaTalabat Target
+target 'HalaTalabat' do
+  
+end
+
+#PalmettoPlus Target
+target 'PalmettoPlus' do
+  
+end
+
+#Allotaxi Target
+target 'Allotaxi' do
+  
+end
+
+#Cabio Target
+target 'Cabio' do
+  
+end
+
+#Tumbak Target
+target 'Tumbak' do
+  
+end
+
+#iPicknDrop Target
+target 'iPicknDrop' do
+  
+end
+
+#Bluebolt Target
+target 'Bluebolt' do
+  
+end
+
+#ONTHEGO Target
+target 'ONTHEGO' do
+  
+end
+
+#MylaGlobal Target
+target 'MylaGlobal' do
+  
+end
+
+#AmbuTap Target
+target 'AmbuTap' do
+  
+end
+
+#Sabroson Target
+target 'Sabroson' do
+
+end
+
+#SwiffyLLC Target
+target 'SwiffyLLC' do
+
+end
+
+#MeatEasy Target
+target 'MeatEasy' do
+  
+end
+
+# #BoltDelivery Target
+# target 'BoltDelivery' do
+  
+# end
+
+#GamaDelivery Target
+# target 'GamaDelivery' do
+  
+# end
+
+# #Hivefair Target
+# target 'Hivefair' do
+  
+# end
+
+#BeakMe Target
+target 'BeakMe' do
+  
+end
+
+#Onscart Target
+target 'Onscart' do
+  
+end
+
+post_install do |installer|
+  installer.pods_project.build_configurations.each do |config|
+    config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+  end
+  installer.pods_project.targets.each do |target|
+    if target.name == "React-Core.common-AccessibilityResources"
+      target.remove_from_project
+    end
+  end
+end
+
+end
