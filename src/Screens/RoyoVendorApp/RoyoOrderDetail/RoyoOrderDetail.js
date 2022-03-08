@@ -257,9 +257,6 @@ const RoyoOrderDetail = (props) => {
           }
           keyExtractor={(val, index) => index}
           renderItem={({item, index}) => {
-            {
-              console.log('checkhheck', data);
-            }
             return (
               <View style={styles.itemBox}>
                 <Image
@@ -281,13 +278,14 @@ const RoyoOrderDetail = (props) => {
                     {strings.UNIT}
                   </Text>
                   <Text style={styles.font14Regular}>
-                    {currencies?.primary_currency?.symbol} {item.price}
+                    {currencies?.primary_currency?.symbol}{' '}
+                    {Number(item.price).toFixed(2)}
                   </Text>
                 </View>
                 <Text style={styles.font16Semibold}>
-                  {`${currencies?.primary_currency?.symbol} ${
-                    item.quantity * item.price
-                  }`}
+                  {`${currencies?.primary_currency?.symbol} ${Number(
+                    item.quantity * item.price,
+                  ).toFixed(2)}`}
                 </Text>
               </View>
             );
@@ -300,25 +298,25 @@ const RoyoOrderDetail = (props) => {
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.SUBTOTAL}</Text>
             <Text style={styles.font15Semibold}>
-              {currencies?.primary_currency?.symbol}
-              {data.payable_amount}
+              {currencies?.primary_currency?.symbol}{' '}
+              {Number(data.payable_amount).toFixed(2)}
             </Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.DELIVERYFEE}</Text>
             <Text style={styles.font15Semibold}>
-              {currencies?.primary_currency?.symbol}
-              {data.total_delivery_fee}
+              {currencies?.primary_currency?.symbol}{' '}
+              {Number(data.total_delivery_fee).toFixed(2)}
             </Text>
           </View>
           <View style={styles.dashLine} />
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.TOTAL}</Text>
             <Text style={{...styles.font15Semibold, color: colors.themeColor2}}>
-              {`${currencies?.primary_currency?.symbol} ${
+              {`${currencies?.primary_currency?.symbol} ${Number(
                 parseFloat(data.payable_amount) +
-                parseFloat(data.total_delivery_fee)
-              }`}
+                  parseFloat(data.total_delivery_fee),
+              ).toFixed(2)}`}
             </Text>
           </View>
         </View>
@@ -396,13 +394,13 @@ const RoyoOrderDetail = (props) => {
         {current_status.id == 1 ? (
           <View style={styles.buttonBox}>
             <ButtonWithLoader
-              btnText="Reject"
+              btnText={strings.REJECT}
               btnTextStyle={styles.btnText}
               btnStyle={styles.btnContainer}
               onPress={() => updateOrderStatus(data, 8)}
             />
             <ButtonWithLoader
-              btnText="Confirm"
+              btnText={strings.CONFIRM}
               btnTextStyle={{...styles.btnText, color: colors.white}}
               btnStyle={{
                 ...styles.btnContainer,
