@@ -98,6 +98,15 @@ export default function VendorOrders({navigation, route}) {
   const {themeColors, themeLayouts} = currentTheme;
   const fontFamily = appStyle?.fontSizeData;
   const commonStyles = commonStylesFun({fontFamily});
+
+  // useEffect(() => {
+  //   const backHandler = BackHandler.addEventListener(
+  //     'hardwareBackPress',
+  //     () => true,
+  //   );
+  //   return () => backHandler.remove();
+  // }, []);
+
   useEffect(() => {
     // updateState({isLoading: true});
     if (isLoading) {

@@ -6,6 +6,7 @@ import {
   Image,
   ScrollView,
   RefreshControl,
+  BackHandler,
 } from 'react-native';
 import {useState} from 'react';
 import WrapperContainer from '../../../Components/WrapperContainer';
@@ -120,6 +121,20 @@ const RoyoHome = (props) => {
   }, [storeSelectedVendor]);
 
   console.log(isLoading, 'isLoading>>>');
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        let invokeDefault = true;
+
+        if (invokeDefault) {
+          BackHandler.exitApp();
+        }
+      },
+    );
+    return () => backHandler.remove();
+  }, []);
 
   const _getListOfVendorOrders = () => {
     updateState({

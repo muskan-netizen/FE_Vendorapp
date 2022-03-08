@@ -70,6 +70,18 @@ export default function ShortCode({route, navigation}) {
             isShortcodePrefilled: true,
           });
           break;
+        case appIds.vegHub:
+          updateState({
+            shortCode: shortCodes.vegHub,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.bluebolt:
+          updateState({
+            shortCode: shortCodes.bluebolt,
+            isShortcodePrefilled: true,
+          });
+          break;
       }
     })();
   }, []);
@@ -115,9 +127,8 @@ export default function ShortCode({route, navigation}) {
       };
     }
 
-    console.log(header, 'header');
     actions
-      .initApp({}, {code: '98f085'}, false, null, null, true)
+      .initApp({}, header, false, null, null, true)
       .then((res) => {
         console.log(res, '<====headerResponse');
         updateState({changeInShortCode: false});

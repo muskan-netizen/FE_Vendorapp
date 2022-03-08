@@ -5,6 +5,10 @@
   "scripts": {
     "gomeat": "react-native run-android --variant=gomeatDebug --appIdSuffix=vendor",
     "gomeatRelease": "cd android && ./gradlew assembleGoMeatRelease",
+    "vegHub": "react-native run-android --variant=vegHubDebug --appIdSuffix=vendor",
+    "vegHubRelease": "cd android && ./gradlew assembleVegHubRelease",
+    "bluebolt": "react-native run-android --variant=blueboltDebug --appIdSuffix=vendor",
+    "blueboltRelease": "cd android && ./gradlew assembleBlueboltRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

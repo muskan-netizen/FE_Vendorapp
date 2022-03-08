@@ -3,12 +3,22 @@ import {getBundleId} from 'react-native-device-info';
 
 const shortCodes = {
   gomeat: '98f085',
+  vegHub: '3046ca',
+  bluebolt: 'e5a64c',
 };
 
 const appIds = {
   gomeat: Platform.select({
     ios: 'com.app.gomeat.vendor',
     android: 'com.app.gomeat.vendor',
+  }),
+  vegHub: Platform.select({
+    ios: 'com.app.vegHub.vendor',
+    android: 'com.app.vegHub.vendor',
+  }),
+  bluebolt: Platform.select({
+    ios: 'com.app.bluebolt.vendor',
+    android: 'com.app.bluebolt.vendor',
   }),
 };
 
