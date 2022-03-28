@@ -600,7 +600,7 @@ const RoyoProducts = (props) => {
         <TextInputWithUnderlineAndLabel
           label={strings.SKU}
           labelStyle={styles.labelStyle}
-          placeholder={'xyz.LocalMarket.Tshirt'}
+          placeholder={'LocalMarket.Tshirt'}
           value={productSKU}
           onChangeText={(text) => {
             updateState({
@@ -771,7 +771,7 @@ const RoyoProducts = (props) => {
               onPress={() =>
                 updateState({
                   isAddProductModal: true,
-                  skuDefault: `xyz.${selectedVendor.name.replace(/ /g, '')}.`,
+                  skuDefault: `${selectedVendor.name.replace(/ /g, '')}.`,
                 })
               }
               btnStyle={styles.productBtn}

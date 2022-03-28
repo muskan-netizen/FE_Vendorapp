@@ -1,7 +1,12 @@
+export {default as ShortCode} from './ShortCode/ShortCode';
 export {default as Login} from './Login/Login';
-export {default as Signup} from './Signup/Signup';
 export {default as OtpVerification} from './OtpVerification/OtpVerification';
 export {default as OuterScreen} from './OuterScreen/OuterScreen';
+export {default as VerifyAccount} from './VerifyAccount/VerifyAccount';
+export {default as ForgotPassword} from './ForgotPassword/ForgotPassword';
+export {default as AppIntro} from './AppIntro';
+
+
 export {default as Home} from './Home/Home';
 export {default as Offers} from './Offers/Offers';
 export {default as Brands} from './Brands/Brands';
@@ -28,8 +33,7 @@ export {default as BrandProducts} from './BrandProducts/BrandProducts';
 export {default as SearchProductVendorItem} from './SearchProductVendorItem/SearchProductVendorItem';
 export {default as Location} from './Location/Location';
 export {default as Cart} from './Cart/Cart';
-export {default as VerifyAccount} from './VerifyAccount/VerifyAccount';
-export {default as forgotPassword} from './ForgotPassword/ForgotPassword';
+
 export {default as Filter} from './Filter/Filter';
 export {default as Wishlist} from './Wishlist/Wishlist';
 export {default as Wishlist2} from './Wishlist/Wishlist2';
@@ -109,22 +113,3 @@ export {default as RoyoTransactions} from './RoyoVendorApp/RoyoTransactions/Royo
 export {default as RoyoOrderDetail} from './RoyoVendorApp/RoyoOrderDetail/RoyoOrderDetail';
 export {default as RoyoAddProduct} from './RoyoVendorApp/RoyoAddProduct/RoyoAddProduct';
 
-export {default as Mobbex} from './PaymentGateways/Mobbex';
-export {default as Payfast} from './PaymentGateways/Payfast';
-export {default as Yoco} from './PaymentGateways/Yoco';
-export {default as TipPaymentOptions} from './TipPaymentOptions/TipPaymentOptions';
-export {default as Paylink} from './PaymentGateways/Paylink';
-export {default as OuterScreen4} from './OuterScreen/OuterScreen4';
-export {default as CategoryBrands} from './CategoryBrands/CategoryBrands';
-export {default as AllinonePyments} from './AllinonePyments/AllinonePyments';
-export {default as Simplify} from './PaymentGateways/Simplify';
-export {default as Square} from './PaymentGateways/Square';
-export {default as Inventory} from './Inventory/Inventory';
-export {default as SalesExpenses} from './SalesExpenses/SalesExpenses';
-export {default as UdhaarLedger} from './UdhaarLedger/UdhaarLedger';
-export {default as AddProduct} from './AddProduct/AddProduct';
-export {default as AddNewCustomer} from './AddNewCustomer/AddNewCustomer';
-export {default as CustomerEarningHistory} from './CustomerEarningHistory/CustomerEarningHistory';
-export {default as Paystack} from './PaymentGateways/Paystack';
-export {default as AuthorizeNet} from './PaymentGateways/AuthorizeNet';
-export {default as ScrollableCategory} from './ScrollableCategory/ScrollableCategory';
