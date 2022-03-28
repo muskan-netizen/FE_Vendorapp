@@ -417,12 +417,6 @@
 		84EA41D426393EE20078E919 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		84F4678E26A7F27400D378D5 /* Runrun-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runrun-Bridging-Header.h"; sourceTree = "<group>"; };
 		84F4678F26A7F27400D378D5 /* RoyoOrder-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "RoyoOrder-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679026A7F27400D378D5 /* Tranzit-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tranzit-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679126A7F27400D378D5 /* Hmoobhub-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Hmoobhub-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679226A7F27400D378D5 /* Capcorp-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Capcorp-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679326A7F27400D378D5 /* Masa-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Masa-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679426A7F27400D378D5 /* Yogo Food-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Yogo Food-Bridging-Header.h"; sourceTree = "<group>"; };
-		84F4679526A7F27400D378D5 /* BottomsUp-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BottomsUp-Bridging-Header.h"; sourceTree = "<group>"; };
 		84F4679626A7F27500D378D5 /* Royo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Royo.swift; sourceTree = "<group>"; };
 		85233312BC6FCC6A4F3DCF7F /* Pods-available_pods-MovingWheelsDelivery.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-MovingWheelsDelivery.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-MovingWheelsDelivery/Pods-available_pods-MovingWheelsDelivery.debug.xcconfig"; sourceTree = "<group>"; };
 		85787F4413B146A134E8D21E /* Pods-available_pods-ShooraFresh.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-ShooraFresh.release.xcconfig"; path = "Target Support Files/Pods-available_pods-ShooraFresh/Pods-available_pods-ShooraFresh.release.xcconfig"; sourceTree = "<group>"; };
@@ -1563,12 +1557,6 @@
 				841D9D5B26A6999600324021 /* Recovered References */,
 				84F4678E26A7F27400D378D5 /* Runrun-Bridging-Header.h */,
 				84F4678F26A7F27400D378D5 /* RoyoOrder-Bridging-Header.h */,
-				84F4679026A7F27400D378D5 /* Tranzit-Bridging-Header.h */,
-				84F4679126A7F27400D378D5 /* Hmoobhub-Bridging-Header.h */,
-				84F4679226A7F27400D378D5 /* Capcorp-Bridging-Header.h */,
-				84F4679326A7F27400D378D5 /* Masa-Bridging-Header.h */,
-				84F4679426A7F27400D378D5 /* Yogo Food-Bridging-Header.h */,
-				84F4679526A7F27400D378D5 /* BottomsUp-Bridging-Header.h */,
 				293CCC036299F75712B8E1E3 /* Pods */,
 			);
 			indentWidth = 2;
