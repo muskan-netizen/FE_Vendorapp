@@ -34,9 +34,7 @@ export default function () {
       />
       <Stack.Screen
         name={navigationStrings.PRODUCTDETAIL}
-        component={
-          appStyle?.homePageLayout === 2 ? ProductDetail2 : ProductDetail
-        }
+        component={ProductDetail}
         options={{headerShown: false}}
       />
       <Stack.Screen

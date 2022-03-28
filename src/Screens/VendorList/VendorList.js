@@ -9,24 +9,24 @@ import {
 } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import {useSelector} from 'react-redux';
-import Header from '../../../Components/Header';
-import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
-import WrapperContainer from '../../../Components/WrapperContainer';
-import imagePath from '../../../constants/imagePath';
-import staticStrings from '../../../constants/staticStrings';
-import navigationStrings from '../../../navigation/navigationStrings';
-import colors from '../../../styles/colors';
-import commonStylesFun from '../../../styles/commonStyles';
+import Header from '../../Components/Header';
+import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
+import WrapperContainer from '../../Components/WrapperContainer';
+import imagePath from '../../constants/imagePath';
+import staticStrings from '../../constants/staticStrings';
+import navigationStrings from '../../navigation/navigationStrings';
+import colors from '../../styles/colors';
+import commonStylesFun from '../../styles/commonStyles';
 import {
   moderateScale,
   moderateScaleVertical,
   textScale,
-} from '../../../styles/responsiveSize';
-import {getImageUrl} from '../../../utils/helperFunctions';
+} from '../../styles/responsiveSize';
+import {getImageUrl} from '../../utils/helperFunctions';
 import {useDarkMode} from 'react-native-dark-mode';
-import {MyDarkTheme} from '../../../styles/theme';
-import strings from '../../../constants/lang';
-import actions from '../../../redux/actions';
+import {MyDarkTheme} from '../../styles/theme';
+import strings from '../../constants/lang';
+import actions from '../../redux/actions';
 
 // import OrderCardComponent from './OrderCardComponent';
 
