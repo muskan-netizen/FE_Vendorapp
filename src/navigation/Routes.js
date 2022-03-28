@@ -2,14 +2,14 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
 import { AppearanceProvider } from 'react-native-appearance';
-import { 
+import {
   ShortCode,
-  Login, 
-  OtpVerification, 
+  Login,
+  OtpVerification,
   WebLinks,
   ForgotPassword,
   AppIntro
- } from '../Screens';
+} from '../Screens';
 
 import { navigationRef } from './NavigationService';
 import navigationStrings from './navigationStrings';
@@ -37,16 +37,17 @@ export default function Routes() {
           />
 
           <Stack.Screen
+            name={navigationStrings.TABROUTESVENDORNEW}
+            component={TabRoutesVendor}
+            options={{ headerShown: false, gestureEnabled: false }}
+          />
+          <Stack.Screen
             name={navigationStrings.APP_INTRO}
             component={AppIntro}
             options={{ headerShown: false, gestureEnabled: false }}
           />
 
-          <Stack.Screen
-            name={navigationStrings.TABROUTESVENDORNEW}
-            component={TabRoutesVendor}
-            options={{ headerShown: false, gestureEnabled: false }}
-          />
+
           <Stack.Screen
             name={navigationStrings.OTP_VERIFICATION}
             component={OtpVerification}
