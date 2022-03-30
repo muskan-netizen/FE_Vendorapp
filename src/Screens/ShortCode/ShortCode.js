@@ -1,13 +1,15 @@
-import React, {useEffect, useState} from 'react';
-import {Image, Linking, Text, View} from 'react-native';
-import {getBundleId} from 'react-native-device-info';
+import React, { useEffect, useState } from 'react';
+import { Image, Linking, Text, View } from 'react-native';
+import { getBundleId } from 'react-native-device-info';
+import { MaterialIndicator } from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
+import RNFetchBlob from 'rn-fetch-blob-v2';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
-import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
 import strings from '../../constants/lang';
+import * as NavigationService from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import store from '../../redux/store';
@@ -15,16 +17,13 @@ import colors from '../../styles/colors';
 import {
   moderateScale,
   moderateScaleVertical,
-  width,
+  width
 } from '../../styles/responsiveSize';
-import {appIds, shortCodes} from '../../utils/constants/DynamicAppKeys';
-import {getUrlRoutes, showError} from '../../utils/helperFunctions';
-import {getItem, setItem} from '../../utils/utils';
+import { appIds, shortCodes } from '../../utils/constants/DynamicAppKeys';
+import { enums } from '../../utils/enums';
+import { getUrlRoutes, showError } from '../../utils/helperFunctions';
+import { getItem, setItem } from '../../utils/utils';
 import styles from './styles';
-import RNFetchBlob from 'rn-fetch-blob-v2';
-import {MaterialIndicator} from 'react-native-indicators';
-import * as NavigationService from '../../navigation/NavigationService';
-import {enums} from '../../utils/enums';
 
 const fs = RNFetchBlob.fs;
 
@@ -294,7 +293,8 @@ export default function ShortCode({route, navigation}) {
       statusBarColor={colors.white}
       bgColor={colors.white}
       isLoadingB={isLoading}
-      source={loaderOne}>
+      // source={loaderOne}
+      >
       {isShortcodePrefilled ? (
         <View style={{flex: 1}}>
           <View

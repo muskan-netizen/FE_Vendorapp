@@ -1,20 +1,18 @@
+import moment from 'moment';
 import React from 'react';
-import {Platform, TouchableOpacity} from 'react-native';
-import {View, Text, StyleSheet, Image} from 'react-native';
+import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import strings from '../constants/lang';
+import { StartPrinting } from '../Screens/PrinterConnection/PrinteFunc';
 import colors from '../styles/colors';
 import fontFamily from '../styles/fontFamily';
-import moment from 'moment';
 import {
   moderateScale,
   moderateScaleVertical,
-  textScale,
+  textScale
 } from '../styles/responsiveSize';
-import {getImageUrl} from '../utils/helperFunctions';
+import { getImageUrl } from '../utils/helperFunctions';
 import ButtonWithLoader from './ButtonWithLoader';
-import {StartPrinting} from '../Screens/PrinterConnection/PrinteFunc';
-import strings from '../constants/lang';
-import {string} from 'prop-types';
-import {useSelector} from 'react-redux';
 
 const OrderCard = (props) => {
   const {appData, currencies, languages} = useSelector(

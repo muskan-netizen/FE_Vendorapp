@@ -1,52 +1,47 @@
-import {cloneDeep} from 'lodash';
-import React, {useEffect, useState, useRef} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
+import { cloneDeep } from 'lodash';
+import React, { useEffect, useState } from 'react';
 import {
-  I18nManager,
+  Alert, I18nManager,
   Image,
   Platform,
   Text,
   TouchableOpacity,
-  View,
-  TextInput,
-  Alert,
+  View
 } from 'react-native';
+import { useDarkMode } from 'react-native-dark-mode';
 import DeviceInfo from 'react-native-device-info';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {useSelector} from 'react-redux';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useSelector } from 'react-redux';
 import BorderTextInput from '../../Components/BorderTextInput';
+import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
 import GradientButton from '../../Components/GradientButton';
-import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
+import PhoneNumberInput from '../../Components/PhoneNumberInput';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
 import strings from '../../constants/lang';
+import { resetStackAndNavigate } from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import colors from '../../styles/colors';
-import PhoneNumberInput from '../../Components/PhoneNumberInput';
-import CountryPicker from 'react-native-country-picker-modal';
-import {enums} from '../../utils/enums';
-
 import {
   moderateScale,
-  moderateScaleVertical,
+  moderateScaleVertical
 } from '../../styles/responsiveSize';
-import {showError} from '../../utils/helperFunctions';
+import { MyDarkTheme } from '../../styles/theme';
+import { enums } from '../../utils/enums';
+import { showError } from '../../utils/helperFunctions';
 import {
   fbLogin,
   googleLogin,
   handleAppleLogin,
-  _twitterSignIn,
+  _twitterSignIn
 } from '../../utils/socialLogin';
+import { checkIsAdmin } from '../../utils/utils';
 import validator from '../../utils/validations';
 import stylesFunc from './styles';
-import {useDarkMode} from 'react-native-dark-mode';
-import {MyDarkTheme} from '../../styles/theme';
-import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {mobile} from 'is_js';
-import {useNavigation} from '@react-navigation/native';
-import {checkIsAdmin} from '../../utils/utils';
-import {resetStackAndNavigate} from '../../navigation/NavigationService';
+
 
 export default function Login({navigation}) {
   const navigation_ = useNavigation();
@@ -461,7 +456,7 @@ export default function Login({navigation}) {
   return (
     <WrapperContainer
       isLoadingB={isLoading}
-      source={loaderOne}
+
       bgColor={isDarkMode ? MyDarkTheme.colors.background : colors.white}>
       <View style={styles.headerContainer}>
         {!enums.isVendorStandloneApp && (

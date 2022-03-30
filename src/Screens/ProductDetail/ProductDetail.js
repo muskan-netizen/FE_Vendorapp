@@ -880,25 +880,6 @@ export default function ProductDetail({route, navigation}) {
           navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
         }
       />
-      // <ProductCard
-      // onPress={() =>
-      //   navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
-      // }
-      //   onAddtoWishlist={() => _onAddtoWishlist(item)}
-      //   data={item}
-      //   cardStyle={{
-      //     backgroundColor: isDarkMode ? colors.whiteOpacity15 : colors.white,
-      //     marginHorizontal: moderateScale(10),
-      //   }}
-      //   addToCart={() =>
-      //     navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
-      //   }
-      //   bottomText={strings.VIEW_DETAIL}
-      //   nameTextStyle={{
-      //     ...styles.productName,
-      //     color: isDarkMode ? MyDarkTheme.colors.text : colors.black,
-      //   }}
-      // />
     );
   };
 
