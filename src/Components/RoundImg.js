@@ -1,17 +1,18 @@
 import React from 'react';
-import {StyleSheet, Image} from 'react-native';
-import {moderateScale} from '../styles/responsiveSize';
+import { StyleSheet, Image } from 'react-native';
+import { moderateScale } from '../styles/responsiveSize';
 import colors from '../styles/colors';
-import {useSelector} from 'react-redux';
-import {useDarkMode} from 'react-native-dark-mode';
-const RoundImg = ({imgStyle = {}, img = {}, size = 76}) => {
+import { useSelector } from 'react-redux';
+import { useDarkMode } from 'react-native-dark-mode';
+import FastImage from 'react-native-fast-image';
+const RoundImg = ({ imgStyle = {}, img = {}, size = 76 }) => {
   const theme = useSelector((state) => state?.initBoot?.themeColor);
   const toggleTheme = useSelector((state) => state?.initBoot?.themeToggle);
   const darkthemeusingDevice = useDarkMode();
   const isDarkMode = toggleTheme ? darkthemeusingDevice : theme;
 
   return (
-    <Image
+    <FastImage
       style={{
         width: moderateScale(size),
         height: moderateScale(size),
@@ -21,7 +22,11 @@ const RoundImg = ({imgStyle = {}, img = {}, size = 76}) => {
           : colors.blackOpacity10,
         ...imgStyle,
       }}
-      source={{uri: img}}
+      source={{
+        uri: img,
+        priority: FastImage.priority.high,
+        cache: FastImage.cacheControl.immutable
+      }}
     />
   );
 };

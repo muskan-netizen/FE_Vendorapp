@@ -885,9 +885,9 @@ Amount`,
   SLUG: 'Slug',
   IN_STOCK: 'In Stock',
   PLEASE_ENTER_PRODUCT_NAME: 'Please enter product name',
-  CATEGORIES: 'Categories',
   AMOUNT_RECIEVED: 'AMOUNT RECIEVED',
   TRANSACTION_TIME: 'Transactions time',
   LIFETIME: 'Lifetime',
   ORDER_TOTAL: 'Order Total',
+  CATEGORIES: "Categories"
 };

@@ -812,4 +812,5 @@ montant`,
   PASTDELEIVERIES: 'Livraisons passées',
   MYDELIERIES: 'Mes livraisons',
   NODELIVERIESFOUND: 'Aucune livraison trouvée',
+  CATEGORIES: "Categories"
 };

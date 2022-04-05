@@ -274,7 +274,6 @@ export default {
   CANCEL: 'إلغاء',
   MYSTORES: 'متاجري',
   ORDERS: 'الطلبات',
-  PRODUCTS: 'المنتجات',
   REVENUE: 'الإيرادات',
   RATEORDER: 'تقييم الطلب',
   UPLOAD_IMAGE: 'تحميل صورة',
@@ -763,6 +762,6 @@ export default {
   ACTIVEDELEIVERIES:'Active Deliveries',
   PASTDELEIVERIES:'Past Deliveries',
   MYDELIERIES:"My Deliveries",
-  NODELIVERIESFOUND:'No Deliveries Found'
-
+  NODELIVERIESFOUND:'No Deliveries Found',
+  CATEGORIES: "Categories"
 };

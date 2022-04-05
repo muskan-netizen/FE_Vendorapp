@@ -16,9 +16,7 @@ const NoDataFound = ({
   containerStyle = {},
   text = strings.NODATAFOUND,
   textStyle = {},
-  image = appIds.codiner == DeviceInfo.getBundleId()
-    ? imagePath.noDataFound3
-    : imagePath.noDataFound2,
+  image = imagePath.noDataFound2,
 }) => {
   const {appStyle, themeColors} = useSelector((state) => state?.initBoot);
   const theme = useSelector((state) => state?.initBoot?.themeColor);

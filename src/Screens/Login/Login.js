@@ -591,38 +591,7 @@ export default function Login({navigation}) {
               <View style={styles.hyphen} />
             </View>
           ) : null}
-          {/* <View style={styles.socialRowBtn}>
-            {!!google_login && (
-              <TouchableOpacity
-                onPress={() => openGmailLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.google} />
-              </TouchableOpacity>
-            )}
-            {!!fb_login && (
-              <TouchableOpacity
-                onPress={() => openFacebookLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.fb} />
-              </TouchableOpacity>
-            )}
-            {!!twitter_login && (
-              <TouchableOpacity
-                onPress={() => openTwitterLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.twitterIcon} />
-              </TouchableOpacity>
-            )}
-
-            {!!apple_login && Platform.OS == 'ios' && (
-              <TouchableOpacity
-                onPress={() => openAppleLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.apple} />
-              </TouchableOpacity>
-            )}
-          </View> */}
-          <View
+                   <View
             style={{
               flexDirection: 'column',
             }}>

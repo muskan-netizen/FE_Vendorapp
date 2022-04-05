@@ -13,14 +13,15 @@ import {
 } from '../styles/responsiveSize';
 import { getImageUrl } from '../utils/helperFunctions';
 import ButtonWithLoader from './ButtonWithLoader';
+import RoundImg from './RoundImg';
 
 const OrderCard = (props) => {
-  const {appData, currencies, languages} = useSelector(
+  const { appData, currencies, languages } = useSelector(
     (state) => state?.initBoot,
   );
   const {
     item = {},
-    onPress = () => {},
+    onPress = () => { },
     updateOrderStatus,
     isBleDevice = false,
   } = props;
@@ -46,7 +47,7 @@ const OrderCard = (props) => {
               marginLeft: moderateScale(10),
               height: moderateScaleVertical(25),
             }}
-            onPress={() => StartPrinting({id: item?.id})}
+            onPress={() => StartPrinting({ id: item?.id })}
           />
           {/* <TouchableOpacity
                   onPress={() => StartPrinting({id: item?.id})}
@@ -62,7 +63,7 @@ const OrderCard = (props) => {
         </View>
       )}
       <TouchableOpacity onPress={onPress}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={styles.font13Regular}>
             {strings.ORDER} {item?.order_number}
           </Text>
@@ -73,9 +74,9 @@ const OrderCard = (props) => {
         <View
           style={[
             styles.rowSapce,
-            {flexDirection: 'column', alignItems: 'flex-start'},
+            { flexDirection: 'column', alignItems: 'flex-start' },
           ]}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <View
               style={{
                 height: moderateScaleVertical(48),
@@ -85,16 +86,14 @@ const OrderCard = (props) => {
                 marginRight: moderateScale(8),
               }}>
               {item?.product_details?.map((val, index) => (
-                <Image
+                <RoundImg
+                  img={getImageUrl(
+                    val?.image_path?.image_fit,
+                    val?.image_path?.image_path,
+                    '500/500',
+                  )}
                   key={index}
-                  source={{
-                    uri: getImageUrl(
-                      val?.image_path?.image_fit,
-                      val?.image_path?.image_path,
-                      '500/500',
-                    ),
-                  }}
-                  style={{
+                  imgStyle={{
                     ...styles.image,
                     zIndex: -index,
                     marginLeft: index != 0 ? -moderateScale(20) : 0,
@@ -102,7 +101,7 @@ const OrderCard = (props) => {
                 />
               ))}
             </View>
-            <Text style={[styles.font16Regular, {flex: 1}]}>
+            <Text style={[styles.font16Regular, { flex: 1 }]}>
               {item.product_details && item.product_details[0]
                 ? item.product_details[0].title
                 : ''}{' '}
@@ -121,7 +120,7 @@ const OrderCard = (props) => {
         </View>
       </TouchableOpacity>
       <View style={styles.line} />
-      <View style={{...styles.rowSapce, marginTop: moderateScaleVertical(12)}}>
+      <View style={{ ...styles.rowSapce, marginTop: moderateScaleVertical(12) }}>
         <View>
           <Text style={styles.orderText}>{strings.ORDER_TOTAL}</Text>
           <Text style={styles.totalPrice}>
@@ -152,7 +151,7 @@ const OrderCard = (props) => {
             </Text>
           </View>
         ) : (
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <ButtonWithLoader
               btnText="Reject"
               btnTextStyle={styles.btnText}
@@ -161,7 +160,7 @@ const OrderCard = (props) => {
             />
             <ButtonWithLoader
               btnText="Confirm"
-              btnTextStyle={{...styles.btnText, color: colors.white}}
+              btnTextStyle={{ ...styles.btnText, color: colors.white }}
               btnStyle={{
                 ...styles.btnContainer,
                 backgroundColor: colors.themeColor2,

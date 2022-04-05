@@ -32,6 +32,7 @@ export default function SelectVendorListModal({
   vendorList = [],
   onVendorSelect = () => {},
   selectedVendor = {},
+  onEndReachedVendor = () => {}
 }) {
   const {themeColor, themeToggle, appStyle, themeColors} = useSelector(
     (state) => state?.initBoot,
@@ -71,6 +72,7 @@ export default function SelectVendorListModal({
                 uri: imageurl,
                 priority: FastImage.priority.high,
               }}
+              // resizeMode={FastImage.resizeMode.contain}
               style={{
                 height: moderateScale(48),
                 width: moderateScale(48),
@@ -131,7 +133,9 @@ export default function SelectVendorListModal({
           marginTop: moderateScaleVertical(15),
         }}
         data={vendorList}
+        extraData={vendorList}
         renderItem={renderVendorList}
+        onEndReached={onEndReachedVendor}
       />
     </WrapperContainer>
   );

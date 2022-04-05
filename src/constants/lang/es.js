@@ -221,7 +221,6 @@ export default {
   SHIPMENT_PURPOSE: 'Motivo de entrega',
   CONFIRM_DETAILS_BUTTON: 'CONFIRMAR DETALLES',
   DOCUMENTS: 'Documentos',
-  PRODUCTS: 'Productos',
   NOPRODUCTCART: 'Pues aquí no hay nada compadrito',
   NODATAFOUND:
     'Calma compadre, ya estamos trabajando para subir puro producto chingón',
@@ -779,6 +778,6 @@ export default {
   ACTIVEDELEIVERIES:'Active Deliveries',
   PASTDELEIVERIES:'Past Deliveries',
   MYDELIERIES:"My Deliveries",
-  NODELIVERIESFOUND:'No Deliveries Found'
-
+  NODELIVERIESFOUND:'No Deliveries Found',
+  CATEGORIES: "Categories"
 };

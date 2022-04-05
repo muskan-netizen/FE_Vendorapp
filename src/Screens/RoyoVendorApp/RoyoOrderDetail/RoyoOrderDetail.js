@@ -88,12 +88,11 @@ const RoyoOrderDetail = (props) => {
     }
     console.log(data, '=====res');
     updateState({ isLoadingB: true });
-    actions
-      .getOrderDetail(collectedData, {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      })
+    actions.getOrderDetail(collectedData, {
+      code: appData?.profile?.code,
+      currency: currencies?.primary_currency?.id,
+      language: languages?.primary_language?.id,
+    })
       .then((res) => {
         console.log(res.data, '=====res');
         updateState({ isLoadingB: false });
@@ -109,7 +108,7 @@ const RoyoOrderDetail = (props) => {
       .catch(errorMethod);
   };
   const errorMethod = (error) => {
-    updateState({ isLoading: false, isLoading: false, isLoadingC: false });
+    updateState({ isLoading: false, isLoadingB: false, isLoading: false, isLoadingC: false });
     showError(error?.message || error?.error);
   };
   const updateOrderStatus = (acceptRejectData, status) => {
@@ -118,12 +117,11 @@ const RoyoOrderDetail = (props) => {
     data['vendor_id'] = selectedVendor?.id;
     data['order_status_option_id'] = status;
     updateState({ isLoadingB: true });
-    actions
-      .updateOrderStatus(data, {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      })
+    actions.updateOrderStatus(data, {
+      code: appData?.profile?.code,
+      currency: currencies?.primary_currency?.id,
+      language: languages?.primary_language?.id,
+    })
       .then((res) => {
         console.log(res, 'res>>>acceptRejectOrder and the hello');
         updateState({

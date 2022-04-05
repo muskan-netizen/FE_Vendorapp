@@ -272,7 +272,6 @@ export default {
   CANCEL: 'Annullera',
   MYSTORES: 'Mina butiker',
   ORDERS: 'Beställningar',
-  PRODUCTS: 'Produkter',
   REVENUE: 'Intäkt',
   RATEORDER: 'Prisorder',
   UPLOAD_IMAGE: 'Ladda upp bild',
@@ -822,6 +821,7 @@ export default {
   ACTIVEDELEIVERIES:'Active Deliveries',
   PASTDELEIVERIES:'Past Deliveries',
   MYDELIERIES:"My Deliveries",
-    NODELIVERIESFOUND:'No Deliveries Found'
+    NODELIVERIESFOUND:'No Deliveries Found',
+    CATEGORIES: "Categories"
 
 };

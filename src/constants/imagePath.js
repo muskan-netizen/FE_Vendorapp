@@ -1,11 +1,9 @@
-import {requireNativeComponent} from 'react-native';
 
 export default {
   dropdownTriangle: require('../assets/images/ic_dropdown.png'),
-  fb: require('../assets/images/ic_facebook.png'),
-  apple: require('../assets/images/ic_apple.png'),
-  google: require('../assets/images/ic_google.png'),
-  insta: require('../assets/images/ic_insta.png'),
+
+
+
   back: require('../assets/images/ic_back.png'),
   backWithSquare: require('../assets/images/backWithSquare.png'),
   tabAInActive: require('../assets/images/ic_home.png'),
@@ -18,17 +16,17 @@ export default {
   logo: require('../assets/images/ic-logo.png'),
   search: require('../assets/images/ic_search.png'),
   cartShop: require('../assets/images/ic_cartshop.png'),
-  packageTransfer: require('../assets/images/ic_packagetransfer.png'),
-  trackOrder: require('../assets/images/ic_read.png'),
+
+
   forwardCircle: require('../assets/images/ic_letsgo.png'),
 
-  filter: require('../assets/images/ic_filter.png'),
+
   locationSmall: require('../assets/images/ic_locationblack.png'),
   locationGreen: require('../assets/images/ic_locationgreen.png'),
   percentRed: require('../assets/images/ic_percent.png'),
   time: require('../assets/images/ic_time.png'),
   starWhite: require('../assets/images/ic_starwhite.png'),
-  more: require('../assets/images/ic_more.png'),
+ 
   rightBlue: require('../assets/images/ic_goA.png'),
   icProfile: require('../assets/images/ic_profile1.png'),
   goRight: require('../assets/images/ic_go2.png'),
@@ -38,9 +36,9 @@ export default {
   payment: require('../assets/images/ic_card.png'),
   fav: require('../assets/images/ic_fav1.png'),
   about: require('../assets/images/ic_about.png'),
-  myOrder: require('../assets/images/ic_myorder.png'),
+
   allProducts: require('../assets/images/ic_all.png'),
-  icCloths: require('../assets/images/ic_cloyhing.png'),
+
   favWhite: require('../assets/images/ic_heart.png'),
   whiteFilledHeart: require('../assets/images/ic_heartfilled.png'),
   blackFilledHeart: require('../assets/images/ic_heartfilled2.png'),
@@ -60,13 +58,10 @@ export default {
   delete: require('../assets/images/ic_del.png'),
   notif: require('../assets/images/ic_notif.png'),
   contactIllustration: require('../assets/images/ic_img.png'),
-  track: require('../assets/images/ic_track.png'),
+
   tick: require('../assets/images/ic_tick.png'),
   tick_black: require('../assets/images/ic_tick_black.png'),
-  ic_package1: require('../assets/images/ic_package.png'),
-  ic_package2: require('../assets/images/ic_package2.png'),
-  ic_package3: require('../assets/images/ic_package3.png'),
-  ic_package4: require('../assets/images/ic_package4.png'),
+ 
   ic_calendar: require('../assets/images/ic_calendar.png'),
   percent: require('../assets/images/ic_percent.png'),
   percent2: require('../assets/images/ic_percentage.png'),
@@ -83,7 +78,7 @@ export default {
   tickWhite: require('../assets/images/ic_tick2.png'),
   wallet: require('../assets/images/ic_wallet.png'),
   sort: require('../assets/images/ic_sort_inactive.png'),
-  filterSelected: require('../assets/images/ic_filter_2.png'),
+  
   crossBlue: require('../assets/images/ic_cross_blue.png'),
   sortSelected: require('../assets/images/ic_sort_active.png'),
   sideUpwordArrow: require('../assets/images/ic_arrow.png'),
@@ -91,7 +86,7 @@ export default {
   masterCard: require('../assets/images/mastercard.png'),
   emptyCart: require('../assets/images/ic_emptycart.png'),
   noDataFound: require('../assets/images/ic_nodata.png'),
-  twitterIcon: require('../assets/images/ic_twitter.png'),
+
   successfulIcon: require('../assets/images/ic_successful.png'),
   deleteRed: require('../assets/images/ic_delete.png'),
   editBlue: require('../assets/images/ic_edit.png'),
@@ -107,7 +102,7 @@ export default {
 
   icCamIcon: require('../assets/images/ic_capture.png'),
   icRemoveIcon: require('../assets/images/ic_remove_product.png'),
-  noOffers: require('../assets/images/ic_nooffers.png'),
+
 
 
 
@@ -160,40 +155,31 @@ export default {
   icToggleon: require('../assets/images/VendorAppImages/ic_toggleon.png'),
   icUpArrow: require('../assets/images/VendorAppImages/ic_up.png'),
 
-  icAttachments: require('../assets/images/ic_attachment.png'),
+
   
   patternOne: require('../assets/images/ic_pattern1.png'),
   patternTwo: require('../assets/images/ic_pattern2.png'),
   star: require('../assets/images/ic_star.png'),
-  filterNew: require('../assets/images/ic_filter1.png'),
+
   wallet2: require('../assets/images/ic_wallet2.png'),
   time2: require('../assets/images/ic_time2.png'),
   heart2: require('../assets/images/ic_heart2.png'),
   slider: require('../assets/images/ic_slider.png'),
-  nature: require('../assets/images/nature.jpeg'),
+
   tick2: require('../assets/images/ic_tick_2.png'),
   homeActive: require('../assets/images/ic_homeblue.png'),
   homeInActive: require('../assets/images/ic_homedull.png'),
+  
   ordersActive: require('../assets/images/ic_ordeer.png'),
-  ordersInActive: require('../assets/images/ic_orderdull.png'),
-  profileActive: require('../assets/images/ic_profileblue.png'),
-  profileInActive: require('../assets/images/ic_accountdull.png'),
 
-  totalLoyaltyBackground: require('../assets/images/ic_total.png'),
-  ic_google2: require('../assets/images/ic_google2.png'),
-  ic_fb2: require('../assets/images/ic_fb2.png'),
-  ic_apple2: require('../assets/images/ic_apple2.png'),
-  ic_twitter2: require('../assets/images/ic_twitter2.png'),
-  ic_apple: require('../assets/images/ic_apple.png'),
   accountActive: require('../assets/images/ic_account2.png'),
   accountInActive: require('../assets/images/ic_account1.png'),
 
 
-  celebActive: require('../assets/images/ic_celeb2.png'),
-  celebInActive: require('../assets/images/ic_celeb1.png'),
+
   home2Active: require('../assets/images/ic_home3.png'),
   home2InActive: require('../assets/images/ic_house1.png'),
-  delivery: require('../assets/images/ic_delivery.png'),
+
   redLocation: require('../assets/images/ic_location.png'),
   location2: require('../assets/images/ic_location2.png'),
 
@@ -201,10 +187,8 @@ export default {
   homeRedInActive: require('../assets/images/ic_home_black4.png'),
   cartRedActive: require('../assets/images/ic_cart4.png'),
   cartRedInActive: require('../assets/images/ic_cart_black4.png'),
-  ordersRedActive: require('../assets/images/ic_orders2.png'),
-  ordersRedInActive: require('../assets/images/ic_orders1.png'),
-  accountRedActive: require('../assets/images/ic_account_red.png'),
-  accountRedInActive: require('../assets/images/ic_account3.png'),
+
+
   search1: require('../assets/images/ic_search1.png'),
   backArrow1: require('../assets/images/ic_back1.png'),
   filter1: require('../assets/images/filter_ico.png'),
@@ -226,13 +210,9 @@ export default {
   icVeg: require('../assets/images/ic_veg.png'),
   icNonVeg: require('../assets/images/ic_nonveg.png'),
 
-  dineIn: require('../assets/images/ic_dine.png'),
-  dineInInActive: require('../assets/images/ic_dine1.png'),
-  takeaway: require('../assets/images/ic_takeaway.png'),
-  takeawayInActive: require('../assets/images/ic_take1.png'),
+
   radioNewActive: require('../assets/images/ic_radio.png'),
   radioNewInActive: require('../assets/images/ic_radio1.png'),
-  deliveryInActive: require('../assets/images/ic_delivery1.png'),
   crossC: require('../assets/images/ic_crossNew.png'),
   icGo: require('../assets/images/ic_go.png'),
   icUp: require('../assets/images/ic_up.png'),
@@ -243,12 +223,6 @@ export default {
   
   icScooter: require('../assets/images/ic_scooter.png'),
   icDestination: require('../assets/images/ic_destination.png'),
-
-  icCelebActive1: require('../assets/images/ic_celeb3.png'),
-  icCelebInActive1: require('../assets/images/ic_celebGrey1.png'),
-  brandsActive1: require('../assets/images/ic_tag1.png'),
-  brandsInActive1: require('../assets/images/ic_tagGrey1.png'),
- 
 
 
   // royo order tab
@@ -322,12 +296,12 @@ export default {
 
 
   
-  icCross1: require('../assets/images/ic_cross1.png'),
+
 
 
   icImagePlaceholder: require('../assets/images/VendorAppImages/ic_image1.png'),
-  notrcukImage: require('../assets/images/ic_notrucks.png'),
+
   activeTruck: require('../assets/images/ic_truck2.png'),
   inactiveTruck: require('../assets/images/ic_truck1.png'),
-  icMic: require('../assets/images/ic_mic.png'),
+
 };
