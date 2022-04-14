@@ -1,7 +1,6 @@
 //export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
-export const API_BASE_URL = 'http://192.168.96.152:8005/api/v1'; //preet sir
-// export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
-
+// export const API_BASE_URL = 'http://192.168.96.152:8005/api/v1'; //preet sir
+export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');
@@ -84,7 +83,9 @@ export const CMS_PAGE_DETAIL = getApiUrl('/cms/page/detail');
 
 export const GET_VENDOR_REVENUE = getApiUrl('/store/revenue');
 export const GET_VENDOR_TRANSACTIONS = getApiUrl('/get-vendor-transactions');
-export const GET_VENDOR_REVENUE_DASHBOARD_DATA = getApiUrl('/vendor-dasboard-data');
+export const GET_VENDOR_REVENUE_DASHBOARD_DATA = getApiUrl(
+  '/vendor-dasboard-data',
+);
 export const GET_VENDOR_PROFILE = getApiUrl('/get-vendor-profile');
 export const GETWEBURL = getApiUrl('/payment');
 export const GET_ALL_PROMO_CODES_CAB_ORDER = getApiUrl(
@@ -144,13 +145,21 @@ export const ACCEPTREJECTDRIVERUPDATE = getApiUrl('/edit-order/approve/reject');
 // Vendor App collection
 export const GET_ALL_VENDOR_ORDERS = getApiUrl('/mystore');
 export const GET_ALL_PRODUCTSBY_STORE_ID = getApiUrl('/mystore/product/list');
-export const GET_ALL_PRODUCTSBY_VENDOR_ID = getApiUrl('/mystore/vendor/product/list');
+export const GET_ALL_PRODUCTSBY_VENDOR_ID = getApiUrl(
+  '/mystore/vendor/product/list',
+);
 export const ADD_VENDOR_PRODUCT = getApiUrl('/mystore/product/add');
 export const GET_VENDOR_CATEGORY = getApiUrl('/mystore/vendor/category');
 export const GET_PRODUCT_DETAIL = getApiUrl('/mystore/product/detail');
-export const CREATE_PRODUCT_VARIANT = getApiUrl('/mystore/product/createvariant');
-export const DELETE_PRODUCT_VARIANT = getApiUrl('/mystore/product/deletevariant',);
-export const UPDATE_PRODUCT_STATUS = getApiUrl('/mystore/product/status-update',);
+export const CREATE_PRODUCT_VARIANT = getApiUrl(
+  '/mystore/product/createvariant',
+);
+export const DELETE_PRODUCT_VARIANT = getApiUrl(
+  '/mystore/product/deletevariant',
+);
+export const UPDATE_PRODUCT_STATUS = getApiUrl(
+  '/mystore/product/status-update',
+);
 export const DELETE_VENDOR_PRODUCT = getApiUrl('/mystore/product/delete');
 export const UPDATE_VENDOR_PRODUCT = getApiUrl('/mystore/product/update');
 export const ADD_PRODUCT_IMAGE = getApiUrl('/mystore/product/addProductImage');
@@ -158,9 +167,12 @@ export const GET_PRODUCT_IMAGE = getApiUrl('/mystore/product/getProductImages');
 export const DELETE_PRODUCT_IMAGE = getApiUrl('/mystore/product/deleteimage');
 export const GETALLVENDORS = getApiUrl('/vendor/all');
 
-
 export const SOTRE_VENDORS = getApiUrl('/mystore/vendors');
 export const STORE_VENDOR_COUNT = getApiUrl('/mystore/vendor/dashboard');
 export const ALL_VENDOR_ORDERS = getApiUrl('/mystore/vendor/orders');
-export const VENDOR_CATEGORIES = getApiUrl('/mystore/vendor/product-category/list')
-export const ALL_VENDOR_DATA = getApiUrl('/mystore/vendor/products-with-category/list')
+export const VENDOR_CATEGORIES = getApiUrl(
+  '/mystore/vendor/product-category/list',
+);
+export const ALL_VENDOR_DATA = getApiUrl(
+  '/mystore/vendor/products-with-category/list',
+);

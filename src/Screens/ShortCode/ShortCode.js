@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { Image, Linking, Text, View } from 'react-native';
-import { getBundleId } from 'react-native-device-info';
-import { MaterialIndicator } from 'react-native-indicators';
+import React, {useEffect, useState} from 'react';
+import {Image, Linking, Text, View} from 'react-native';
+import {getBundleId} from 'react-native-device-info';
+import {MaterialIndicator} from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 import RNFetchBlob from 'rn-fetch-blob-v2';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
 import WrapperContainer from '../../Components/WrapperContainer';
@@ -17,12 +17,12 @@ import colors from '../../styles/colors';
 import {
   moderateScale,
   moderateScaleVertical,
-  width
+  width,
 } from '../../styles/responsiveSize';
-import { appIds, shortCodes } from '../../utils/constants/DynamicAppKeys';
-import { enums } from '../../utils/enums';
-import { getUrlRoutes, showError } from '../../utils/helperFunctions';
-import { getItem, setItem } from '../../utils/utils';
+import {appIds, shortCodes} from '../../utils/constants/DynamicAppKeys';
+import {enums} from '../../utils/enums';
+import {getUrlRoutes, showError} from '../../utils/helperFunctions';
+import {getItem, setItem} from '../../utils/utils';
 import styles from './styles';
 
 const fs = RNFetchBlob.fs;
@@ -78,6 +78,12 @@ export default function ShortCode({route, navigation}) {
         case appIds.bluebolt:
           updateState({
             shortCode: shortCodes.bluebolt,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.carlitoo:
+          updateState({
+            shortCode: shortCodes.carlitoo,
             isShortcodePrefilled: true,
           });
           break;
@@ -294,7 +300,7 @@ export default function ShortCode({route, navigation}) {
       bgColor={colors.white}
       isLoadingB={isLoading}
       // source={loaderOne}
-      >
+    >
       {isShortcodePrefilled ? (
         <View style={{flex: 1}}>
           <View
@@ -389,11 +395,10 @@ export default function ShortCode({route, navigation}) {
                     : colors.blueBackGroudB,
                 },
               }}
-              btnTextStyle={{color: colors.textBlue}}
               onPress={_onSubmitShortCode}
               btnText={strings.SUBMIT}
               btnTextStyle={{
-                color: isBtnDisabled ? colors.white : colors.white,
+                color: colors.white,
               }}
             />
           </View>

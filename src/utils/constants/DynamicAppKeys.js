@@ -5,6 +5,7 @@ const shortCodes = {
   gomeat: '98f085',
   vegHub: '3046ca',
   bluebolt: 'e5a64c',
+  carlitoo: '879df2',
 };
 
 const appIds = {
@@ -19,6 +20,10 @@ const appIds = {
   bluebolt: Platform.select({
     ios: 'com.app.bluebolt.vendor',
     android: 'com.app.bluebolt.vendor',
+  }),
+  carlitoo: Platform.select({
+    ios: 'com.app.carlitoo.vendor',
+    android: 'com.app.carlitoo.vendor',
   }),
 };
 

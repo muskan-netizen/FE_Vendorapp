@@ -9,6 +9,8 @@
     "vegHubRelease": "cd android && ./gradlew assembleVegHubRelease",
     "bluebolt": "react-native run-android --variant=blueboltDebug --appIdSuffix=vendor",
     "blueboltRelease": "cd android && ./gradlew assembleBlueboltRelease",
+    "carlitoo": "react-native run-android --variant=carlitooDebug --appIdSuffix=vendor",
+    "carlitooRelease": "cd android && ./gradlew assembleCarlitooRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
