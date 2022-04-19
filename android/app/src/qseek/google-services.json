@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "39930478784",
+    "project_id": "qseek-vendor-app",
+    "storage_bucket": "qseek-vendor-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:39930478784:android:4494ec6e212fc06582ed25",
+        "android_client_info": {
+          "package_name": "com.app.qseek.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "39930478784-ndk8nh8gibrti225dlqr4cfhk44jk707.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6xdt-yDmWplLlJ6nr_-wkHvTeD3cMB4E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "39930478784-ndk8nh8gibrti225dlqr4cfhk44jk707.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

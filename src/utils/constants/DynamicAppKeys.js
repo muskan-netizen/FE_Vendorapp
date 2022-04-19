@@ -6,6 +6,7 @@ const shortCodes = {
   vegHub: '3046ca',
   bluebolt: 'e5a64c',
   carlitoo: '879df2',
+  qseek: 'a1ffe8',
 };
 
 const appIds = {
@@ -24,6 +25,10 @@ const appIds = {
   carlitoo: Platform.select({
     ios: 'com.app.carlitoo.vendor',
     android: 'com.app.carlitoo.vendor',
+  }),
+  qseek: Platform.select({
+    ios: 'com.app.qseek.vendor',
+    android: 'com.app.qseek.vendor',
   }),
 };
 

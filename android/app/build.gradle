@@ -228,8 +228,7 @@ android {
             resValue "string", "app_name", "Bluebolt Vendor"
             resValue "string", "host_name", ""
          }
-
-            carlitoo{
+        carlitoo{
             dimension "appType"
             versionCode 1
             versionName "1.0"
@@ -237,6 +236,16 @@ android {
             targetSdkVersion rootProject.ext.targetSdkVersion         
             applicationId 'com.app.carlitoo.vendor'
             resValue "string", "app_name", "Carlitoo Vendor"
+            resValue "string", "host_name", ""
+         }
+        qseek{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.app.qseek.vendor'
+            resValue "string", "app_name", "QSeek"
             resValue "string", "host_name", ""
          }
 

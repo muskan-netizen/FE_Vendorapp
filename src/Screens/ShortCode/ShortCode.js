@@ -59,7 +59,6 @@ export default function ShortCode({route, navigation}) {
   useEffect(() => {
     console.log(getBundleId(), 'getBundleId()');
 
-    console.log(appIds.gomeat, 'appIds.gomeat');
     (async () => {
       const saveShortCode = await getItem('saveShortCode');
       switch (getBundleId()) {
@@ -87,6 +86,12 @@ export default function ShortCode({route, navigation}) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.qseek:
+            updateState({
+              shortCode: shortCodes.qseek,
+              isShortcodePrefilled: true,
+            });
+            break;
       }
     })();
   }, []);

@@ -11,6 +11,8 @@
     "blueboltRelease": "cd android && ./gradlew assembleBlueboltRelease",
     "carlitoo": "react-native run-android --variant=carlitooDebug --appIdSuffix=vendor",
     "carlitooRelease": "cd android && ./gradlew assembleCarlitooRelease",
+    "qseek": "react-native run-android --variant=qseekDebug --appIdSuffix=vendor",
+    "qseekRelease": "cd android && ./gradlew assembleQSeekRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
