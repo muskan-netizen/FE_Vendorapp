@@ -36,6 +36,7 @@
 		0C0B1FFA280EB852007AC5E7 /* QSeek(Production).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 0C0B1FF9280EB852007AC5E7 /* QSeek(Production).xcconfig */; };
 		0C0B1FFC280EB86B007AC5E7 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C0B1FFB280EB86B007AC5E7 /* Images.xcassets */; };
 		0C0B1FFE280EB884007AC5E7 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0C0B1FFD280EB884007AC5E7 /* GoogleService-Info.plist */; };
+		15B46EBAD8A5B1E47989AE93 /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 44930D16947E6762F4BC23BF /* libPods-available_pods-GoMeat.a */; };
 		5931CD7BEEDC7A1CC03FC0B9 /* libPods-available_pods-Carlitoo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D2C7E08286A2D814CB091F9 /* libPods-available_pods-Carlitoo.a */; };
 		69CDD45AF792CE66610FB0DC /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		703E7895ACC927C062BEE21D /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 830EED5C1E2475C70FDCD0D9 /* libPods-available_pods-GoMeat.a */; };
@@ -281,6 +282,7 @@
 		4297328C2ACF58D7B5064D8F /* libPods-available_pods-Snabbhem.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Snabbhem.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		43FEE1A6CFEB71477E2DA5CA /* Pods-available_pods-Zip.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Zip.release.xcconfig"; path = "Target Support Files/Pods-available_pods-Zip/Pods-available_pods-Zip.release.xcconfig"; sourceTree = "<group>"; };
 		442EEF28D9AA8F85A5967F6A /* Pods-available_pods-ZuzuClean.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-ZuzuClean.release.xcconfig"; path = "Target Support Files/Pods-available_pods-ZuzuClean/Pods-available_pods-ZuzuClean.release.xcconfig"; sourceTree = "<group>"; };
+		44930D16947E6762F4BC23BF /* libPods-available_pods-GoMeat.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-GoMeat.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		44EB0CD37C4069E73EB362B4 /* libPods-available_pods-Punnet.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Punnet.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4601CDCDBB4C7A9847FF6EC7 /* libPods-available_pods-Tasmeem.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Tasmeem.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		462F86E51357DD8FA36DACFB /* Pods-available_pods-CareWorks.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-CareWorks.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-CareWorks/Pods-available_pods-CareWorks.debug.xcconfig"; sourceTree = "<group>"; };
