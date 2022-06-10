@@ -1,48 +1,48 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
-import { cloneDeep } from 'lodash';
-import React, { useEffect, useState } from 'react';
+import {useNavigation} from '@react-navigation/native';
+import {cloneDeep} from 'lodash';
+import React, {useEffect, useState} from 'react';
 import {
-  Alert, I18nManager,
+  Alert,
+  I18nManager,
   Image,
   Platform,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from 'react-native';
-import { useDarkMode } from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dark-mode';
 import DeviceInfo from 'react-native-device-info';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { useSelector } from 'react-redux';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {useSelector} from 'react-redux';
 import BorderTextInput from '../../Components/BorderTextInput';
 import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
 import GradientButton from '../../Components/GradientButton';
-import { loaderOne } from '../../Components/Loaders/AnimatedLoaderFiles';
+import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import PhoneNumberInput from '../../Components/PhoneNumberInput';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
 import strings from '../../constants/lang';
-import { resetStackAndNavigate } from '../../navigation/NavigationService';
+import {resetStackAndNavigate} from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import colors from '../../styles/colors';
 import {
   moderateScale,
-  moderateScaleVertical
+  moderateScaleVertical,
 } from '../../styles/responsiveSize';
-import { MyDarkTheme } from '../../styles/theme';
-import { enums } from '../../utils/enums';
-import { showError } from '../../utils/helperFunctions';
+import {MyDarkTheme} from '../../styles/theme';
+import {enums} from '../../utils/enums';
+import {showError} from '../../utils/helperFunctions';
 import {
   fbLogin,
   googleLogin,
   handleAppleLogin,
-  _twitterSignIn
+  _twitterSignIn,
 } from '../../utils/socialLogin';
-import { checkIsAdmin } from '../../utils/utils';
+import {checkIsAdmin} from '../../utils/utils';
 import validator from '../../utils/validations';
 import stylesFunc from './styles';
-
 
 export default function Login({navigation}) {
   const navigation_ = useNavigation();
@@ -173,6 +173,7 @@ export default function Login({navigation}) {
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
       dialCode: mobilNo.focus ? mobilNo.callingCode : '',
       countryData: mobilNo.focus ? mobilNo.cca2 : '',
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
     console.log('chck login data >>>', data);
@@ -263,7 +264,6 @@ export default function Login({navigation}) {
     console.log(error, 'error>error');
     updateState({isLoading: false});
     if (error?.data && !error?.data?.user_exists) {
-     
       Alert.alert('', error?.message, [
         {
           text: 'Cancel',
@@ -299,6 +299,7 @@ export default function Login({navigation}) {
     data['device_type'] = Platform.OS;
     data['device_token'] = DeviceInfo.getUniqueId();
     data['fcm_token'] = !!fcmToken ? fcmToken : DeviceInfo.getUniqueId();
+    data['is_vendor_app'] = 1;
 
     let query = '';
     if (
@@ -592,7 +593,7 @@ export default function Login({navigation}) {
               <View style={styles.hyphen} />
             </View>
           ) : null}
-                   <View
+          <View
             style={{
               flexDirection: 'column',
             }}>

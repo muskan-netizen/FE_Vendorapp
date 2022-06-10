@@ -62,6 +62,7 @@ export default function OtpVerification({navigation, route}) {
       device_token: DeviceInfo.getUniqueId(),
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
       countryData: paramData?.countryData,
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
 
@@ -120,6 +121,7 @@ export default function OtpVerification({navigation, route}) {
       device_type: Platform.OS,
       device_token: DeviceInfo.getUniqueId(),
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
     console.log('sending data', data);

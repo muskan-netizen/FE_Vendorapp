@@ -26,8 +26,8 @@ import validations from '../../utils/validations';
 import stylesFunc from './styles';
 import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import TextInputWithUnderlineAndLabel from '../../Components/TextInputWithUnderlineAndLabel';
-import { useDarkMode } from 'react-native-dark-mode';
-import { getCartDetail } from '../../redux/actions/cart';
+import {useDarkMode} from 'react-native-dark-mode';
+import {getCartDetail} from '../../redux/actions/cart';
 
 export default function OtpVerificationTemplateFour({navigation, route}) {
   const paramData = route?.params;
@@ -67,6 +67,7 @@ export default function OtpVerificationTemplateFour({navigation, route}) {
       device_token: DeviceInfo.getUniqueId(),
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
       countryData: paramData?.countryData,
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
 
@@ -125,6 +126,7 @@ export default function OtpVerificationTemplateFour({navigation, route}) {
       device_type: Platform.OS,
       device_token: DeviceInfo.getUniqueId(),
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
     actions
@@ -157,63 +159,64 @@ export default function OtpVerificationTemplateFour({navigation, route}) {
     }, 500);
   };
 
-    //Login api fucntion
-    const _onLogin = async () => {
-      let fcmToken = await AsyncStorage.getItem('fcmToken');
-  
-      const checkValid = isValidData();
-      if (!checkValid) {
-        return;
-      }
-  
-      let data = {
-        username: 'infra@code-brew.com',
-        password: '',
-        device_type: Platform.OS,
-        device_token: DeviceInfo.getUniqueId(),
-        fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
-        dialCode: '',
-        countryData: '',
-      };
-  
-      // let data = {
-      //   username: email.focus ? email.value : mobilNo.phoneNo,
-      //   password: password,
-      //   device_type: Platform.OS,
-      //   device_token: DeviceInfo.getUniqueId(),
-      //   fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
-      //   dialCode: mobilNo.focus ? mobilNo.callingCode : '',
-      //   countryData: mobilNo.focus ? mobilNo.cca2 : '',
-      // };
-      updateState({isLoading: true});
-      actions
-        .loginUsername(data, {
-          code: appData?.profile?.code,
-          currency: currencies?.primary_currency?.id,
-          language: languages?.primary_language?.id,
-          systemuser: DeviceInfo.getUniqueId(),
-        })
-        .then((res) => {
-          if (!!res.data) {
-            res.data.is_phone
-              ? navigation.navigate(navigationStrings.OTP_VERIFICATION, {
-                  username: mobilNo?.phoneNo,
-                  dialCode: mobilNo?.callingCode,
-                  countryData: mobilNo?.cca2,
-                })
-              : !!res.data?.client_preference?.verify_email ||
-                !!res.data?.client_preference?.verify_phone
-              ? !!res.data?.verify_details?.is_email_verified &&
-                !!res.data?.verify_details?.is_phone_verified
-                ? navigation.push(navigationStrings.TAB_ROUTES)
-                : moveToNewScreen(navigationStrings.VERIFY_ACCOUNT, {})()
-              : navigation.push(navigationStrings.TAB_ROUTES);
-          }
-          updateState({isLoading: false});
-          getCartDetail();
-        })
-        .catch(errorMethod);
+  //Login api fucntion
+  const _onLogin = async () => {
+    let fcmToken = await AsyncStorage.getItem('fcmToken');
+
+    const checkValid = isValidData();
+    if (!checkValid) {
+      return;
+    }
+
+    let data = {
+      username: 'infra@code-brew.com',
+      password: '',
+      device_type: Platform.OS,
+      device_token: DeviceInfo.getUniqueId(),
+      fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
+      dialCode: '',
+      countryData: '',
+      is_vendor_app: 1,
     };
+
+    // let data = {
+    //   username: email.focus ? email.value : mobilNo.phoneNo,
+    //   password: password,
+    //   device_type: Platform.OS,
+    //   device_token: DeviceInfo.getUniqueId(),
+    //   fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
+    //   dialCode: mobilNo.focus ? mobilNo.callingCode : '',
+    //   countryData: mobilNo.focus ? mobilNo.cca2 : '',
+    // };
+    updateState({isLoading: true});
+    actions
+      .loginUsername(data, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+        systemuser: DeviceInfo.getUniqueId(),
+      })
+      .then((res) => {
+        if (!!res.data) {
+          res.data.is_phone
+            ? navigation.navigate(navigationStrings.OTP_VERIFICATION, {
+                username: mobilNo?.phoneNo,
+                dialCode: mobilNo?.callingCode,
+                countryData: mobilNo?.cca2,
+              })
+            : !!res.data?.client_preference?.verify_email ||
+              !!res.data?.client_preference?.verify_phone
+            ? !!res.data?.verify_details?.is_email_verified &&
+              !!res.data?.verify_details?.is_phone_verified
+              ? navigation.push(navigationStrings.TAB_ROUTES)
+              : moveToNewScreen(navigationStrings.VERIFY_ACCOUNT, {})()
+            : navigation.push(navigationStrings.TAB_ROUTES);
+        }
+        updateState({isLoading: false});
+        getCartDetail();
+      })
+      .catch(errorMethod);
+  };
 
   return (
     <WrapperContainer isLoadingB={isLoading} source={loaderOne}>
@@ -233,8 +236,8 @@ export default function OtpVerificationTemplateFour({navigation, route}) {
                 ? imagePath.icBackb
                 : imagePath.back
             } */}
-            <Image
-            source={ imagePath.backArrow }
+          <Image
+            source={imagePath.backArrow}
             style={{transform: [{scaleX: I18nManager.isRTL ? -1 : 1}]}}
           />
         </TouchableOpacity>
@@ -255,30 +258,49 @@ export default function OtpVerificationTemplateFour({navigation, route}) {
             marginTop: moderateScaleVertical(20),
             marginHorizontal: moderateScale(24),
           }}>
-          <Text style={[styles.header,{ textAlign: 'left' }]}>{'OTP code sent'+ strings.OTP_SENT}</Text>
-          <Text style={[styles.txtSmall,{ textAlign: 'left', marginTop: moderateScaleVertical(5), fontFamily: fontFamily.regular, paddingRight: moderateScale(40), fontSize: textScale(13) }]}>{'Enter the OTP code we sent via SMS to your registered phone number *******'}</Text>
+          <Text style={[styles.header, {textAlign: 'left'}]}>
+            {'OTP code sent' + strings.OTP_SENT}
+          </Text>
+          <Text
+            style={[
+              styles.txtSmall,
+              {
+                textAlign: 'left',
+                marginTop: moderateScaleVertical(5),
+                fontFamily: fontFamily.regular,
+                paddingRight: moderateScale(40),
+                fontSize: textScale(13),
+              },
+            ]}>
+            {
+              'Enter the OTP code we sent via SMS to your registered phone number *******'
+            }
+          </Text>
           <View style={{height: moderateScaleVertical(20)}} />
           {/* {!!userData?.client_preference?.verify_phone ? (
             !userData?.verify_details?.is_phone_verified && ( */}
-        
-            <TextInputWithUnderlineAndLabel
-                onChangeText={(text) => updateState({phoneOTP: text})}
-                value={phoneOTP}
-                label={`${strings.OTP} *`}
-                autoCapitalize={'none'}
-                containerStyle={{marginVertical: moderateScaleVertical(10), width: '100%'}}
-                txtInputStyle={{
-                  fontFamily: fontFamily.regular,
-                  color: isDarkMode ? MyDarkTheme.colors.text : colors.black,
-                }}
-                undnerlinecolor={colors.textGreyB}
-                labelStyle={{
-                  color: colors.black,
-                  textTransform: 'uppercase',
-                  fontSize: textScale(12),
-                }}
-              />
-           
+
+          <TextInputWithUnderlineAndLabel
+            onChangeText={(text) => updateState({phoneOTP: text})}
+            value={phoneOTP}
+            label={`${strings.OTP} *`}
+            autoCapitalize={'none'}
+            containerStyle={{
+              marginVertical: moderateScaleVertical(10),
+              width: '100%',
+            }}
+            txtInputStyle={{
+              fontFamily: fontFamily.regular,
+              color: isDarkMode ? MyDarkTheme.colors.text : colors.black,
+            }}
+            undnerlinecolor={colors.textGreyB}
+            labelStyle={{
+              color: colors.black,
+              textTransform: 'uppercase',
+              fontSize: textScale(12),
+            }}
+          />
+
           {/* <TouchableOpacity
               onPress={() => onVerify('phone', phoneOTP)}
               style={{

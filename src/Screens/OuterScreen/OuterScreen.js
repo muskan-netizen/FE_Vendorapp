@@ -103,6 +103,7 @@ export default function OuterScreen({navigation}) {
     data['device_type'] = Platform.OS;
     data['device_token'] = DeviceInfo.getUniqueId();
     data['fcm_token'] = !!fcmToken ? fcmToken : DeviceInfo.getUniqueId();
+    data['is_vendor_app'] = 1;
 
     let query = '';
     if (
@@ -262,7 +263,7 @@ export default function OuterScreen({navigation}) {
 
   useEffect(() => {
     const all_languages = [...languages.all_languages];
-    
+
     all_languages.forEach((itm, indx) => {
       if (languages?.primary_language?.id === itm?.id) {
         all_languages[indx].isActive = true;

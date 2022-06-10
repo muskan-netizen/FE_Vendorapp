@@ -10,7 +10,6 @@
 		0C0B1FCC280EB809007AC5E7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		0C0B1FCD280EB809007AC5E7 /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		0C0B1FCE280EB809007AC5E7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		0C0B1FD0280EB809007AC5E7 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		0C0B1FD3280EB809007AC5E7 /* Eina02-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3826DFBC2200C27F72 /* Eina02-Regular.ttf */; };
 		0C0B1FD5280EB809007AC5E7 /* SFProDisplay-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78C2681E47000CC5BA2 /* SFProDisplay-Regular.ttf */; };
 		0C0B1FD6280EB809007AC5E7 /* Futura-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7902681E47100CC5BA2 /* Futura-Medium.ttf */; };
@@ -38,7 +37,8 @@
 		0C0B1FFC280EB86B007AC5E7 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C0B1FFB280EB86B007AC5E7 /* Images.xcassets */; };
 		0C0B1FFE280EB884007AC5E7 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0C0B1FFD280EB884007AC5E7 /* GoogleService-Info.plist */; };
 		5931CD7BEEDC7A1CC03FC0B9 /* libPods-available_pods-Carlitoo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D2C7E08286A2D814CB091F9 /* libPods-available_pods-Carlitoo.a */; };
-		69CDD45AF792CE66610FB0DC /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2BD692E1188F700FCDB4CC4D /* libPods-available_pods-GoMeat.a */; };
+		69CDD45AF792CE66610FB0DC /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
+		703E7895ACC927C062BEE21D /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 830EED5C1E2475C70FDCD0D9 /* libPods-available_pods-GoMeat.a */; };
 		848BF6F92767588A00DAA1EB /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		848BF6FA2767588A00DAA1EB /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		848BF6FB2767588A00DAA1EB /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -449,6 +449,7 @@
 		81D5BEE76E45160A520CA957 /* Pods-available_pods-QuickQuick.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-QuickQuick.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-QuickQuick/Pods-available_pods-QuickQuick.debug.xcconfig"; sourceTree = "<group>"; };
 		827151CB9AB016F4E8876009 /* Pods-available_pods-Servze.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Servze.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Servze/Pods-available_pods-Servze.debug.xcconfig"; sourceTree = "<group>"; };
 		8279426FFAC7BD9BB9E7CEBD /* Pods-available_pods-SunshineRideshare.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-SunshineRideshare.release.xcconfig"; path = "Target Support Files/Pods-available_pods-SunshineRideshare/Pods-available_pods-SunshineRideshare.release.xcconfig"; sourceTree = "<group>"; };
+		830EED5C1E2475C70FDCD0D9 /* libPods-available_pods-GoMeat.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-GoMeat.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		844FDD1C2673989300C16835 /* CircularStd-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Bold.ttf"; sourceTree = "<group>"; };
 		844FDD1D2673989300C16835 /* CircularStd-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Medium.otf"; sourceTree = "<group>"; };
 		844FDD1E2673989300C16835 /* CircularStd-Book.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Book.otf"; sourceTree = "<group>"; };
@@ -864,7 +865,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3196F8F9CBD98EF4037B45D /* BuildFile in Frameworks */,
-				69CDD45AF792CE66610FB0DC /* libPods-available_pods-GoMeat.a in Frameworks */,
+				69CDD45AF792CE66610FB0DC /* BuildFile in Frameworks */,
+				703E7895ACC927C062BEE21D /* libPods-available_pods-GoMeat.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1630,6 +1632,7 @@
 				60AA99DAA3E0C285310F68FE /* libPods-available_pods-Onscart.a */,
 				B630BFEB65B533B7163BC95F /* libPods-available_pods-RoyoOrder.a */,
 				B730B90D3357693C840FA437 /* libPods-available_pods-QSeek.a */,
+				830EED5C1E2475C70FDCD0D9 /* libPods-available_pods-GoMeat.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
