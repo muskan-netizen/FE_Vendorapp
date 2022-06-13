@@ -181,7 +181,7 @@ const RoyoAccounts = (props) => {
   return (
     <WrapperContainer
       bgColor="white"
-      isLoadingB={isLoading}
+      // isLoadingB={isLoading}
       source={loaderOne}
       statusBarColor="white"
       barStyle="dark-content">
