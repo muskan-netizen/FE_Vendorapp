@@ -7,8 +7,10 @@ import {
   Image,
   TouchableOpacity,
   Share,
+  SafeAreaView,
 } from 'react-native';
 import {useSelector} from 'react-redux';
+import ButtonComponent from '../../../Components/ButtonComponent';
 import Header from '../../../Components/Header';
 import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../../Components/WrapperContainer';
@@ -23,8 +25,11 @@ import {
   moderateScale,
   moderateScaleVertical,
   textScale,
+  width,
 } from '../../../styles/responsiveSize';
 import {showError} from '../../../utils/helperFunctions';
+import QRCodeScanner from 'react-native-qrcode-scanner';
+import {RNCamera} from 'react-native-camera';
 
 const RoyoAccounts = (props) => {
   const {navigation} = props;
@@ -35,10 +40,17 @@ const RoyoAccounts = (props) => {
     isLoading: false,
     isRefreshing: false,
     vendorDetail: {},
+    isScanner: false,
   });
 
-  const {selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail} =
-    state;
+  const {
+    selectedVendor,
+    vendor_list,
+    isLoading,
+    isRefreshing,
+    vendorDetail,
+    isScanner,
+  } = state;
   const {appData, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
@@ -165,18 +177,86 @@ const RoyoAccounts = (props) => {
       onPress: () =>
         navigation.navigate(navigationStrings.ROYO_VENDOR_TRANSACTIONS),
     },
-    // {
-    //   text: 'Payment Settings',
-    //   image: imagePath.paymentSettinRoyo,
-    //   onPress: () =>
-    //     navigation.navigate(navigationStrings.ROYO_VENDOR_PAYMENT_SETTINGS),
-    // },
+    {
+      text: 'Scan QR',
+      image: imagePath.paymentSettinRoyo,
+      onPress: () =>
+        updateState({
+          isScanner: true,
+        }),
+    },
     {
       text: 'Signout',
       image: imagePath.signoutRoyo,
       onPress: userlogout,
     },
   ];
+
+  const barcodeReceived = (event) => {
+    console.log(event, 'event>event>event');
+  };
+
+  const topContent = () => {
+    return (
+      <View
+        style={{
+          width: width,
+          position: 'absolute',
+          top: 0,
+        }}>
+        <Header
+          headerStyle={{backgroundColor: colors.white}}
+          leftIconStyle={{tintColor: colors.themeColor}}
+          leftIcon={imagePath.backArrow}
+          centerTitle={'QR Code'}
+          onPressLeft={() => updateState({isScanner: false})}
+        />
+      </View>
+    );
+  };
+
+  if (isScanner) {
+    return (
+      <WrapperContainer>
+        <QRCodeScanner
+          reactivate={true}
+          showMarker={true}
+          markerStyle={{
+            borderColor: colors.themeColor,
+          }}
+          onRead={barcodeReceived}
+          flashMode={RNCamera.Constants.FlashMode.off}
+          topContent={topContent()}
+          containerStyle={{
+            flex: 1,
+            backgroundColor: colors.black,
+          }}
+          bottomContent={
+            <View
+              style={{
+                width: width,
+                height: moderateScaleVertical(80),
+                flexDirection: 'row',
+                alignItems: 'flex-end',
+              }}>
+              <ButtonComponent
+                btnText={strings.DONE}
+                btnStyle={{
+                  backgroundColor: colors.themeColor,
+                  width: width,
+                }}
+                onPress={() =>
+                  updateState({
+                    isScanner: false,
+                  })
+                }
+              />
+            </View>
+          }
+        />
+      </WrapperContainer>
+    );
+  }
 
   return (
     <WrapperContainer

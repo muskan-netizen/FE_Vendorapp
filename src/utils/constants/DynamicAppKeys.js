@@ -7,6 +7,7 @@ const shortCodes = {
   bluebolt: 'e5a64c',
   carlitoo: '879df2',
   qseek: 'a1ffe8',
+  washvalley: 'd5403a',
 };
 
 const appIds = {
@@ -29,6 +30,10 @@ const appIds = {
   qseek: Platform.select({
     ios: 'com.app.qseek.vendor',
     android: 'com.app.qseek.vendor',
+  }),
+  washvalley: Platform.select({
+    ios: 'com.app.washvalley.vendor',
+    android: 'com.app.washvalley.vendor',
   }),
 };
 
