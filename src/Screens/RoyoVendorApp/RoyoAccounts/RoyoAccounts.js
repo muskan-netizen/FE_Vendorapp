@@ -40,20 +40,15 @@ const RoyoAccounts = (props) => {
     isLoading: false,
     isRefreshing: false,
     vendorDetail: {},
-    isScanner: false,
   });
 
-  const {
-    selectedVendor,
-    vendor_list,
-    isLoading,
-    isRefreshing,
-    vendorDetail,
-    isScanner,
-  } = state;
+  const {selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail} =
+    state;
   const {appData, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
+  let businessType = appData?.profile?.preferences?.business_type || null;
+
   const userData = useSelector((state) => state.auth.userData);
   const updateState = (data) => setState((state) => ({...state, ...data}));
 
@@ -177,13 +172,10 @@ const RoyoAccounts = (props) => {
       onPress: () =>
         navigation.navigate(navigationStrings.ROYO_VENDOR_TRANSACTIONS),
     },
-    {
+    businessType == 'laundry' && {
       text: 'Scan QR',
       image: imagePath.paymentSettinRoyo,
-      onPress: () =>
-        updateState({
-          isScanner: true,
-        }),
+      onPress: () => navigation.navigate(navigationStrings.QR_ORDERS),
     },
     {
       text: 'Signout',
@@ -191,72 +183,6 @@ const RoyoAccounts = (props) => {
       onPress: userlogout,
     },
   ];
-
-  const barcodeReceived = (event) => {
-    console.log(event, 'event>event>event');
-  };
-
-  const topContent = () => {
-    return (
-      <View
-        style={{
-          width: width,
-          position: 'absolute',
-          top: 0,
-        }}>
-        <Header
-          headerStyle={{backgroundColor: colors.white}}
-          leftIconStyle={{tintColor: colors.themeColor}}
-          leftIcon={imagePath.backArrow}
-          centerTitle={'QR Code'}
-          onPressLeft={() => updateState({isScanner: false})}
-        />
-      </View>
-    );
-  };
-
-  if (isScanner) {
-    return (
-      <WrapperContainer>
-        <QRCodeScanner
-          reactivate={true}
-          showMarker={true}
-          markerStyle={{
-            borderColor: colors.themeColor,
-          }}
-          onRead={barcodeReceived}
-          flashMode={RNCamera.Constants.FlashMode.off}
-          topContent={topContent()}
-          containerStyle={{
-            flex: 1,
-            backgroundColor: colors.black,
-          }}
-          bottomContent={
-            <View
-              style={{
-                width: width,
-                height: moderateScaleVertical(80),
-                flexDirection: 'row',
-                alignItems: 'flex-end',
-              }}>
-              <ButtonComponent
-                btnText={strings.DONE}
-                btnStyle={{
-                  backgroundColor: colors.themeColor,
-                  width: width,
-                }}
-                onPress={() =>
-                  updateState({
-                    isScanner: false,
-                  })
-                }
-              />
-            </View>
-          }
-        />
-      </WrapperContainer>
-    );
-  }
 
   return (
     <WrapperContainer

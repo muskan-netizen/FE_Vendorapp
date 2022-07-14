@@ -22,11 +22,13 @@ import {
   SOTRE_VENDORS,
   STORE_VENDOR_COUNT,
   ALL_VENDOR_ORDERS,
+  GET_ORDER_QRCODE,
+  CLEAR_ORDER_FROM_BAG,
 } from '../../config/urls';
-import { apiGet, apiPost } from '../../utils/utils';
+import {apiGet, apiPost} from '../../utils/utils';
 import store from '../store';
 import types from '../types';
-const { dispatch } = store;
+const {dispatch} = store;
 
 //Get Order Detail For Billing
 export function getOrderDetailForBilling(data = {}, headers = {}) {
@@ -296,16 +298,22 @@ export function acceptRejectDriveUpdate(data = {}, headers = {}) {
   });
 }
 
-
 export function storeVendors(query, headers = {}) {
-  return apiGet(SOTRE_VENDORS + query, {}, headers)
+  return apiGet(SOTRE_VENDORS + query, {}, headers);
 }
 
 export function vendorOrderCount(query, headers = {}) {
-  return apiGet(STORE_VENDOR_COUNT + query, {}, headers)
+  return apiGet(STORE_VENDOR_COUNT + query, {}, headers);
 }
 
 export function allVendorOrders(query, headers = {}) {
-  return apiGet(ALL_VENDOR_ORDERS + query, {}, headers)
+  return apiGet(ALL_VENDOR_ORDERS + query, {}, headers);
 }
 
+export function getOrderByQrScan(query, headers = {}) {
+  return apiGet(GET_ORDER_QRCODE + query, {}, headers);
+}
+
+export function clearBagOrders(query, headers = {}) {
+  return apiGet(CLEAR_ORDER_FROM_BAG + query, {}, headers);
+}

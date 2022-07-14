@@ -7,7 +7,6 @@ export {default as VerifyAccount} from './VerifyAccount/VerifyAccount';
 export {default as ForgotPassword} from './ForgotPassword/ForgotPassword';
 export {default as WebLinks} from './WebLinks/WebLinks';
 
-
 // vendor App screens
 export {default as RoyoHome} from './RoyoVendorApp/RoyoHome/RoyoHome';
 export {default as RoyoOrder} from './RoyoVendorApp/RoyoOrder/RoyoOrder';
@@ -20,3 +19,5 @@ export {default as RoyoAddProduct} from './RoyoVendorApp/RoyoAddProduct/RoyoAddP
 export {default as VendorList} from './VendorList/VendorList';
 export {default as ProductDetail} from './ProductDetail/ProductDetail';
 export {default as OrderDetail} from './OrderDetail/OrderDetail';
+export {default as QrOrders} from './RoyoVendorApp/QrOrders/QrOrders';
+export {default as QrOrderDetail} from './RoyoVendorApp/QrOrders/QrOrderDetail';
