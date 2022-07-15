@@ -311,9 +311,17 @@ export function allVendorOrders(query, headers = {}) {
 }
 
 export function getOrderByQrScan(query, headers = {}) {
+  console.log(query, 'query>>>>query');
   return apiGet(GET_ORDER_QRCODE + query, {}, headers);
 }
 
 export function clearBagOrders(query, headers = {}) {
   return apiGet(CLEAR_ORDER_FROM_BAG + query, {}, headers);
+}
+
+export function saveScannedQrValue(data) {
+  dispatch({
+    type: types.SCANNED_QR_VALUE,
+    payload: data,
+  });
 }

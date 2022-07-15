@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import WrapperContainer from '../../../Components/WrapperContainer';
 import QRCodeScanner from 'react-native-qrcode-scanner';
 import colors from '../../../styles/colors';
@@ -25,11 +25,15 @@ import Header from '../../../Components/Header';
 import ButtonComponent from '../../../Components/ButtonComponent';
 import OrderCard from '../../../Components/OrderCard';
 import navigationStrings from '../../../navigation/navigationStrings';
+import {useFocusEffect} from '@react-navigation/native';
+import {showError} from '../../../utils/helperFunctions';
 
 export default function QrOrders({navigation}) {
   const {appData, currencies, languages, themeColors} = useSelector(
     (state) => state?.initBoot,
   );
+  const {scannedQrValue} = useSelector((state) => state?.order);
+
   const [state, setState] = useState({
     isLoading: false,
     isScanner: true,
@@ -41,6 +45,14 @@ export default function QrOrders({navigation}) {
   const {isLoading, isScanner, isRefreshing, allOrders, fetchedQrValue} = state;
   useEffect(() => {}, []);
   const updateState = (data) => setState((state) => ({...state, ...data}));
+  useFocusEffect(
+    useCallback(() => {
+      if (scannedQrValue != '') {
+        console.log('hjghfsdjhfjsdhfh');
+        getOrdersByQrValue(scannedQrValue);
+      }
+    }, [scannedQrValue]),
+  );
 
   const topContent = () => {
     return (
@@ -62,12 +74,15 @@ export default function QrOrders({navigation}) {
   };
 
   const barcodeReceived = (event) => {
-    console.log(event, 'event>event>event');
     updateState({
       isScanner: false,
       isLoading: true,
     });
-    let query = `/${event?.data}?limit=20&page=1&type=completed`;
+    getOrdersByQrValue(event?.data);
+  };
+
+  const getOrdersByQrValue = (qrData) => {
+    let query = `/${qrData}?limit=30&page=1&type=completed`;
     actions
       .getOrderByQrScan(query, {
         code: appData?.profile?.code,
@@ -75,17 +90,18 @@ export default function QrOrders({navigation}) {
         language: languages?.primary_language?.id,
       })
       .then((res) => {
+        console.log(res, 'res>>>>>res');
         updateState({
           allOrders: res?.data?.data,
           isLoading: false,
-          fetchedQrValue: event?.data,
+          fetchedQrValue: qrData,
         });
       })
       .catch(errorMethod);
   };
 
   const errorMethod = (error) => {
-    console.log(error, 'error');
+    console.log(error, 'error>>>??');
     updateState({
       isRefreshing: false,
       isLoading: false,
@@ -169,7 +185,11 @@ export default function QrOrders({navigation}) {
 
   return (
     <WrapperContainer isLoading={isLoading}>
-      <Header leftIcon={imagePath.icBackb} centerTitle={'Orders'} />
+      <Header
+        leftIcon={imagePath.icBackb}
+        onPressLeft={() => navigation.goBack()}
+        centerTitle={'Orders'}
+      />
 
       <FlatList
         showsVerticalScrollIndicator={false}

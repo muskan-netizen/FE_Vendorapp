@@ -175,7 +175,10 @@ const RoyoAccounts = (props) => {
     businessType == 'laundry' && {
       text: 'Scan QR',
       image: imagePath.paymentSettinRoyo,
-      onPress: () => navigation.navigate(navigationStrings.QR_ORDERS),
+      onPress: () => {
+        actions.saveScannedQrValue('');
+        navigation.navigate(navigationStrings.QR_ORDERS);
+      },
     },
     {
       text: 'Signout',

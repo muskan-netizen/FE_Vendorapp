@@ -40,6 +40,7 @@ import strings from '../../../constants/lang';
 
 const RoyoOrderDetail = ({navigation, route}) => {
   const {data, selectedVendor, fetchedQrValue} = route.params;
+  console.log(route.params, 'route.params>>>>route.params');
   const {appData, appStyle, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
@@ -174,6 +175,7 @@ const RoyoOrderDetail = ({navigation, route}) => {
       })
       .then((res) => {
         showSuccess(res?.data);
+        actions.saveScannedQrValue(fetchedQrValue);
         navigation.goBack();
       })
       .catch(errorMethod);
