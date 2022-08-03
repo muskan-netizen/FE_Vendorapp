@@ -13,6 +13,8 @@
     "carlitooRelease": "cd android && ./gradlew assembleCarlitooRelease",
     "qseek": "react-native run-android --variant=qseekDebug --appIdSuffix=vendor",
     "qseekRelease": "cd android && ./gradlew assembleQSeekRelease",
+    "qdelo": "react-native run-android --variant=qdeloDebug --appIdSuffix=vendor",
+    "qdeloRelease": "cd android && ./gradlew assembleQdeloRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

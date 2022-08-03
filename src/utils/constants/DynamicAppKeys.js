@@ -7,6 +7,7 @@ const shortCodes = {
   bluebolt: 'e5a64c',
   carlitoo: '879df2',
   qseek: 'a1ffe8',
+  qdelo:'0fcc84',
 };
 
 const appIds = {
@@ -29,6 +30,10 @@ const appIds = {
   qseek: Platform.select({
     ios: 'com.app.qseek.vendor',
     android: 'com.app.qseek.vendor',
+  }),
+  qdelo: Platform.select({
+    ios: 'com.app.qdelo.vendor',
+    android: 'com.app.qdelo.vendor',
   }),
 };
 

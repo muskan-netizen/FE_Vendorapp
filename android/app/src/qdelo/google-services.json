@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "454626172890",
+    "project_id": "qdelo-8771f",
+    "storage_bucket": "qdelo-8771f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454626172890:android:c9fc21091c6e2dd0f62ae3",
+        "android_client_info": {
+          "package_name": "com.app.qdelo.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454626172890-3crolkrckgqtacio8ie9078kbd1gjdun.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvC4p9iJky2jWPFjNY7_0EvscTkQwysmI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454626172890-3crolkrckgqtacio8ie9078kbd1gjdun.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
