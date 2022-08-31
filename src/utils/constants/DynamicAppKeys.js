@@ -8,6 +8,7 @@ const shortCodes = {
   carlitoo: '879df2',
   qseek: 'a1ffe8',
   qdelo:'0fcc84',
+  servern:'1ba1e9'
 };
 
 const appIds = {
@@ -34,6 +35,10 @@ const appIds = {
   qdelo: Platform.select({
     ios: 'com.app.qdelo.vendor',
     android: 'com.app.qdelo.vendor',
+  }),
+  servern: Platform.select({
+    ios: 'com.app.servern.vendor',
+    android: 'com.app.servern.vendor',
   }),
 };
 

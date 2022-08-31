@@ -15,6 +15,8 @@
     "qseekRelease": "cd android && ./gradlew assembleQSeekRelease",
     "qdelo": "react-native run-android --variant=qdeloDebug --appIdSuffix=vendor",
     "qdeloRelease": "cd android && ./gradlew assembleQdeloRelease",
+    "servern": "react-native run-android --variant=servernDebug --appIdSuffix=vendor",
+    "servernRelease": "cd android && ./gradlew assembleservernRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

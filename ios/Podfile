@@ -45,6 +45,10 @@ end
 target 'Qdelo' do
  
 end
+#Servern Target
+target 'Servern' do
+ 
+end
 
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|
