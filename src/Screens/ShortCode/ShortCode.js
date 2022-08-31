@@ -86,15 +86,27 @@ export default function ShortCode({route, navigation}) {
             isShortcodePrefilled: true,
           });
           break;
+        case appIds.washvalley:
+          updateState({
+            shortCode: shortCodes.washvalley,
+            isShortcodePrefilled: true,
+          });
+          break;
         case appIds.qseek:
           updateState({
             shortCode: shortCodes.qseek,
             isShortcodePrefilled: true,
           });
           break;
-        case appIds.washvalley:
+        case appIds.qdelo:
           updateState({
-            shortCode: shortCodes.washvalley,
+            shortCode: shortCodes.qdelo,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.servern:
+          updateState({
+            shortCode: shortCodes.servern,
             isShortcodePrefilled: true,
           });
           break;

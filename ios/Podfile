@@ -41,6 +41,15 @@ target 'QSeek' do
  
 end
 
+#Qdelo Target
+target 'Qdelo' do
+ 
+end
+#Servern Target
+target 'Servern' do
+ 
+end
+
 #WashValley Target
 target 'WashValley' do
  

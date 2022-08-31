@@ -250,6 +250,26 @@ android {
             resValue "string", "app_name", "QSeek"
             resValue "string", "host_name", ""
          }
+        qdelo{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.app.qdelo.vendor'
+            resValue "string", "app_name", "qdelo"
+            resValue "string", "host_name", ""
+         }
+         servern{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.app.servern.vendor'
+            resValue "string", "app_name", "Servern Vendor"
+            resValue "string", "host_name", ""
+         }
     washvalley{
             dimension "appType"
             versionCode 1
