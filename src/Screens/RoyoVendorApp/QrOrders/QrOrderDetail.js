@@ -421,7 +421,7 @@ const RoyoOrderDetail = ({navigation, route}) => {
           {!isEmpty(userDocumentList) &&
             userDocumentList.map(renderUserDetails)}
         </View>
-        <View
+        {/* <View
           style={{
             paddingHorizontal: moderateScale(15),
           }}>
@@ -434,7 +434,7 @@ const RoyoOrderDetail = ({navigation, route}) => {
             }}
             onPress={onClearBag}
           />
-        </View>
+        </View> */}
       </ScrollView>
     </WrapperContainer>
   );

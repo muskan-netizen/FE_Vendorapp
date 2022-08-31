@@ -68,8 +68,8 @@
 		1C1DAB689D85B081D77FCA5C /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8346073D2CF9A92F994E076E /* libPods-available_pods-GoMeat.a */; };
 		58993C96C75FB577E7EDCD22 /* libPods-available_pods-WashValley.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C4B78A3ECD5ADBE960F7854D /* libPods-available_pods-WashValley.a */; };
 		5931CD7BEEDC7A1CC03FC0B9 /* libPods-available_pods-Carlitoo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D2C7E08286A2D814CB091F9 /* libPods-available_pods-Carlitoo.a */; };
-		69CDD45AF792CE66610FB0DC /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
-		703E7895ACC927C062BEE21D /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
+		69CDD45AF792CE66610FB0DC /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		703E7895ACC927C062BEE21D /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		848BF6F92767588A00DAA1EB /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		848BF6FA2767588A00DAA1EB /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		848BF6FB2767588A00DAA1EB /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -129,7 +129,7 @@
 		84E2CEBA2807F73C004D3E96 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84E2CEB92807F73C004D3E96 /* Images.xcassets */; };
 		84E2CEBE2807F884004D3E96 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 84E2CEBD2807F884004D3E96 /* GoogleService-Info.plist */; };
 		906AA10233370783D3657218 /* libPods-available_pods-QSeek.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B730B90D3357693C840FA437 /* libPods-available_pods-QSeek.a */; };
-		B3196F8F9CBD98EF4037B45D /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
+		B3196F8F9CBD98EF4037B45D /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -908,9 +908,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B3196F8F9CBD98EF4037B45D /* BuildFile in Frameworks */,
-				69CDD45AF792CE66610FB0DC /* BuildFile in Frameworks */,
-				703E7895ACC927C062BEE21D /* BuildFile in Frameworks */,
+				B3196F8F9CBD98EF4037B45D /* (null) in Frameworks */,
+				69CDD45AF792CE66610FB0DC /* (null) in Frameworks */,
+				703E7895ACC927C062BEE21D /* (null) in Frameworks */,
 				1C1DAB689D85B081D77FCA5C /* libPods-available_pods-GoMeat.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2918,7 +2918,7 @@
 				PROJECT_DEEPLINK = "${PROJECT_DEEPLINK}";
 				PROJECT_ENTITLEMENT = "";
 				PROJECT_PLIST = "$(PROJECT_PLIST)";
-				PROVISIONING_PROFILE_SPECIFIER = GoMeat;
+				PROVISIONING_PROFILE_SPECIFIER = WashValleyVendor;
 				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

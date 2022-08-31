@@ -1,7 +1,9 @@
 // export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
-export const API_BASE_URL = 'http://192.168.97.160:9091/api/v1'; //preet sir
+// export const API_BASE_URL = 'http://192.168.97.160:9091/api/v1'; //preet sir
 // export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
 // export const API_BASE_URL = 'https://order.carlitoo.com/api/v1';
+export const API_BASE_URL =
+  'https://washvalley-order.netsolutionindia.com/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');
