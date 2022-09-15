@@ -98,7 +98,8 @@
 		84E2CEBA2807F73C004D3E96 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84E2CEB92807F73C004D3E96 /* Images.xcassets */; };
 		84E2CEBE2807F884004D3E96 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 84E2CEBD2807F884004D3E96 /* GoogleService-Info.plist */; };
 		C3D722433D09463EFA774AD6 /* libPods-available_pods-Qdelo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55572E3AA2C692548C96C6E4 /* libPods-available_pods-Qdelo.a */; };
-		CF19BBF962B2C8F285DC3296 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		CF19BBF962B2C8F285DC3296 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
+		D6AD136A8848B49FB584827E /* libPods-available_pods-GoMeat.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A2E5FA4FFBD50C98BF9D7045 /* libPods-available_pods-GoMeat.a */; };
 		E842FE69289D2CCC00112F20 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		E842FE6A289D2CCC00112F20 /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		E842FE6B289D2CCC00112F20 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -224,6 +225,7 @@
 		84F4679626A7F27500D378D5 /* Royo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Royo.swift; sourceTree = "<group>"; };
 		A209F3C5D2C9D915848C31B9 /* Pods-available_pods-Qdelo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Qdelo.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Qdelo/Pods-available_pods-Qdelo.debug.xcconfig"; sourceTree = "<group>"; };
 		A2490BE423BE7A708375CDC5 /* Pods-available_pods-GoMeat.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-GoMeat.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-GoMeat/Pods-available_pods-GoMeat.debug.xcconfig"; sourceTree = "<group>"; };
+		A2E5FA4FFBD50C98BF9D7045 /* libPods-available_pods-GoMeat.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-GoMeat.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC7972A740FABFC7851FAC07 /* libPods-available_pods-Carlitoo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Carlitoo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B251F6523834D32CEB3471B2 /* Pods-available_pods-QSeek.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-QSeek.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-QSeek/Pods-available_pods-QSeek.debug.xcconfig"; sourceTree = "<group>"; };
 		D15488722DAE596E7F268FC2 /* libPods-available_pods-QSeek.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-QSeek.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -256,7 +258,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CF19BBF962B2C8F285DC3296 /* (null) in Frameworks */,
+				CF19BBF962B2C8F285DC3296 /* BuildFile in Frameworks */,
+				D6AD136A8848B49FB584827E /* libPods-available_pods-GoMeat.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -363,6 +366,7 @@
 				D15488722DAE596E7F268FC2 /* libPods-available_pods-QSeek.a */,
 				55572E3AA2C692548C96C6E4 /* libPods-available_pods-Qdelo.a */,
 				36A6B8723E083A5B7485E7EF /* libPods-available_pods-Servern.a */,
+				A2E5FA4FFBD50C98BF9D7045 /* libPods-available_pods-GoMeat.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
