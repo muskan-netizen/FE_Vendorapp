@@ -125,5 +125,7 @@ export default {
   SCROLLABLE_CATEGORY: 'ScrollableCategory',
   TABROUTESVENDORNEW: 'TabRoutesVendorNewTemplate',
   AuthorizeNet: 'AuthorizeNet',
-  KONGOPAY:"KongoPay"
+  KONGOPAY: 'KongoPay',
+  QR_ORDERS: 'QrOrders',
+  QR_ORDER_DETAIL: 'QrOrderDetail',
 };

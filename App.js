@@ -137,7 +137,7 @@ const App = () => {
   useEffect(() => {
     (async () => {
       const userData = await getUserData();
-      // notificationConfig();
+      notificationConfig();
       const {dispatch} = store;
       if (userData && !!userData.auth_token) {
         dispatch({

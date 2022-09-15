@@ -7,8 +7,9 @@ const shortCodes = {
   bluebolt: 'e5a64c',
   carlitoo: '879df2',
   qseek: 'a1ffe8',
-  qdelo:'0fcc84',
-  servern:'1ba1e9'
+  qdelo: '0fcc84',
+  servern: '1ba1e9',
+  washvalley: 'd5403a',
 };
 
 const appIds = {
@@ -39,6 +40,10 @@ const appIds = {
   servern: Platform.select({
     ios: 'com.app.servern.vendor',
     android: 'com.app.servern.vendor',
+  }),
+  washvalley: Platform.select({
+    ios: 'com.app.washvalley.vendor',
+    android: 'com.app.washvalley.vendor',
   }),
 };
 
