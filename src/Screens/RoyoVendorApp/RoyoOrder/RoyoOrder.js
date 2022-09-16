@@ -23,11 +23,14 @@ import colors from '../../../styles/colors';
 import {
   moderateScale,
   moderateScaleVertical,
+  textScale,
 } from '../../../styles/responsiveSize';
 import {showError} from '../../../utils/helperFunctions';
 import {getItem} from '../../../utils/utils';
 import stylesFunc from './styles';
 import _, {debounce} from 'lodash';
+import { Text } from 'react-native';
+import RejectResonModal from '../../../Components/RejectResonModal';
 
 let dataLimit = 20;
 let vendorLimit = 50;
@@ -58,6 +61,10 @@ const RoyoOrder = (props) => {
     activeIndex: 0,
     isBleDevice: false,
     isVendorSelectModal: false,
+    isRejectResonModal:false,
+   
+    rejectedOrder:null,
+    reason:''
   });
   const {
     isLoadingB,
@@ -66,6 +73,9 @@ const RoyoOrder = (props) => {
     activeIndex,
     isBleDevice,
     isVendorSelectModal,
+    isRejectResonModal,
+    reason,
+    rejectedOrder
   } = state;
 
   const updateState = (data) => setState((state) => ({...state, ...data}));
@@ -100,6 +110,7 @@ const RoyoOrder = (props) => {
   }, []);
 
   useEffect(() => {
+
     getAllVendorOrder();
   }, [activeIndex, storeSelectedVendor]);
 
@@ -211,12 +222,21 @@ const RoyoOrder = (props) => {
     });
     showError(error?.message || error?.error);
   };
-
+  const removeItemfromData=(id)=>{
+    let newarray=[...data]
+    newarray =newarray.filter(item=>item.id!==id)
+    setData(newarray)
+   
+}
   const updateOrderStatus = (acceptRejectData, status) => {
     let data = {};
+    if(status== 8) {
+      data["reject_reason"]=reason
+    }
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = storeSelectedVendor?.id;
     data['order_status_option_id'] = status;
+
     updateState({isLoadingB: true});
     actions
       .updateOrderStatus(data, {
@@ -226,11 +246,13 @@ const RoyoOrder = (props) => {
         // systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
+        console.log(res,"ressssss")
         updateState({
           isLoadingB: false,
         });
         if (res && res.status == 'success') {
-          getAllVendorOrder(storeSelectedVendor.id);
+          // getAllVendorOrder(storeSelectedVendor.id);
+          removeItemfromData(acceptRejectData?.id)
         }
       })
       .catch(errorMethod);
@@ -278,6 +300,14 @@ const RoyoOrder = (props) => {
       selectedVendor: storeSelectedVendor,
     });
   };
+
+  const onRejectPress = (item,status)=>{
+    updateState({
+      isRejectResonModal:true,
+      rejectedOrder:item,
+     
+    })
+  }
   const renderOrders = ({item, index}) => {
     return (
       <TouchableOpacity
@@ -293,6 +323,7 @@ const RoyoOrder = (props) => {
           onPress={() => orderDetail(item)}
           item={item}
           isBleDevice={isBleDevice}
+          onRejectPress={onRejectPress}
         />
       </TouchableOpacity>
     );
@@ -305,7 +336,21 @@ const RoyoOrder = (props) => {
     }
     console.log('end reached');
   };
-
+const onClose=()=>{
+  updateState({
+    isRejectResonModal:false
+  })
+}
+ //On change in textinput field
+ const _onChangeText = (key) => (val) => {
+  updateState({[key]: val});
+};
+const onSubmit = ()=>{
+  updateOrderStatus(rejectedOrder,8)
+  updateState({
+    isRejectResonModal:false
+  })
+}
   return (
     <WrapperContainer
       bgColor="white"
@@ -373,6 +418,16 @@ const RoyoOrder = (props) => {
           />
         </View>
       </Modal>
+      {
+        !!isRejectResonModal && (
+          <RejectResonModal 
+           isVisible={isRejectResonModal}
+           onClose={onClose}
+           onSubmit={onSubmit}
+           onChangeText={_onChangeText('reason')}
+          />
+        )
+      }
     </WrapperContainer>
   );
 };

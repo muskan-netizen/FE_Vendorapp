@@ -51,7 +51,7 @@ const GradientButton = ({
         colors={
           colorsArray
             ? colorsArray
-            : [themeColors?.primary_color, themeColors?.primary_color]
+            : [colors.themeColor, themeColors?.primary_color]
         }>
         {!!indicator ? (
           <ActivityIndicator size="small" color={indicatorColor} />

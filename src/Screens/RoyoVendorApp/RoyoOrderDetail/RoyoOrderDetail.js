@@ -308,20 +308,20 @@ const RoyoOrderDetail = (props) => {
               {Number(data.payable_amount).toFixed(2)}
             </Text>
           </View>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        
+          {/* <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.DELIVERYFEE}</Text>
             <Text style={styles.font15Semibold}>
               {currencies?.primary_currency?.symbol}{' '}
               {Number(data.total_delivery_fee).toFixed(2)}
             </Text>
-          </View>
+          </View> */}
           <View style={styles.dashLine} />
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.TOTAL}</Text>
             <Text style={{...styles.font15Semibold, color: colors.themeColor2}}>
               {`${currencies?.primary_currency?.symbol} ${Number(
-                parseFloat(data.payable_amount) +
-                  parseFloat(data.total_delivery_fee),
+                parseFloat(data.payable_amount) 
               ).toFixed(2)}`}
             </Text>
           </View>

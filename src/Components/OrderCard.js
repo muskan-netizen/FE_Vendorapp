@@ -24,6 +24,7 @@ const OrderCard = (props) => {
     onPress = () => { },
     updateOrderStatus,
     isBleDevice = false,
+    onRejectPress=()=>{}
   } = props;
   let count = item.item_count - 1;
   return (
@@ -156,7 +157,7 @@ const OrderCard = (props) => {
               btnText="Reject"
               btnTextStyle={styles.btnText}
               btnStyle={styles.btnContainer}
-              onPress={() => updateOrderStatus(item, 8)}
+              onPress={() => onRejectPress(item, 8)}
             />
             <ButtonWithLoader
               btnText="Confirm"

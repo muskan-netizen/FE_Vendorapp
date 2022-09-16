@@ -43,7 +43,7 @@ import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import {enums} from '../../../utils/enums';
 import strings from '../../../constants/lang';
 import DashboardCount from '../../../Components/DashboardCount';
-
+import RejectResonModal from '../../../Components/RejectResonModal';
 let vendorLimit = 50;
 
 const commonStyle = commonStyles({
@@ -73,6 +73,10 @@ const RoyoHome = (props) => {
     orderDate: new Date(),
     isVendorSelectModal: false,
     sales: [],
+    isRejectResonModal:false,
+   
+    rejectedOrder:null,
+    reason:''
   });
 
   const {
@@ -88,10 +92,15 @@ const RoyoHome = (props) => {
     isVendorSelectModal,
     isLoading,
     sales,
+    isRejectResonModal,
+    rejectedOrder,
+    reason
   } = state;
 
   const updateState = (data) => setState((state) => ({...state, ...data}));
-
+  const _onChangeText = (key) => (val) => {
+    updateState({[key]: val});
+  };
   const [currentVendor, setCurrVendor] = useState(null);
   const [availVendor, setAvailVendor] = useState([]);
   const [ordersCount, setOrdersCount] = useState({
@@ -105,6 +114,7 @@ const RoyoHome = (props) => {
   const vendorPage = useRef(1);
   const vendorLoadMore = useRef(true);
 
+ 
   //reset pagination values
   useEffect(() => {
     const focus = navigation.addListener('focus', () => {
@@ -119,9 +129,10 @@ const RoyoHome = (props) => {
   }, []);
 
   useEffect(() => {
+   
     fetchAllVendors();
   }, [isRefreshing]);
-
+  
   const fetchAllVendors = async () => {
     let query = `?limit=${vendorLimit}&page=1`;
     let headers = {
@@ -134,6 +145,7 @@ const RoyoHome = (props) => {
       console.log('available vendors res', isEmpty(res?.data?.data));
       if (!!res?.data && res?.data?.data?.length > 0) {
         let firstVendor = !!currentVendor ? currentVendor : res?.data?.data[0];
+       
         setAvailVendor(res.data.data);
         setCurrVendor(firstVendor);
         await availVendorCount(firstVendor?.id); //sent vendor id to fetch available vendors
@@ -150,7 +162,20 @@ const RoyoHome = (props) => {
       showError(error?.message || error?.error);
     }
   };
-
+  useEffect(() => {
+    
+    const apiInterval = setInterval(() => {
+      console.log(currentVendor?.id ,"iddddddddddddd")
+     availVendorCount(currentVendor?.id )
+     getAllVendorOrder(currentVendor?.id )
+    }, 5000);
+    return () => {
+     
+      clearInterval(apiInterval);
+    };
+  
+ 
+}, [currentVendor]);
   const fetchVendorPagination = async () => {
     let query = `?limit=${vendorLimit}&page=${vendorPage.current}`;
     let headers = {
@@ -415,6 +440,9 @@ const RoyoHome = (props) => {
   };
   const updateOrderStatus = (acceptRejectData, status) => {
     let data = {};
+    if(status === 8){
+      data['reject_reason']=reason
+    }
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = currentVendor?.id;
     data['order_status_option_id'] = status;
@@ -467,7 +495,24 @@ const RoyoHome = (props) => {
       params: {index: index},
     });
   };
-
+  const onClose=()=>{
+    updateState({
+      isRejectResonModal:false
+    })
+  }
+  const onRejectPress = (item,status)=>{
+    updateState({
+      isRejectResonModal:true,
+      rejectedOrder:item,
+      rejectedOrderStatus:status
+    })
+  }
+  const onSubmit = ()=>{
+    updateOrderStatus(rejectedOrder,8)
+    updateState({
+      isRejectResonModal:false
+    })
+  }
   const renderNewOrder = ({item, index}) => {
     return (
       <View
@@ -484,6 +529,7 @@ const RoyoHome = (props) => {
           }
           updateOrderStatus={updateOrderStatus}
           item={item}
+          onRejectPress={onRejectPress}
         />
       </View>
     );
@@ -728,6 +774,16 @@ const RoyoHome = (props) => {
           )}
         </View>
       </Modal>
+      {
+        !!isRejectResonModal && (
+          <RejectResonModal 
+           isVisible={isRejectResonModal}
+           onClose={onClose}
+           onSubmit={onSubmit}
+           onChangeText={_onChangeText('reason')}
+          />
+        )
+      }
     </WrapperContainer>
   );
 };
