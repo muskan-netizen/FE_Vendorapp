@@ -409,10 +409,11 @@ const App = () => {
   return (
     <SafeAreaProvider>
       <MenuProvider>
-        <Provider ref={blurRef} store={store}>
+        <Provider  store={store}>
           <ForegroundHandler />
           {!!progress ? progressView() : null}
           <Routes />
+        
           <NotificationModal />
         </Provider>
       </MenuProvider>

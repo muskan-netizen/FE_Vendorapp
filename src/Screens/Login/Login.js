@@ -16,6 +16,7 @@ import DeviceInfo from 'react-native-device-info';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {useSelector} from 'react-redux';
 import BorderTextInput from '../../Components/BorderTextInput';
+import ButtonComponent from '../../Components/ButtonComponent';
 import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
 import GradientButton from '../../Components/GradientButton';
 import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
@@ -71,10 +72,10 @@ export default function Login({navigation}) {
     },
     mobilNo: {
       phoneNo: '',
-      callingCode: appData?.profile.country?.phonecode
+      callingCode: !!appData?.profile.country?.phonecode
         ? appData?.profile?.country?.phonecode
         : '91',
-      cca2: appData?.profile?.country?.code
+      cca2: !!appData?.profile?.country?.code
         ? appData?.profile?.country?.code
         : 'IN',
       focus: false,
@@ -460,7 +461,7 @@ export default function Login({navigation}) {
       isLoadingB={isLoading}
       source={loaderOne}
       bgColor={isDarkMode ? MyDarkTheme.colors.background : colors.white}>
-      <View style={styles.headerContainer}>
+      {/* <View style={styles.headerContainer}>
         {!enums.isVendorStandloneApp && (
           <TouchableOpacity
             onPress={() => navigation.goBack(null)}
@@ -482,7 +483,7 @@ export default function Login({navigation}) {
             />
           </TouchableOpacity>
         )}
-      </View>
+      </View> */}
       <KeyboardAwareScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -509,13 +510,7 @@ export default function Login({navigation}) {
           {strings.ENTE_REGISTERED_EMAIL}
         </Text>
         <View style={{height: moderateScaleVertical(30)}} />
-        {/* <BorderTextInput
-            onChangeText={_onChangeText('email')}
-            placeholder={strings.YOUR_EMAIL}
-            value={email}
-            keyboardType={'email-ad
-            autoCapitalize={'none'}
-          /> */}
+       
         {!phoneInput && (
           <>
             <BorderTextInput
@@ -571,13 +566,17 @@ export default function Login({navigation}) {
             {strings.FORGOT}
           </Text>
         </View>
-
-        <GradientButton
-          containerStyle={{marginTop: moderateScaleVertical(10)}}
-          onPress={enums.isVendorStandloneApp ? _onLoginVendor : _onLogin}
-          btnText={strings.LOGIN_ACCOUNT}
+        <ButtonComponent 
+         btnText={strings.LOGIN_ACCOUNT}
+         containerStyle={{marginTop: moderateScaleVertical(10),backgroundColor:themeColors.primary_color}}
+         onPress={ _onLoginVendor }
         />
-        <View style={{marginTop: moderateScaleVertical(30)}}>
+        {/* <GradientButton
+          containerStyle={{marginTop: moderateScaleVertical(10)}}
+          onPress={ _onLoginVendor }
+          btnText={strings.LOGIN_ACCOUNT}
+        /> */}
+        {/* <View style={{marginTop: moderateScaleVertical(30)}}>
           {(!!google_login || !!fb_login || !!twitter_login || !!apple_login) &&
           !enums.isVendorStandloneApp ? (
             <View style={styles.socialRow}>
@@ -681,8 +680,8 @@ export default function Login({navigation}) {
                 </View>
               )}
           </View>
-        </View>
-        {!enums.isVendorStandloneApp && (
+        </View> */}
+        {/* {!enums.isVendorStandloneApp && (
           <View style={styles.bottomContainer}>
             <Text
               style={
@@ -702,7 +701,7 @@ export default function Login({navigation}) {
               </Text>
             </Text>
           </View>
-        )}
+        )} */}
       </KeyboardAwareScrollView>
     </WrapperContainer>
   );

@@ -187,13 +187,19 @@ const NotificationModal = () => {
       />
     </View>
   );
-
+const onclose = ()=>{
+  actions.isVendorNotification(false);
+}
   return (
     <Modal
       isVisible={!!pendingNotifications.length && isVendorNotification}
+     onBackButtonPress={onclose}
+     onBackdropPress={onclose}
       style={{
         margin: 0,
         justifyContent: 'flex-end',
+        flex:1
+        
       }}>
       <View style={{height: height / 1.8, alignItems: 'center'}}>
         <TouchableOpacity

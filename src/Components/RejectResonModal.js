@@ -26,13 +26,13 @@ const RejectResonModal = ({
 
   return (
     <Modal
-      isVisible={true}
+      isVisible={isVisible}
       style={{
         flex: 1,
       }}>
       <View
         style={{
-          height: '30%',
+          height: '40%',
           justifyContent: 'center',
           backgroundColor: colors.white,
           width: '80%',

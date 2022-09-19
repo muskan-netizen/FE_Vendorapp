@@ -291,7 +291,7 @@ dependencies {
     // For WebP support, including animated WebP
     implementation 'com.facebook.fresco:animated-webp:1.+'
     implementation 'com.facebook.fresco:webpsupport:1.+'
-    implementation project(':react-native-charts-wrapper')
+    // implementation project(':react-native-charts-wrapper')
     
 
 
