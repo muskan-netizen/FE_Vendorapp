@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useCallback, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -32,7 +32,7 @@ import Header from '../../../Components/Header';
 import {useSelector} from 'react-redux';
 import actions from '../../../redux/actions';
 import moment from 'moment';
-import {showError} from '../../../utils/helperFunctions';
+import {androidBackButtonHandler, showError} from '../../../utils/helperFunctions';
 import debounce from 'lodash.debounce';
 import {cloneDeep, isEmpty} from 'lodash';
 import {TouchableOpacity} from 'react-native';
@@ -44,6 +44,8 @@ import {enums} from '../../../utils/enums';
 import strings from '../../../constants/lang';
 import DashboardCount from '../../../Components/DashboardCount';
 import RejectResonModal from '../../../Components/RejectResonModal';
+import { useFocusEffect } from '@react-navigation/native';
+
 let vendorLimit = 50;
 
 const commonStyle = commonStyles({
@@ -241,19 +243,15 @@ const RoyoHome = (props) => {
     }
   };
 
-  useEffect(() => {
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        let invokeDefault = true;
-
-        if (invokeDefault) {
-          BackHandler.exitApp();
-        }
-      },
-    );
-    return () => backHandler.remove();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        androidBackButtonHandler,
+      );
+      return () => backHandler.remove();
+    }, []),
+  );
 
   const toggleRevenueDate = () => {
     updateState({

@@ -69,7 +69,8 @@ const OrderCard = (props) => {
             {strings.ORDER} {item?.order_number}
           </Text>
           <Text style={styles.date}>
-            {moment(new Date(item?.date_time)).format('DD-MMM, YYYY HH:mm A')}
+            {/* {moment(new Date(item?.date_time)).format('DD-MMM, YYYY HH:mm A')} */}
+            {item?.date_time}
           </Text>
         </View>
         <View
