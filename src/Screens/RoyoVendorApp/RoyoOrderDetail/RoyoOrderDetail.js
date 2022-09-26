@@ -249,9 +249,12 @@ const RoyoOrderDetail = (props) => {
         <View style={{...styles.orderNumberBox, zIndex: -1}}>
           {/* <Text style={styles.orderNumber}>Order #{data.order_number}</Text> */}
           <Text style={styles.orderNumber}>{strings.ORDERAT}:</Text>
-          <Text style={styles.orderTime}>{`${moment(data?.date_time).format(
+          {/* <Text style={styles.orderTime}>{`${moment(data?.date_time).format(
             'DD MMM,YYYY',
-          )} ${moment(data?.date_time).format('LT')} `}</Text>
+          )} ${moment(data?.date_time).format('LT')} `}</Text> */}
+          <Text style={styles.orderNumber}>
+            {data?.date_time}
+          </Text>
         </View>
         <FlatList
           bounces={false}

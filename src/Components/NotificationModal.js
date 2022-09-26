@@ -42,9 +42,11 @@ const NotificationModal = () => {
     rejectLoader: false,
     selectedOrder: null,
     isRefreshing: false,
+    
+    
   });
 
-  const {pageActive, acceptLoader, rejectLoader, selectedOrder, isRefreshing} =
+  const {pageActive, acceptLoader, rejectLoader, selectedOrder, isRefreshing,} =
     state;
 
   //update state

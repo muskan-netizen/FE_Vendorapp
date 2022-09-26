@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   },
   font13Regular: {
     fontFamily: fontFamily.regular,
-    fontSize: 13,
+    fontSize: moderateScale(12),
     color: colors.blackOpacity66,
   },
   container: {
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   },
   date: {
     fontFamily: fontFamily.regular,
-    fontSize: 13,
+    fontSize: moderateScale(12),
     color: colors.blackOpacity66,
   },
   btnText: {

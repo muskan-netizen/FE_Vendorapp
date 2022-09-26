@@ -236,7 +236,7 @@ const RoyoAccounts = (props) => {
           </View>
           {/* <Image style={{alignSelf: 'center'}} source={imagePath.edit1Royo} /> */}
         </View>
-        <View style={{marginTop: moderateScaleVertical(16)}}>
+        <View style={{marginTop: moderateScaleVertical(22)}}>
           {data.map((val, index) => {
             return (
               <TouchableOpacity
@@ -244,7 +244,7 @@ const RoyoAccounts = (props) => {
                 key={index}
                 style={{
                   flexDirection: 'row',
-                  marginVertical: moderateScaleVertical(15),
+                  marginTop: moderateScaleVertical(5),
                   alignItems: 'center',
                 }}>
                 <Image source={val.image} />

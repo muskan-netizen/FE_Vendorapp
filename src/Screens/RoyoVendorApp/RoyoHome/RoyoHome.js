@@ -45,6 +45,9 @@ import strings from '../../../constants/lang';
 import DashboardCount from '../../../Components/DashboardCount';
 import RejectResonModal from '../../../Components/RejectResonModal';
 import { useFocusEffect } from '@react-navigation/native';
+import DatePickrModal from '../../../Components/DatePickrModal';
+import { retrieveSetupIntent } from '@stripe/stripe-react-native';
+import useInterval from '../../../utils/useInterval';
 
 let vendorLimit = 50;
 
@@ -129,11 +132,11 @@ const RoyoHome = (props) => {
     });
     return focus, blur;
   }, []);
-
+  
   useEffect(() => {
    
     fetchAllVendors();
-  }, [isRefreshing]);
+  }, [isRefreshing,currentVendor]);
   
   const fetchAllVendors = async () => {
     let query = `?limit=${vendorLimit}&page=1`;
@@ -166,18 +169,23 @@ const RoyoHome = (props) => {
   };
   useEffect(() => {
     
-    const apiInterval = setInterval(() => {
-      console.log(currentVendor?.id ,"iddddddddddddd")
-     availVendorCount(currentVendor?.id )
-     getAllVendorOrder(currentVendor?.id )
-    }, 5000);
-    return () => {
-     
-      clearInterval(apiInterval);
-    };
-  
+  const apiInterval = setInterval(() => {
+           
+      availVendorCount(currentVendor?.id )
+      getAllVendorOrder(currentVendor?.id )
+   
+   
+   }, 5000);
+   return () => {
  
+    clearInterval(apiInterval);
+  };
+
 }, [currentVendor]);
+
+
+
+
   const fetchVendorPagination = async () => {
     let query = `?limit=${vendorLimit}&page=${vendorPage.current}`;
     let headers = {
@@ -263,27 +271,33 @@ const RoyoHome = (props) => {
       showOrderDate: true,
     });
   };
-  const onChangeOrderDate = (value, newDate) => {
+  const _onBackdropPress = ()=>{
+  
+    updateState({showRevenueDate: false,})
+  }
+  const onChangeOrderDate = ( newDate) => {
     if (newDate) {
+      let date=new Date(newDate)
       updateState({
-        orderDate: newDate,
+        orderDate: date,
         showOrderDate: false,
       });
-      _getRevenueDashboardData(currentVendor, newDate, 2);
+      _getRevenueDashboardData(currentVendor, date, 2);
     } else
       updateState({
         showOrderDate: false,
       });
   };
-  const onChageRevenueDate = (value, newDate) => {
-    // console.log('new datae', moment(newDate).startOf('month').format('MMMM'));
-
+  const onChageRevenueDate = ( newDate) => {
+   
+    console.log(new Date(newDate),"newDateeee")
     if (newDate) {
+      let date=new Date(newDate)
       updateState({
-        revenueDate: newDate,
+        revenueDate: date,
         showRevenueDate: false,
       });
-      _getRevenueDashboardData(currentVendor, newDate, 1);
+      _getRevenueDashboardData(currentVendor,date, 1);
     } else
       updateState({
         showRevenueDate: false,
@@ -330,7 +344,7 @@ const RoyoHome = (props) => {
             isLoading: false,
             labels: dates,
             datasets: params[0] == 2 ? datasets : res.data.revenue,
-            totalRevenue,
+            totalRevenue:totalRevenue,
             sales:
               params[0] == 1
                 ? sales
@@ -341,6 +355,10 @@ const RoyoHome = (props) => {
             // totalCompletedOrder: res.data.total_delivered_order,
           });
         } else {
+          let totalRevenue = res.data.revenue.reduce(
+            (partial_sum, a) => parseFloat(partial_sum) + parseFloat(a),
+            parseFloat(0),
+          );
           if (params[0] == 2) {
             setTotalOrder(res.data.total_order);
           }
@@ -348,6 +366,7 @@ const RoyoHome = (props) => {
             isLoading: false,
             isRefreshing: false,
             labels: dates,
+            totalRevenue:totalRevenue,
             datasets: params[0] == 2 ? datasets : res.data.revenue,
             sales:
               params[0] == 1
@@ -619,6 +638,7 @@ const RoyoHome = (props) => {
                   onPress={toggleRevenueDate}
                   style={{flexDirection: 'row'}}>
                   <Text style={{...styles.font14Regular, color: '#2E3E3A5f'}}>
+                   
                     {String(revenueDate).slice(4, 7)}{' '}
                     {String(revenueDate).slice(11, 15)}
                   </Text>
@@ -742,9 +762,21 @@ const RoyoHome = (props) => {
         </View>
       </Modal>
 
-      <Modal
+     {  !!(showRevenueDate || showOrderDate) &&
+      <DatePickrModal 
+       onBackdropPress={_onBackdropPress}
+       isVisible={showRevenueDate || showOrderDate}
+       showOrderDate={showOrderDate}
+       showRevenueDate={showRevenueDate}
+       onChangeOrderDate={onChangeOrderDate}
+       onChageRevenueDate={onChageRevenueDate}
+       revenueDate={revenueDate}
+       orderDate={orderDate}
+      />}
+
+      {/* <Modal
         onBackdropPress={() =>
-          updateState({showRevenueDate: false, showRevenueDate: false})
+          updateState({showRevenueDate: false,})
         }
         isVisible={showRevenueDate || showOrderDate}
         style={{
@@ -771,7 +803,7 @@ const RoyoHome = (props) => {
             />
           )}
         </View>
-      </Modal>
+      </Modal> */}
       {
         !!isRejectResonModal && (
           <RejectResonModal 
@@ -786,7 +818,7 @@ const RoyoHome = (props) => {
   );
 };
 
-export default RoyoHome;
+export default React.memo(RoyoHome);
 
 const styles = StyleSheet.create({
   font14Regular: {
