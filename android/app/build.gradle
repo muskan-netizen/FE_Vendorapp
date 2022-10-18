@@ -198,59 +198,8 @@ android {
 
     flavorDimensions "appType"
 
-    productFlavors {
-       gomeat{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.gomeat.vendor'
-            resValue "string", "app_name", "GoMeat Vendor"
-            resValue "string", "host_name", ""
-         }
-           vegHub{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.vegHub.vendor'
-            resValue "string", "app_name", "Veg-Hub Vendor"
-            resValue "string", "host_name", ""
-         }
-
-          bluebolt{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.bluebolt.vendor'
-            resValue "string", "app_name", "Bluebolt Vendor"
-            resValue "string", "host_name", ""
-         }
-        carlitoo{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.carlitoo.vendor'
-            resValue "string", "app_name", "Carlitoo Vendor"
-            resValue "string", "host_name", ""
-         }
-        qseek{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.qseek.vendor'
-            resValue "string", "app_name", "QSeek"
-            resValue "string", "host_name", ""
-         }
-        qdelo{
+productFlavors{
+     qdelo{
             dimension "appType"
             versionCode 1
             versionName "1.0"
@@ -260,28 +209,91 @@ android {
             resValue "string", "app_name", "qdelo"
             resValue "string", "host_name", ""
          }
-         servern{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.servern.vendor'
-            resValue "string", "app_name", "Servern Vendor"
-            resValue "string", "host_name", ""
-         }
-    washvalley{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.washvalley.vendor'
-            resValue "string", "app_name", "WashValley Vendor"
-            resValue "string", "host_name", ""
-         }
+}
+    // productFlavors {
+    //    gomeat{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.gomeat.vendor'
+    //         resValue "string", "app_name", "GoMeat Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //        vegHub{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.vegHub.vendor'
+    //         resValue "string", "app_name", "Veg-Hub Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
 
-    }
+    //       bluebolt{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.bluebolt.vendor'
+    //         resValue "string", "app_name", "Bluebolt Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //     carlitoo{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.carlitoo.vendor'
+    //         resValue "string", "app_name", "Carlitoo Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //     qseek{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.qseek.vendor'
+    //         resValue "string", "app_name", "QSeek"
+    //         resValue "string", "host_name", ""
+    //      }
+    //     qdelo{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.qdelo.vendor'
+    //         resValue "string", "app_name", "qdelo"
+    //         resValue "string", "host_name", ""
+    //      }
+    //      servern{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.servern.vendor'
+    //         resValue "string", "app_name", "Servern Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    // washvalley{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.washvalley.vendor'
+    //         resValue "string", "app_name", "WashValley Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+
+    // }
 }
 
 dependencies {

@@ -32,7 +32,10 @@ import Header from '../../../Components/Header';
 import {useSelector} from 'react-redux';
 import actions from '../../../redux/actions';
 import moment from 'moment';
-import {androidBackButtonHandler, showError} from '../../../utils/helperFunctions';
+import {
+  androidBackButtonHandler,
+  showError,
+} from '../../../utils/helperFunctions';
 import debounce from 'lodash.debounce';
 import {cloneDeep, isEmpty} from 'lodash';
 import {TouchableOpacity} from 'react-native';
@@ -44,9 +47,9 @@ import {enums} from '../../../utils/enums';
 import strings from '../../../constants/lang';
 import DashboardCount from '../../../Components/DashboardCount';
 import RejectResonModal from '../../../Components/RejectResonModal';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import DatePickrModal from '../../../Components/DatePickrModal';
-import { retrieveSetupIntent } from '@stripe/stripe-react-native';
+import {retrieveSetupIntent} from '@stripe/stripe-react-native';
 import useInterval from '../../../utils/useInterval';
 
 let vendorLimit = 50;
@@ -78,10 +81,10 @@ const RoyoHome = (props) => {
     orderDate: new Date(),
     isVendorSelectModal: false,
     sales: [],
-    isRejectResonModal:false,
-   
-    rejectedOrder:null,
-    reason:''
+    isRejectResonModal: false,
+
+    rejectedOrder: null,
+    reason: '',
   });
 
   const {
@@ -99,7 +102,7 @@ const RoyoHome = (props) => {
     sales,
     isRejectResonModal,
     rejectedOrder,
-    reason
+    reason,
   } = state;
 
   const updateState = (data) => setState((state) => ({...state, ...data}));
@@ -119,7 +122,6 @@ const RoyoHome = (props) => {
   const vendorPage = useRef(1);
   const vendorLoadMore = useRef(true);
 
- 
   //reset pagination values
   useEffect(() => {
     const focus = navigation.addListener('focus', () => {
@@ -132,12 +134,11 @@ const RoyoHome = (props) => {
     });
     return focus, blur;
   }, []);
-  
+
   useEffect(() => {
-   
     fetchAllVendors();
-  }, [isRefreshing,currentVendor]);
-  
+  }, [isRefreshing, currentVendor]);
+
   const fetchAllVendors = async () => {
     let query = `?limit=${vendorLimit}&page=1`;
     let headers = {
@@ -150,7 +151,7 @@ const RoyoHome = (props) => {
       console.log('available vendors res', isEmpty(res?.data?.data));
       if (!!res?.data && res?.data?.data?.length > 0) {
         let firstVendor = !!currentVendor ? currentVendor : res?.data?.data[0];
-       
+
         setAvailVendor(res.data.data);
         setCurrVendor(firstVendor);
         await availVendorCount(firstVendor?.id); //sent vendor id to fetch available vendors
@@ -168,23 +169,14 @@ const RoyoHome = (props) => {
     }
   };
   useEffect(() => {
-    
-  const apiInterval = setInterval(() => {
-           
-      availVendorCount(currentVendor?.id )
-      getAllVendorOrder(currentVendor?.id )
-   
-   
-   }, 5000);
-   return () => {
- 
-    clearInterval(apiInterval);
-  };
-
-}, [currentVendor]);
-
-
-
+    const apiInterval = setInterval(() => {
+      availVendorCount(currentVendor?.id);
+      getAllVendorOrder(currentVendor?.id);
+    }, 5000);
+    return () => {
+      clearInterval(apiInterval);
+    };
+  }, [currentVendor]);
 
   const fetchVendorPagination = async () => {
     let query = `?limit=${vendorLimit}&page=${vendorPage.current}`;
@@ -271,13 +263,12 @@ const RoyoHome = (props) => {
       showOrderDate: true,
     });
   };
-  const _onBackdropPress = ()=>{
-  
-    updateState({showRevenueDate: false,})
-  }
-  const onChangeOrderDate = ( newDate) => {
+  const _onBackdropPress = () => {
+    updateState({showRevenueDate: false});
+  };
+  const onChangeOrderDate = (newDate) => {
     if (newDate) {
-      let date=new Date(newDate)
+      let date = new Date(newDate);
       updateState({
         orderDate: date,
         showOrderDate: false,
@@ -288,16 +279,15 @@ const RoyoHome = (props) => {
         showOrderDate: false,
       });
   };
-  const onChageRevenueDate = ( newDate) => {
-   
-    console.log(new Date(newDate),"newDateeee")
+  const onChageRevenueDate = (newDate) => {
+    console.log(new Date(newDate), 'newDateeee');
     if (newDate) {
-      let date=new Date(newDate)
+      let date = new Date(newDate);
       updateState({
         revenueDate: date,
         showRevenueDate: false,
       });
-      _getRevenueDashboardData(currentVendor,date, 1);
+      _getRevenueDashboardData(currentVendor, date, 1);
     } else
       updateState({
         showRevenueDate: false,
@@ -344,7 +334,7 @@ const RoyoHome = (props) => {
             isLoading: false,
             labels: dates,
             datasets: params[0] == 2 ? datasets : res.data.revenue,
-            totalRevenue:totalRevenue,
+            totalRevenue: totalRevenue,
             sales:
               params[0] == 1
                 ? sales
@@ -366,7 +356,7 @@ const RoyoHome = (props) => {
             isLoading: false,
             isRefreshing: false,
             labels: dates,
-            totalRevenue:totalRevenue,
+            totalRevenue: totalRevenue,
             datasets: params[0] == 2 ? datasets : res.data.revenue,
             sales:
               params[0] == 1
@@ -457,8 +447,8 @@ const RoyoHome = (props) => {
   };
   const updateOrderStatus = (acceptRejectData, status) => {
     let data = {};
-    if(status === 8){
-      data['reject_reason']=reason
+    if (status === 8) {
+      data['reject_reason'] = reason;
     }
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = currentVendor?.id;
@@ -512,24 +502,24 @@ const RoyoHome = (props) => {
       params: {index: index},
     });
   };
-  const onClose=()=>{
+  const onClose = () => {
     updateState({
-      isRejectResonModal:false
-    })
-  }
-  const onRejectPress = (item,status)=>{
+      isRejectResonModal: false,
+    });
+  };
+  const onRejectPress = (item, status) => {
     updateState({
-      isRejectResonModal:true,
-      rejectedOrder:item,
-      rejectedOrderStatus:status
-    })
-  }
-  const onSubmit = ()=>{
-    updateOrderStatus(rejectedOrder,8)
+      isRejectResonModal: true,
+      rejectedOrder: item,
+      rejectedOrderStatus: status,
+    });
+  };
+  const onSubmit = () => {
+    updateOrderStatus(rejectedOrder, 8);
     updateState({
-      isRejectResonModal:false
-    })
-  }
+      isRejectResonModal: false,
+    });
+  };
   const renderNewOrder = ({item, index}) => {
     return (
       <View
@@ -638,7 +628,6 @@ const RoyoHome = (props) => {
                   onPress={toggleRevenueDate}
                   style={{flexDirection: 'row'}}>
                   <Text style={{...styles.font14Regular, color: '#2E3E3A5f'}}>
-                   
                     {String(revenueDate).slice(4, 7)}{' '}
                     {String(revenueDate).slice(11, 15)}
                   </Text>
@@ -762,17 +751,18 @@ const RoyoHome = (props) => {
         </View>
       </Modal>
 
-     {  !!(showRevenueDate || showOrderDate) &&
-      <DatePickrModal 
-       onBackdropPress={_onBackdropPress}
-       isVisible={showRevenueDate || showOrderDate}
-       showOrderDate={showOrderDate}
-       showRevenueDate={showRevenueDate}
-       onChangeOrderDate={onChangeOrderDate}
-       onChageRevenueDate={onChageRevenueDate}
-       revenueDate={revenueDate}
-       orderDate={orderDate}
-      />}
+      {!!(showRevenueDate || showOrderDate) && (
+        <DatePickrModal
+          onBackdropPress={_onBackdropPress}
+          isVisible={showRevenueDate || showOrderDate}
+          showOrderDate={showOrderDate}
+          showRevenueDate={showRevenueDate}
+          onChangeOrderDate={onChangeOrderDate}
+          onChageRevenueDate={onChageRevenueDate}
+          revenueDate={revenueDate}
+          orderDate={orderDate}
+        />
+      )}
 
       {/* <Modal
         onBackdropPress={() =>
@@ -804,16 +794,14 @@ const RoyoHome = (props) => {
           )}
         </View>
       </Modal> */}
-      {
-        !!isRejectResonModal && (
-          <RejectResonModal 
-           isVisible={isRejectResonModal}
-           onClose={onClose}
-           onSubmit={onSubmit}
-           onChangeText={_onChangeText('reason')}
-          />
-        )
-      }
+      {!!isRejectResonModal && (
+        <RejectResonModal
+          isVisible={isRejectResonModal}
+          onClose={onClose}
+          onSubmit={onSubmit}
+          onChangeText={_onChangeText('reason')}
+        />
+      )}
     </WrapperContainer>
   );
 };

@@ -1,5 +1,6 @@
 //import liraries
 import React, {useState, useEffect} from 'react';
+import RejectResonModal from '../Components/RejectResonModal';
 import {
   View,
   Text,
@@ -42,16 +43,40 @@ const NotificationModal = () => {
     rejectLoader: false,
     selectedOrder: null,
     isRefreshing: false,
-    
-    
+    isRejectResonModal: false,
+    reason: '',
+    rejectedOrder: null,
   });
 
-  const {pageActive, acceptLoader, rejectLoader, selectedOrder, isRefreshing,} =
-    state;
-
+  const {
+    pageActive,
+    acceptLoader,
+    rejectLoader,
+    selectedOrder,
+    isRefreshing,
+    isRejectResonModal,
+    reason,
+    rejectedOrder,
+  } = state;
+  console.log(rejectedOrder, 'reasonreason');
   //update state
   const updateState = (data) => setState((state) => ({...state, ...data}));
 
+  // ========================RejectResonModal===============
+  const onClose = () => {
+    updateState({
+      isRejectResonModal: false,
+    });
+  };
+  const _onChangeText = (key) => (val) => {
+    updateState({[key]: val});
+  };
+  const onSubmit = () => {
+    updateState({
+      isRejectResonModal: false,
+    });
+    updateOrderStatus(rejectedOrder, 8);
+  };
   useEffect(() => {
     if (!!userData?.auth_token) {
       (async () => {
@@ -91,7 +116,7 @@ const NotificationModal = () => {
 
   const updateOrderStatus = (acceptRejectData, status) => {
     const {vendors} = acceptRejectData;
-    console.log('accept rejecte data', acceptRejectData);
+    console.log('accept rejecte data', acceptRejectData, status);
     console.log('status', status);
     updateState({selectedOrder: acceptRejectData});
     // return;
@@ -101,6 +126,7 @@ const NotificationModal = () => {
       updateState({rejectLoader: true});
     }
     let data = {};
+    data['reject_reason'] = reason;
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = vendors[0]?.vendor_id;
     data['order_status_option_id'] = status;
@@ -157,12 +183,18 @@ const NotificationModal = () => {
     });
   };
 
+  const _rejectedReason = (data) => {
+    console.log(data, 'data,statusdata,status');
+    updateState({isRejectResonModal: true});
+    updateState({rejectedOrder: data});
+  };
   const renderItem = ({item}) => {
     return (
       <PendingOrderCard
         data={item}
         onPress={() => {}}
-        updateOrderStatus={(data, status) => updateOrderStatus(data, status)}
+        // (data, status) => /
+        updateOrderStatus={(data, status) => _rejectedReason(data, status)}
         acceptLoader={acceptLoader}
         rejectLoader={rejectLoader}
         selectedOrder={selectedOrder}
@@ -189,53 +221,52 @@ const NotificationModal = () => {
       />
     </View>
   );
-const onclose = ()=>{
-  actions.isVendorNotification(false);
-}
+  const onclose = () => {
+    actions.isVendorNotification(false);
+  };
   return (
-    <Modal
-      isVisible={!!pendingNotifications.length && isVendorNotification}
-     onBackButtonPress={onclose}
-     onBackdropPress={onclose}
-      style={{
-        margin: 0,
-        justifyContent: 'flex-end',
-        flex:1
-        
-      }}>
-      <View style={{height: height / 1.8, alignItems: 'center'}}>
-        <TouchableOpacity
-          activeOpacity={0.8}
-          style={{marginBottom: moderateScaleVertical(8)}}
-          onPress={() => actions.isVendorNotification(false)}>
-          <Image source={imagePath.close2} />
-        </TouchableOpacity>
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={pendingNotifications}
-          renderItem={renderItem}
-          onEndReached={onEndReachedDelayed}
-          keyExtractor={(item) => (!!item?.id ? item.id.toString() : '')}
-          onEndReachedThreshold={0.5}
-          // ListFooterComponent={() => <View style={{ height: moderateScale(100) }} />}
-          ListHeaderComponent={() => (
-            <View style={{height: moderateScale(10)}} />
-          )}
-          ItemSeparatorComponent={() => (
-            <View style={{marginBottom: moderateScaleVertical(12)}} />
-          )}
-        />
-      </View>
-    </Modal>
-    // <BottomSheet
-    //     renderHeader={() => <View style={{
-    //         ...styles.toolTipStyle,
-    //         backgroundColor: themeColors.primary_color,
-    //     }} />}
-    //     snapPoints={[height / 1.2, height / 3, 0]}
-    //     borderRadius={10}
-    //     renderContent={renderContent}
-    // />
+    <>
+      <Modal
+        isVisible={!!pendingNotifications.length && isVendorNotification}
+        onBackButtonPress={onclose}
+        onBackdropPress={onclose}
+        style={{
+          margin: 0,
+          justifyContent: 'flex-end',
+          flex: 1,
+        }}>
+        <View style={{height: height / 1.8, alignItems: 'center'}}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={{marginBottom: moderateScaleVertical(8)}}
+            onPress={() => actions.isVendorNotification(false)}>
+            <Image source={imagePath.close2} />
+          </TouchableOpacity>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={pendingNotifications}
+            renderItem={renderItem}
+            onEndReached={onEndReachedDelayed}
+            keyExtractor={(item) => (!!item?.id ? item.id.toString() : '')}
+            onEndReachedThreshold={0.5}
+            // ListFooterComponent={() => <View style={{ height: moderateScale(100) }} />}
+            ListHeaderComponent={() => (
+              <View style={{height: moderateScale(10)}} />
+            )}
+            ItemSeparatorComponent={() => (
+              <View style={{marginBottom: moderateScaleVertical(12)}} />
+            )}
+          />
+        </View>
+      </Modal>
+
+      <RejectResonModal
+        isVisible={isRejectResonModal}
+        onClose={onClose}
+        onSubmit={onSubmit}
+        onChangeText={_onChangeText('reason')}
+      />
+    </>
   );
 };
 
