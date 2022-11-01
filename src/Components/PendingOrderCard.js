@@ -271,6 +271,10 @@ const PendingOrderCard = ({
                   }}>
                   <TextInput
                     placeholder={`${strings?.ENTER} ${strings?.REJECT_REASON}`}
+                    style={{
+                      paddingVertical: moderateScaleVertical(13),
+                      paddingLeft: moderateScale(5),
+                    }}
                     onChangeText={(text) => setRejecReasoneText(text)}
                   />
                 </View>
