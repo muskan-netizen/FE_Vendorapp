@@ -114,9 +114,14 @@ const NotificationModal = () => {
     trailing: false,
   });
 
-  const updateOrderStatus = (acceptRejectData, status) => {
+  const updateOrderStatus = (acceptRejectData, status, rejectReasonText) => {
     const {vendors} = acceptRejectData;
-    console.log('accept rejecte data', acceptRejectData, status);
+    console.log(
+      'accept rejecte data',
+      acceptRejectData,
+      status,
+      rejectReasonText,
+    );
     console.log('status', status);
     updateState({selectedOrder: acceptRejectData});
     // return;
@@ -126,7 +131,7 @@ const NotificationModal = () => {
       updateState({rejectLoader: true});
     }
     let data = {};
-    data['reject_reason'] = reason;
+    data['reject_reason'] = rejectReasonText ? rejectReasonText : '';
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = vendors[0]?.vendor_id;
     data['order_status_option_id'] = status;
@@ -183,18 +188,15 @@ const NotificationModal = () => {
     });
   };
 
-  const _rejectedReason = (data) => {
-    console.log(data, 'data,statusdata,status');
-    updateState({isRejectResonModal: true});
-    updateState({rejectedOrder: data});
-  };
   const renderItem = ({item}) => {
     return (
       <PendingOrderCard
         data={item}
         onPress={() => {}}
         // (data, status) => /
-        updateOrderStatus={(data, status) => _rejectedReason(data, status)}
+        updateOrderStatus={(data, status, rejectReasonText) =>
+          updateOrderStatus(data, status, rejectReasonText)
+        }
         acceptLoader={acceptLoader}
         rejectLoader={rejectLoader}
         selectedOrder={selectedOrder}
@@ -225,48 +227,39 @@ const NotificationModal = () => {
     actions.isVendorNotification(false);
   };
   return (
-    <>
-      <Modal
-        isVisible={!!pendingNotifications.length && isVendorNotification}
-        onBackButtonPress={onclose}
-        onBackdropPress={onclose}
-        style={{
-          margin: 0,
-          justifyContent: 'flex-end',
-          flex: 1,
-        }}>
-        <View style={{height: height / 1.8, alignItems: 'center'}}>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            style={{marginBottom: moderateScaleVertical(8)}}
-            onPress={() => actions.isVendorNotification(false)}>
-            <Image source={imagePath.close2} />
-          </TouchableOpacity>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={pendingNotifications}
-            renderItem={renderItem}
-            onEndReached={onEndReachedDelayed}
-            keyExtractor={(item) => (!!item?.id ? item.id.toString() : '')}
-            onEndReachedThreshold={0.5}
-            // ListFooterComponent={() => <View style={{ height: moderateScale(100) }} />}
-            ListHeaderComponent={() => (
-              <View style={{height: moderateScale(10)}} />
-            )}
-            ItemSeparatorComponent={() => (
-              <View style={{marginBottom: moderateScaleVertical(12)}} />
-            )}
-          />
-        </View>
-      </Modal>
-
-      <RejectResonModal
-        isVisible={isRejectResonModal}
-        onClose={onClose}
-        onSubmit={onSubmit}
-        onChangeText={_onChangeText('reason')}
-      />
-    </>
+    <Modal
+      isVisible={!!pendingNotifications.length && isVendorNotification}
+      onBackButtonPress={onclose}
+      onBackdropPress={onclose}
+      style={{
+        margin: 0,
+        justifyContent: 'flex-end',
+        flex: 1,
+      }}>
+      <View style={{height: height / 1.8, alignItems: 'center'}}>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={{marginBottom: moderateScaleVertical(8)}}
+          onPress={() => actions.isVendorNotification(false)}>
+          <Image source={imagePath.close2} />
+        </TouchableOpacity>
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={pendingNotifications}
+          renderItem={renderItem}
+          onEndReached={onEndReachedDelayed}
+          keyExtractor={(item) => (!!item?.id ? item.id.toString() : '')}
+          onEndReachedThreshold={0.5}
+          // ListFooterComponent={() => <View style={{ height: moderateScale(100) }} />}
+          ListHeaderComponent={() => (
+            <View style={{height: moderateScale(10)}} />
+          )}
+          ItemSeparatorComponent={() => (
+            <View style={{marginBottom: moderateScaleVertical(12)}} />
+          )}
+        />
+      </View>
+    </Modal>
   );
 };
 
