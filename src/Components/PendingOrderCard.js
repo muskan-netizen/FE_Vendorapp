@@ -423,7 +423,7 @@ export function stylesFunc({fontFamily, themeColors}) {
     },
     orderReject: {
       backgroundColor: colors.redColor,
-      minWidth: moderateScale(70),
+      minWidth: moderateScale(75),
       minHeight: moderateScale(25),
       borderRadius: moderateScale(3),
       alignItems: 'center',

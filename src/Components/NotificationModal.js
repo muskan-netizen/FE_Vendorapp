@@ -184,8 +184,8 @@ const NotificationModal = () => {
   };
 
   const _rejectedReason = (data) => {
-    console.log(data, 'data,statusdata,status');
     updateState({isRejectResonModal: true});
+    console.log(isRejectResonModal, 'data,statusdata,status');
     updateState({rejectedOrder: data});
   };
   const renderItem = ({item}) => {
@@ -193,6 +193,7 @@ const NotificationModal = () => {
       <PendingOrderCard
         data={item}
         onPress={() => {}}
+        
         // (data, status) => /
         updateOrderStatus={(data, status) => _rejectedReason(data, status)}
         acceptLoader={acceptLoader}
@@ -227,7 +228,7 @@ const NotificationModal = () => {
   return (
     <>
       <Modal
-        isVisible={!!pendingNotifications.length && isVendorNotification}
+        isVisible={true}
         onBackButtonPress={onclose}
         onBackdropPress={onclose}
         style={{
