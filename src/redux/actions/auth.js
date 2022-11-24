@@ -129,10 +129,17 @@ export const VendorLoginUsername = (data, headers = {}) => {
   return new Promise((resolve, reject) => {
     apiPost(VENDOR_LOGIN_BY_USERNAME, data, headers)
       .then((res) => {
-        setUserData(res.data).then((suc) => {
-          saveUserData(res.data);
-          resolve(res);
+            console.log(res,"resssssInLoginnn")
+            if(!!res?.data?.is_phone){
+              resolve(res)
+            }
+            else {
+              setUserData(res.data).then((suc) => {
+             saveUserData(res.data);
+             resolve(res);
         });
+            }
+        
       })
       .catch((error) => {
         reject(error);

@@ -26,6 +26,7 @@ import stylesFunc from './styles';
 import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import {checkIsAdmin} from '../../utils/utils';
 import {useNavigation} from '@react-navigation/native';
+import { resetStackAndNavigate } from '../../navigation/NavigationService';
 
 export default function OtpVerification({navigation, route}) {
   const navigation_ = useNavigation();
@@ -133,7 +134,11 @@ export default function OtpVerification({navigation, route}) {
         systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
-        checkIsAdmin(navigation_, navigation, res.data);
+        resetStackAndNavigate(
+          navigation_,
+          navigationStrings.TABROUTESVENDORNEW,
+        );
+        // checkIsAdmin(navigation_, navigation, res.data);
         // if (userData) {
         //   userData?.client_preference?.verify_email ||
         //   userData?.client_preference?.verify_phone
