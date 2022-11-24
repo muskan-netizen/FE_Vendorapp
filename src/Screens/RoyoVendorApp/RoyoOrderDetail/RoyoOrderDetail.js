@@ -33,9 +33,11 @@ import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import {isEmpty} from 'lodash';
 import FastImage from 'react-native-fast-image';
 import strings from '../../../constants/lang';
+import navigationStrings from '../../../navigation/navigationStrings';
 
 const RoyoOrderDetail = (props) => {
-  const {data, selectedVendor} = props.route.params;
+  const {navigation} = props;
+  const {data, selectedVendor,index} = props.route.params;
   const {appData, appStyle, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
@@ -197,6 +199,11 @@ const RoyoOrderDetail = (props) => {
     );
   };
 
+  const backPress = ()=>{
+   
+    navigation.navigate(navigationStrings?.VENDOR_ORDER,{index:index});
+  }
+
   return (
     <WrapperContainer
       isLoading={isLoadingB}
@@ -208,6 +215,7 @@ const RoyoOrderDetail = (props) => {
         headerStyle={{marginVertical: moderateScaleVertical(16)}}
         leftIcon={imagePath.backRoyo}
         centerTitle={`Order #${data.order_number}`}
+        onPressLeft={backPress}
       />
       {/* <View style={{...styles.orderNumberBox, zIndex: -1}}>
         <Text style={styles.orderNumber}>Order #{data.order_number}</Text>
