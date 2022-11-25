@@ -144,14 +144,14 @@ export default function ShortCode({route, navigation}) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        code: '0fcc84',
-        // code: shortCode,
+        // code: '0fcc84',
+        code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        code: '0fcc84',
-        // code: shortCode,
+        // code: '0fcc84',
+        code: shortCode,
       };
     }
 

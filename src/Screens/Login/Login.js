@@ -188,7 +188,7 @@ export default function Login({navigation}) {
       .then((res) => {
         console.log(res,"resLoginnnnnnn")
         if (!!res.data) {
-          if (res?.data?.is_phone) {
+          if (!!res?.data?.is_phone) {
             navigation.navigate(navigationStrings.OTP_VERIFICATION, {
               username: mobilNo?.phoneNo,
               dialCode: mobilNo?.callingCode,
@@ -206,7 +206,7 @@ export default function Login({navigation}) {
           
         }
         updateState({isLoading: false});
-        getCartDetail();
+        // getCartDetail();
       })
       .catch(errorMethod);
   };
@@ -293,10 +293,10 @@ export default function Login({navigation}) {
         },
       ]);
     } else {
-      
-      setTimeout(() => {
-        showError(error?.message || error?.error || error);
-      }, 500);
+      showError(error?.error || error?.message || error?.error || error);
+      // setTimeout(() => {
+      //   showError(error?.message || error?.error || error);
+      // }, 500);
     }
   };
 
