@@ -622,6 +622,7 @@ Amount`,
   ANYTIME_YOUR_CAR_BREAKS:
     'Anytime your car breaks down,\n we are there for you !',
   ENTER_YOUR: 'Enter your',
+  ENTER: 'Enter',
   REGISTER: 'Register',
   ENTER_EMAIL_ADDRESS: 'Enter your Email Id here',
   ENTER_PHONE_NUMBER: 'Enter your phone number here',
@@ -889,5 +890,5 @@ Amount`,
   TRANSACTION_TIME: 'Transactions time',
   LIFETIME: 'Lifetime',
   ORDER_TOTAL: 'Order Total',
-  CATEGORIES: "Categories"
+  CATEGORIES: 'Categories',
 };
