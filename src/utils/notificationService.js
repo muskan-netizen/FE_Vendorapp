@@ -69,10 +69,10 @@ const _getOrderDetail = async (id) => {
 };
 
 const manageRedirections = async (data) => {
-  console.log('manage Redirections +++++ ', data);
-  if (data.type == 'order_status_change') {
-    // _getOrderDetail(4);
-  }
+  console.log('manage Redirections +++++ ',remoteMessage, data);
+  // if (data.type == 'order_status_change') {
+  //   // _getOrderDetail(4);
+  // }
 };
 
 const manageRedirectionsForVendorApp = async (data) => {
@@ -146,12 +146,12 @@ export const notificationListener = async () => {
     }
   });
 
-  messaging()
-    .getInitialNotification()
-    .then((remoteMessage) => {
+  messaging().getInitialNotification().then((remoteMessage) => {
       if (remoteMessage) {
         console.log('remote message inital notification', remoteMessage);
+      
         const {data, messageId, notification} = remoteMessage;
+         
         if (
           Platform.OS == 'android' &&
           notification.android.sound == 'notification'
@@ -161,6 +161,7 @@ export const notificationListener = async () => {
         if (Platform.OS == 'ios' && notification.sound == 'notification.wav') {
           actions.isVendorNotification(true);
         }
+        navigation?.navigate(navigationStrings?.TABROUTESVENDORNEW)
       }
     });
 

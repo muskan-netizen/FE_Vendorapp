@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, {useEffect, useState, useRef, useCallback} from 'react';
 import {
   FlatList,
   Image,
@@ -31,6 +31,7 @@ import stylesFunc from './styles';
 import _, {debounce} from 'lodash';
 import { Text } from 'react-native';
 import RejectResonModal from '../../../Components/RejectResonModal';
+import { useFocusEffect } from '@react-navigation/native';
 
 let dataLimit = 20;
 let vendorLimit = 50;
@@ -87,6 +88,8 @@ const RoyoOrder = (props) => {
       vendorPage.current = 1;
       vendorLoadMore.current = true;
       dataLoadMore.current = true;
+     
+     
     });
     const blur = navigation.addListener('blur', () => {
       dataPage.current = 1;
@@ -99,18 +102,21 @@ const RoyoOrder = (props) => {
 
   useEffect(() => {
     if (params) {
-      console.log('focused order screen >>>> ', params);
+      console.log('focused order screen >>>>', params);
       updateState({activeIndex: params?.index});
+      getAllVendorOrder()
+    
     }
   }, [params]);
 
   useEffect(() => {
+
     fetchAllVendors();
     _getBleDevice();
   }, []);
-
+ 
+  
   useEffect(() => {
-
     getAllVendorOrder();
   }, [activeIndex, storeSelectedVendor]);
 
@@ -298,6 +304,7 @@ const RoyoOrder = (props) => {
     navigation.navigate(navigationStrings.ORDER_DETAIL, {
       data: item,
       selectedVendor: storeSelectedVendor,
+      index:activeIndex
     });
   };
 

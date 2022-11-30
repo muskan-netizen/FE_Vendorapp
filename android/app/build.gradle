@@ -78,7 +78,7 @@ import com.android.build.OutputFile
  */
 
 project.ext.react = [
-    enableHermes: true,  // clean and rebuild if changing
+    enableHermes: false,  // clean and rebuild if changing
 ]
 
 apply from: "../../node_modules/react-native/react.gradle"
@@ -199,7 +199,7 @@ android {
     flavorDimensions "appType"
 
 productFlavors{
-     qdelo{
+          qdelo{
             dimension "appType"
             versionCode 1
             versionName "1.0"

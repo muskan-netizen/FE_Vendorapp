@@ -19,6 +19,21 @@ messaging().setBackgroundMessageHandler(async (remoteMessage) => {
     if (_data.vendors[0].vendor.auto_accept_order == 1) {
       StartPrinting(_data);
     } else {
+      actions.isVendorNotification(true);ß
+    }
+  }
+});
+messaging().getInitialNotification(async (remoteMessage) => {
+  const {data, notification} = remoteMessage;
+  console.log(data,"data in quit modee")
+  if (
+    Platform.OS == 'android' &&
+    notification.android.sound == 'notification'
+  ) {
+    let _data = JSON.parse(data.data);
+    if (_data.vendors[0].vendor.auto_accept_order == 1) {
+      StartPrinting(_data);
+    } else {
       actions.isVendorNotification(true);
     }
   }

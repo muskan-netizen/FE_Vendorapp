@@ -186,15 +186,27 @@ export default function Login({navigation}) {
         systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
+        console.log(res,"resLoginnnnnnn")
         if (!!res.data) {
+          if (!!res?.data?.is_phone) {
+            navigation.navigate(navigationStrings.OTP_VERIFICATION, {
+              username: mobilNo?.phoneNo,
+              dialCode: mobilNo?.callingCode,
+              countryData: mobilNo?.cca2,
+              data: res.data,
+            });
+          }
+          else {
+            resetStackAndNavigate(
+              navigation_,
+              navigationStrings.TABROUTESVENDORNEW,
+            );
+          }
           // checkIsAdmin(navigation_, navigation, res.data);
-          resetStackAndNavigate(
-            navigation_,
-            navigationStrings.TABROUTESVENDORNEW,
-          );
+          
         }
         updateState({isLoading: false});
-        getCartDetail();
+        // getCartDetail();
       })
       .catch(errorMethod);
   };
@@ -227,7 +239,9 @@ export default function Login({navigation}) {
         systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
+        console.log(res,"resssloginnn")
         if (!!res.data) {
+
           res.data.is_phone
             ? navigation.navigate(navigationStrings.OTP_VERIFICATION, {
                 username: mobilNo?.phoneNo,
@@ -262,7 +276,9 @@ export default function Login({navigation}) {
   };
   //Error handling in api
   const errorMethod = (error) => {
-    console.log(error, 'error>error');
+    console.log(error, 'error>error11111');
+  
+    
     updateState({isLoading: false});
     if (error?.data && !error?.data?.user_exists) {
       Alert.alert('', error?.message, [
@@ -277,9 +293,10 @@ export default function Login({navigation}) {
         },
       ]);
     } else {
-      setTimeout(() => {
-        showError(error?.message || error?.error);
-      }, 500);
+      showError(error?.error || error?.message || error?.error || error);
+      // setTimeout(() => {
+      //   showError(error?.message || error?.error || error);
+      // }, 500);
     }
   };
 
