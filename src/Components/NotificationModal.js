@@ -8,6 +8,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {useSelector} from 'react-redux';
 import BottomSheet from 'reanimated-bottom-sheet';
@@ -237,7 +238,8 @@ const NotificationModal = () => {
         justifyContent: 'flex-end',
         flex: 1,
       }}>
-      <View style={{height: height / 1.8, alignItems: 'center'}}>
+      <KeyboardAvoidingView  behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={{height: height / 1.2, alignItems: 'center'}}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={{marginBottom: moderateScaleVertical(8)}}
@@ -259,7 +261,7 @@ const NotificationModal = () => {
             <View style={{marginBottom: moderateScaleVertical(12)}} />
           )}
         />
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

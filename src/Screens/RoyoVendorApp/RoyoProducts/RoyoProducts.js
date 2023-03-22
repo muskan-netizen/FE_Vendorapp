@@ -57,7 +57,7 @@ const RoyoProducts = (props) => {
     (state) => state?.initBoot,
   );
 
-  console.log("store selected vendor", storeSelectedVendor)
+  
 
   const [availVendor, setAvailVendor] = useState([])
   const [categories, setCategories] = useState([])
@@ -107,7 +107,7 @@ const RoyoProducts = (props) => {
 
 
   const updateState = (data) => setState((state) => ({ ...state, ...data }));
-
+  console.log("store selected vendor", skuDefault)
   //all these ref.. using for pagination
 
   //using in getAllVendorData method
@@ -393,9 +393,13 @@ const RoyoProducts = (props) => {
 
   //pagination of data
   const onEndReached = ({ distanceFromEnd }) => {
+   
     if (dataLoadMore.current) {
+      console.log('heriyreyhfi')
+      updateState({isLoading:true})
       dataPage.current = dataPage.current + 1
       getAllVendorData(storeSelectedVendor)
+      
     }
   };
 
@@ -779,7 +783,7 @@ const RoyoProducts = (props) => {
               ListEmptyComponent={() => {
                 return (
                   <View style={styles.emptyCartBody}>
-                    <Image source={imagePath.emptyCartRoyo} />
+                    <Image source={imagePath?.emptyCartRoyo} />
                   </View>
                 );
               }}
@@ -824,7 +828,7 @@ const RoyoProducts = (props) => {
               onPress={() =>
                 updateState({
                   isAddProductModal: true,
-                  skuDefault: `${storeSelectedVendor.name.replace(/ /g, '')}.`,
+                  skuDefault:storeSelectedVendor?.name ?`${storeSelectedVendor?.name.replace(/ /g, '')}.`:'',
                 })
               }
               btnStyle={styles.productBtn}

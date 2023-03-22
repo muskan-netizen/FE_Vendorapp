@@ -10,6 +10,7 @@ const shortCodes = {
   qdelo: '0fcc84',
   servern: '1ba1e9',
   washvalley: 'd5403a',
+  pik:'970884'
 };
 
 const appIds = {
@@ -35,7 +36,7 @@ const appIds = {
   }),
   qdelo: Platform.select({
     ios: 'com.app.qdelo.vendor',
-    android: 'com.app.qdelo.vendor',
+    android: 'com.qdelo.vendor',
   }),
   servern: Platform.select({
     ios: 'com.app.servern.vendor',
@@ -44,6 +45,10 @@ const appIds = {
   washvalley: Platform.select({
     ios: 'com.app.washvalley.vendor',
     android: 'com.app.washvalley.vendor',
+  }),
+  pik: Platform.select({
+    ios: 'com.app.pik.vendor',
+    android: 'com.app.pik.vendor',
   }),
 };
 

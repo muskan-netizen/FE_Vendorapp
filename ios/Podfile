@@ -54,6 +54,10 @@ end
 target 'WashValley' do
  
 end
+#PIK Target
+target 'PIK' do
+ 
+end
 
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|

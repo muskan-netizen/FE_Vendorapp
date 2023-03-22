@@ -19,6 +19,8 @@
     "servernRelease": "cd android && ./gradlew assembleservernRelease",
     "washvalley": "react-native run-android --variant=washvalleyDebug --appIdSuffix=vendor",
     "washvalleyRelease": "cd android && ./gradlew assembleWashValleyRelease",
+    "pik": "react-native run-android --variant=pikDebug --appIdSuffix=vendor",
+    "pikRelease": "cd android && ./gradlew assemblepikRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
