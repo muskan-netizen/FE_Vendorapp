@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
-import { AppearanceProvider } from 'react-native-appearance';
+// import { AppearanceProvider } from 'react-native-appearance';
 import {
   ShortCode,
   Login,
@@ -19,7 +19,7 @@ const Stack = createStackNavigator();
 export default function Routes() {
 
   return (
-    <AppearanceProvider>
+    // <AppearanceProvider>
       <NavigationContainer
         ref={navigationRef}>
         <Stack.Navigator>
@@ -68,6 +68,6 @@ export default function Routes() {
 
         </Stack.Navigator>
       </NavigationContainer>
-    </AppearanceProvider>
+    // </AppearanceProvider>
   );
 }
