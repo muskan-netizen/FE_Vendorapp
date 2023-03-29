@@ -202,24 +202,14 @@ android {
     flavorDimensions "appType"
 
 productFlavors{
-       pik{
+     incubit{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.pik.vendor'
-            resValue "string", "app_name", "PIK Vendor"
-            resValue "string", "host_name", ""
-         }
-          qdelo{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.qdelo.vendor'
-            resValue "string", "app_name", "qdelo"
+            applicationId 'com.app.incubit.vendor'
+            resValue "string", "app_name", "Incubit Vendor"
             resValue "string", "host_name", ""
          }
          
@@ -314,6 +304,16 @@ productFlavors{
     //         targetSdkVersion rootProject.ext.targetSdkVersion         
     //         applicationId 'com.app.pik.vendor'
     //         resValue "string", "app_name", "PIK Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+     // incubit{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.incubit.vendor'
+    //         resValue "string", "app_name", "Incubit Vendor"
     //         resValue "string", "host_name", ""
     //      }
     // }

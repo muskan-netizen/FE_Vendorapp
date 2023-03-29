@@ -116,6 +116,12 @@ export default function ShortCode({route, navigation}) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.incubit:
+              updateState({
+                shortCode: shortCodes.incubit,
+                isShortcodePrefilled: true,
+              });
+              break;
       }
     })();
   }, []);
