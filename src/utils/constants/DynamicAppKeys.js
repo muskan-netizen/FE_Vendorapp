@@ -10,7 +10,10 @@ const shortCodes = {
   qdelo: '0fcc84',
   servern: '1ba1e9',
   washvalley: 'd5403a',
-  pik:'970884'
+  pik:'970884',
+  incubit:'9bc5da',
+  tkaff:'abae0e'
+  
 };
 
 const appIds = {
@@ -49,6 +52,14 @@ const appIds = {
   pik: Platform.select({
     ios: 'com.app.pik.vendor',
     android: 'com.app.pik.vendor',
+  }),
+  incubit: Platform.select({
+    ios: 'com.app.incubit.vendor',
+    android: 'com.app.incubit.vendor',
+  }),
+  tkaff: Platform.select({
+    ios: 'com.tkaff.vendor',
+    android: 'com.tkaff.vendor',
   }),
 };
 

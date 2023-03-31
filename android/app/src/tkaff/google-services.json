@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "845658404053",
+    "project_id": "takaff-vendor",
+    "storage_bucket": "takaff-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:845658404053:android:89396bd81c3c137434de5c",
+        "android_client_info": {
+          "package_name": "com.tkaff.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "845658404053-77vr3stcui94dbr1cpa3io2gkt35qjoe.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyvE840TkSNb9QizQjxwLtg82EZ-KqhdE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "845658404053-77vr3stcui94dbr1cpa3io2gkt35qjoe.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "845658404053-elpik50kmm71koe9c353n1revjtttdkv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tkaff.vendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

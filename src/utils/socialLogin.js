@@ -17,10 +17,10 @@ const Constants = {
   TWITTER_CONSUMER_SECRET: socialKeys.TWITTER_CONSUMER_SECRET,
 };
 
-RNTwitterSignIn.init(
-  Constants.TWITTER_COMSUMER_KEY,
-  Constants.TWITTER_CONSUMER_SECRET,
-);
+// RNTwitterSignIn.init(
+//   Constants.TWITTER_COMSUMER_KEY,
+//   Constants.TWITTER_CONSUMER_SECRET,
+// );
 //
 export const googleLogin = async () => {
   GoogleSignin.configure();

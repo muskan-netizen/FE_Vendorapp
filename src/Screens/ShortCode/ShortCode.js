@@ -116,6 +116,18 @@ export default function ShortCode({route, navigation}) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.incubit:
+              updateState({
+                shortCode: shortCodes.incubit,
+                isShortcodePrefilled: true,
+              });
+              break;
+              case appIds.tkaff:
+                updateState({
+                  shortCode: shortCodes.tkaff,
+                  isShortcodePrefilled: true,
+                });
+                break;
       }
     })();
   }, []);
@@ -150,14 +162,14 @@ export default function ShortCode({route, navigation}) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        code: '0fcc84',
-        // code: shortCode,
+        // code: '0fcc84',
+        code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        code: '0fcc84',
-        // code: shortCode,
+        // code: '0fcc84',
+        code: shortCode,
       };
     }
 

@@ -130,7 +130,7 @@ android {
     dexOptions {
         javaMaxHeapSize "4g"
     }
-    compileSdkVersion 31
+    compileSdkVersion 33
 
 
     defaultConfig {
@@ -207,24 +207,14 @@ android {
     flavorDimensions "appType"
 
 productFlavors{
-       pik{
+         tkaff{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.pik.vendor'
-            resValue "string", "app_name", "PIK Vendor"
-            resValue "string", "host_name", ""
-         }
-          qdelo{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.qdelo.vendor'
-            resValue "string", "app_name", "qdelo"
+            applicationId 'com.tkaff.vendor'
+            resValue "string", "app_name", "Tkaff Vendor"
             resValue "string", "host_name", ""
          }
          
@@ -321,6 +311,26 @@ productFlavors{
     //         resValue "string", "app_name", "PIK Vendor"
     //         resValue "string", "host_name", ""
     //      }
+     // incubit{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.incubit.vendor'
+    //         resValue "string", "app_name", "Incubit Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+         // tkaff{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.tkaff.vendor'
+    //         resValue "string", "app_name", "Tkaff Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
     // }
 }
 
@@ -339,6 +349,13 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation "com.facebook.react:react-native:+"  // From node_modules
     implementation 'androidx.work:work-runtime:2.7.1'
+
+
+    implementation ("androidx.appcompat:appcompat:1.3.1") {
+    version {
+        strictly '1.3.1'
+    }
+}
 
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
     api(platform("com.squareup.okhttp3:okhttp-bom:4.7.2"))
