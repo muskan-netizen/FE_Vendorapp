@@ -51,6 +51,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import DatePickrModal from '../../../Components/DatePickrModal';
 import {retrieveSetupIntent} from '@stripe/stripe-react-native';
 import useInterval from '../../../utils/useInterval';
+import { string } from 'prop-types';
 
 let vendorLimit = 50;
 
@@ -258,7 +259,7 @@ const RoyoHome = (props) => {
       showRevenueDate: true,
     });
   };
-  const toggleOrderDate = () => {
+  const toggleOrderDate =  () => {
     updateState({
       showOrderDate: true,
     });
@@ -267,6 +268,7 @@ const RoyoHome = (props) => {
     updateState({showRevenueDate: false});
   };
   const onChangeOrderDate = (newDate) => {
+    console.log(new Date(newDate), 'newDateeee');
     if (newDate) {
       let date = new Date(newDate);
       updateState({
@@ -287,7 +289,7 @@ const RoyoHome = (props) => {
         revenueDate: date,
         showRevenueDate: false,
       });
-      _getRevenueDashboardData(currentVendor, date, 1);
+      _getRevenueDashboardData(currentVendor, date, 0);
     } else
       updateState({
         showRevenueDate: false,
@@ -295,6 +297,7 @@ const RoyoHome = (props) => {
   };
 
   const _getRevenueDashboardData = (selectedVendorData, date, ...params) => {
+    console.log(params,"paramsparamsparams");
     let data = {};
     data['type'] = 'monthly';
     data['vendor_id'] = selectedVendorData ? selectedVendorData?.id : '';
@@ -314,7 +317,7 @@ const RoyoHome = (props) => {
         language: languages?.primary_language?.id,
       })
       .then((res) => {
-        console.log(res, 'res__getRevnueData>>>dashboard', params);
+        console.log(res.data.total_order, 'res__getRevnueData>>>dashboard');
 
         const dates = res.data.dates.map(
           (el) =>
@@ -326,9 +329,8 @@ const RoyoHome = (props) => {
             (partial_sum, a) => parseFloat(partial_sum) + parseFloat(a),
             parseFloat(0),
           );
-          if (params[0] == 2) {
             setTotalOrder(res.data.total_order);
-          }
+     
           updateState({
             isRefreshing: false,
             isLoading: false,
@@ -349,9 +351,8 @@ const RoyoHome = (props) => {
             (partial_sum, a) => parseFloat(partial_sum) + parseFloat(a),
             parseFloat(0),
           );
-          if (params[0] == 2) {
             setTotalOrder(res.data.total_order);
-          }
+         
           updateState({
             isLoading: false,
             isRefreshing: false,
@@ -475,6 +476,9 @@ const RoyoHome = (props) => {
     vendorPage.current = 1;
     vendorLoadMore.current = true;
     updateState({isRefreshing: true});
+    updateState({revenueDate: new Date()})
+    updateState({orderDate: new Date()})
+    
   };
 
   const _reDirectToVendorList = () => {
@@ -619,7 +623,7 @@ const RoyoHome = (props) => {
               onPress={() => onPressDashboard(3)}
             />
           </View>
-
+{console.log(String(revenueDate).slice(4, 7),'revenueDaterevenueDate')}
           <View style={styles.rowWrapSpace}>
             <View>
               <View style={styles.chartHeader}>

@@ -232,20 +232,20 @@ export default function OuterScreen({navigation}) {
   };
 
   //twitter login
-  const openTwitterLogin = () => {
-    // updateState({isLoading: true});
-    _twitterSignIn()
-      .then((res) => {
-        if (res) {
-          _saveSocailLogin(res, 'twitter');
-        } else {
-          updateState({isLoading: false});
-        }
-      })
-      .catch((err) => {
-        updateState({isLoading: false});
-      });
-  };
+  // const openTwitterLogin = () => {
+  //   // updateState({isLoading: true});
+  //   _twitterSignIn()
+  //     .then((res) => {
+  //       if (res) {
+  //         _saveSocailLogin(res, 'twitter');
+  //       } else {
+  //         updateState({isLoading: false});
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       updateState({isLoading: false});
+  //     });
+  // };
 
   const onGuestLogin = () => {
     actions.userLogout();
@@ -450,7 +450,6 @@ export default function OuterScreen({navigation}) {
           <View style={{marginTop: moderateScaleVertical(50)}}>
             {!!google_login ||
             !!fb_login ||
-            !!twitter_login ||
             !!apple_login ? (
               <View style={styles.socialRow}>
                 <View style={styles.hyphen} />
@@ -510,7 +509,7 @@ export default function OuterScreen({navigation}) {
                   />
                 </View>
               )}
-              {!!twitter_login && (
+              {/* {!!twitter_login && (
                 <View style={{marginTop: moderateScaleVertical(15)}}>
                   <TransparentButtonWithTxtAndIcon
                     icon={imagePath.ic_twitter2}
@@ -529,7 +528,7 @@ export default function OuterScreen({navigation}) {
                     nPress={() => openTwitterLogin()}
                   />
                 </View>
-              )}
+              )} */}
 
               {!!apple_login && Platform.OS == 'ios' && (
                 <View style={{marginTop: moderateScaleVertical(15)}}>

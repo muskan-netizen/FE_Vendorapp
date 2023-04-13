@@ -7,6 +7,10 @@ include ':react-native-splash-screen'
 project(':react-native-splash-screen').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-splash-screen/android')
 include ':react-native-restart'
 project(':react-native-restart').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-restart/android')
+include ':@hariks789_react-native-background-geolocation-common'
+project(':@hariks789_react-native-background-geolocation-common').projectDir = new File(rootProject.projectDir, '../node_modules/@hariks789/react-native-background-geolocation/android/common')
+include ':@hariks789_react-native-background-geolocation'
+project(':@hariks789_react-native-background-geolocation').projectDir = new File(rootProject.projectDir, '../node_modules/@hariks789/react-native-background-geolocation/android/lib')
 // include ':react-native-charts-wrapper'
 // project(':react-native-charts-wrapper').projectDir = new File(rootProject.projectDir,'../node_modules/react-native-charts-wrapper/android'
 // )

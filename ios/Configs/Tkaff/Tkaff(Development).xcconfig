@@ -1,0 +1,12 @@
+#include "Pods/Target Support Files/Pods-available_pods-Tkaff/Pods-available_pods-Tkaff.debug.xcconfig"
+
+PROJECT_APPLE_ID = 6447158742
+PROJECT_BUNDLE_ID = com.tkaff.vendor
+PROJECT_APP_VERSION = 1.0
+PROJECT_BUILD_NUMBER = 1
+PROJECT_APP_NAME = Tkaff Vendor
+PROJECT_GOOGLE_CLIENT_ID = 845658404053-elpik50kmm71koe9c353n1revjtttdkv.apps.googleusercontent.com
+PROJECT_GOOGLE_REVERSE_CLIENT_ID = com.googleusercontent.apps.845658404053-elpik50kmm71koe9c353n1revjtttdkv
+PROJECT_FACEBOOK_ID = 330961768556975
+PROJECT_PLIST =TkaffInfo
+PROJECT_GOOGLE_PLACE_KEY = AIzaSyB85kLYYOmuAhBUPd7odVmL6gnQsSGWU-4

@@ -4,7 +4,6 @@
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
-#import <TwitterKit/TWTRKit.h>
 #import "RNSplashScreen.h"  // here
 #import <React/RCTLinkingManager.h> //deeplinking
 #import <Firebase.h>
@@ -86,16 +85,6 @@
   return YES;
 }
 
- - (BOOL)application:(UIApplication *)application
-             openURL:(NSURL *)url
-             options:(nonnull NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options
- {
-   [[FBSDKApplicationDelegate sharedInstance] application:application
-                                                  openURL:url
-                                                  options:options] || [[Twitter sharedInstance] application:application openURL:url options:options]
-   || [RCTLinkingManager application:application openURL:url options:options];
-   return YES;
- }
 
 - (void)applicationWillEnterForeground:(UIApplication *)application{
   UIPasteboard *pb = [UIPasteboard generalPasteboard];

@@ -34,27 +34,12 @@ const DatePickrModal = (
          
           )}
            {showOrderDate && (
-            <MonthPicker
-            selectedBackgroundColor={colors.themeColor2}
-            selectedDate={orderDate}
-            onMonthChange={selectedDate => onChangeOrderDate(selectedDate)}
-          />
-          //   <DatePicker
-          //   options={{
-          //       backgroundColor: colors.white,
-          //       textHeaderColor: colors.themeColor2,
-          //       textDefaultColor: colors.black,
-          //       selectedTextColor: colors.white,
-          //       mainColor:colors.themeColor2,
-          //       textSecondaryColor: '#D6C7A1',
-          //        borderColor:colors.themeColor2
-               
-          //     }}
-          //   // selected={orderDate}
-          //   mode="monthYear"
-          //   selectorStartingYear={2000}
-          //   onMonthYearChange={selectedDate => onChangeOrderDate(selectedDate)}
-          // />
+               <MonthPicker
+               selectedBackgroundColor={colors.themeColor2}
+               selectedDate={revenueDate}
+               onMonthChange={selectedDate => onChangeOrderDate(selectedDate)}
+             />
+         
           )}
       
         </View>
