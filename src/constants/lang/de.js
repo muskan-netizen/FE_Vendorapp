@@ -230,7 +230,6 @@ export default {
   SHIPMENT_PURPOSE: ' Versandzweck ',
   CONFIRM_DETAILS_BUTTON: 'DETAILS BESTÄTIGEN',
   DOCUMENTS: 'Dokumente',
-  PRODUCTS: 'Produkte',
   NOPRODUCTCART: 'Warenkorb leeren',
   NODATAFOUND: 'Keine Daten gefunden',
   RESET_PASSWORD: 'Passwort zurücksetzen ',
@@ -765,7 +764,7 @@ export default {
   ACTIVEDELEIVERIES:'Active Deliveries',
   PASTDELEIVERIES:'Past Deliveries',
   MYDELIERIES:"My Deliveries",
-  NODELIVERIESFOUND:'No Deliveries Found'
-
+  NODELIVERIESFOUND:'No Deliveries Found',
+  CATEGORIES: "Categories"
 
 };

@@ -5,6 +5,15 @@ const shortCodes = {
   gomeat: '98f085',
   vegHub: '3046ca',
   bluebolt: 'e5a64c',
+  carlitoo: '879df2',
+  qseek: 'a1ffe8',
+  qdelo: '0fcc84',
+  servern: '1ba1e9',
+  washvalley: 'd5403a',
+  pik:'970884',
+  incubit:'9bc5da',
+  tkaff:'abae0e',
+  rally:'b860de'
 };
 
 const appIds = {
@@ -20,11 +29,47 @@ const appIds = {
     ios: 'com.app.bluebolt.vendor',
     android: 'com.app.bluebolt.vendor',
   }),
+  carlitoo: Platform.select({
+    ios: 'com.app.carlitoo.vendor',
+    android: 'com.app.carlitoo.vendor',
+  }),
+  qseek: Platform.select({
+    ios: 'com.app.qseek.vendor',
+    android: 'com.app.qseek.vendor',
+  }),
+  qdelo: Platform.select({
+    ios: 'com.app.qdelo.vendor',
+    android: 'com.qdelo.vendor',
+  }),
+  servern: Platform.select({
+    ios: 'com.app.servern.vendor',
+    android: 'com.app.servern.vendor',
+  }),
+  washvalley: Platform.select({
+    ios: 'com.app.washvalley.vendor',
+    android: 'com.app.washvalley.vendor',
+  }),
+  pik: Platform.select({
+    ios: 'com.app.pik.vendor',
+    android: 'com.app.pik.vendor',
+  }),
+  incubit: Platform.select({
+    ios: 'com.app.incubit.vendor',
+    android: 'com.app.incubit.vendor',
+  }),
+  tkaff: Platform.select({
+    ios: 'com.tkaff.vendor',
+    android: 'com.tkaff.vendor',
+  }),
+  rally: Platform.select({
+    ios: 'com.rally.royovendor',
+    android: 'com.rally.royovendor',
+  }),
 };
 
-const socialKeys = {
-  TWITTER_COMSUMER_KEY: 'R66DHARfuoYAPowApUxNxwbPi',
-  TWITTER_CONSUMER_SECRET: 'itcicJ7fUV3b73B8V05GEDBo4tzxGox2Si2q0BCk5pue327k15',
-};
+// const socialKeys = {
+//   TWITTER_COMSUMER_KEY: 'R66DHARfuoYAPowApUxNxwbPi',
+//   TWITTER_CONSUMER_SECRET: 'itcicJ7fUV3b73B8V05GEDBo4tzxGox2Si2q0BCk5pue327k15',
+// };
 
-export {appIds, socialKeys, shortCodes};
+export {appIds, shortCodes};

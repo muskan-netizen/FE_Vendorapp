@@ -271,7 +271,7 @@ export function getAddressComponent(details, update) {
 
 export const sessionHandler = (error) => {
   actions.userLogout();
-  NavigationService.navigate(navigationStrings.OUTER_SCREEN, {}),
+  NavigationService.navigate(navigationStrings.LOGIN, {}),
     Alert.alert(error, '', [
       {
         text: strings.OK,

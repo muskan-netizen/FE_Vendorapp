@@ -2,6 +2,7 @@ import React from 'react';
 import {ActivityIndicator, Text, TouchableOpacity} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {useSelector} from 'react-redux';
+import colors from '../styles/colors';
 import commonStylesFun from '../styles/commonStyles';
 
 const GradientButton = ({

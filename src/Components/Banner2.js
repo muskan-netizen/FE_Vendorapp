@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import {
-  ImageBackground,
   StyleSheet,
   TouchableOpacity,
-  View,
+  View
 } from 'react-native';
 import CardView from 'react-native-cardview';
-import { BackgroundImage } from 'react-native-elements/dist/config';
 import FastImage from 'react-native-fast-image';
 import { UIActivityIndicator } from 'react-native-indicators';
 import Carousel, { Pagination } from 'react-native-snap-carousel';

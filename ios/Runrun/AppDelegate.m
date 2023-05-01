@@ -4,7 +4,6 @@
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
-#import <TwitterKit/TWTRKit.h>
 #import "RNSplashScreen.h"  // here
 #import <React/RCTLinkingManager.h> //deeplinking
 #import <Firebase.h>
@@ -53,7 +52,11 @@
                                                    moduleName:@"Runrun"
                                             initialProperties:nil];
 
-  rootView.backgroundColor = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];
+  if (@available(iOS 13.0, *)) {
+      rootView.backgroundColor = [UIColor systemBackgroundColor];
+  } else {
+      rootView.backgroundColor = [UIColor whiteColor];
+  }
 
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
   UIViewController *rootViewController = [UIViewController new];
@@ -82,16 +85,6 @@
   return YES;
 }
 
- - (BOOL)application:(UIApplication *)application
-             openURL:(NSURL *)url
-             options:(nonnull NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options
- {
-   [[FBSDKApplicationDelegate sharedInstance] application:application
-                                                  openURL:url
-                                                  options:options] || [[Twitter sharedInstance] application:application openURL:url options:options]
-   || [RCTLinkingManager application:application openURL:url options:options];
-   return YES;
- }
 
 - (void)applicationWillEnterForeground:(UIApplication *)application{
   UIPasteboard *pb = [UIPasteboard generalPasteboard];

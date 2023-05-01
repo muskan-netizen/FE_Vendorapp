@@ -1,30 +1,29 @@
-import {useFocusEffect} from '@react-navigation/native';
-import {cloneDeep} from 'lodash';
-import React, {useEffect, useRef, useState} from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { cloneDeep } from 'lodash';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
   FlatList,
-  Image,
-  StyleSheet,
+  Image, ScrollView, StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-  ScrollView,
+  View
 } from 'react-native';
-import {useDarkMode} from 'react-native-dark-mode';
+import { useDarkMode } from 'react-native-dynamic';
 import DeviceInfo from 'react-native-device-info';
 import HTMLView from 'react-native-htmlview';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {Pagination} from 'react-native-snap-carousel';
+import ImageViewer from 'react-native-image-zoom-viewer';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import Modal from 'react-native-modal';
+import Share from 'react-native-share';
+import { Pagination } from 'react-native-snap-carousel';
 import StarRating from 'react-native-star-rating';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import Banner2 from '../../Components/Banner2';
-import BottomSlideModal from '../../Components/BottomSlideModal';
 import GradientButton from '../../Components/GradientButton';
-import GradientCartView from '../../Components/GradientCartView';
 import Header from '../../Components/Header';
 import HorizontalLine from '../../Components/HorizontalLine';
-import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
+import { loaderOne } from '../../Components/Loaders/AnimatedLoaderFiles';
 import ProductsComp from '../../Components/ProductsComp';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
@@ -32,31 +31,25 @@ import strings from '../../constants/lang';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import colors from '../../styles/colors';
-import commonStylesFunc, {hitSlopProp} from '../../styles/commonStyles';
+import commonStylesFunc, { hitSlopProp } from '../../styles/commonStyles';
 import {
   height,
   moderateScale,
   moderateScaleVertical,
   textScale,
-  width,
+  width
 } from '../../styles/responsiveSize';
-import {MyDarkTheme} from '../../styles/theme';
-import {currencyNumberFormatter} from '../../utils/commonFunction';
+import { MyDarkTheme } from '../../styles/theme';
+import { currencyNumberFormatter } from '../../utils/commonFunction';
+import { enums } from '../../utils/enums';
 import {
   getColorCodeWithOpactiyNumber,
-  getImageUrl,
-  hapticEffects,
-  playHapticEffect,
-  showError,
-  showSuccess,
+  getImageUrl, showError,
+  showSuccess
 } from '../../utils/helperFunctions';
 import AddonModal from './AddonModal';
 import ListEmptyProduct from './ListEmptyProduct';
 import stylesFunc from './styles';
-import Modal from 'react-native-modal';
-import ImageViewer from 'react-native-image-zoom-viewer';
-import Share from 'react-native-share';
-import {enums} from '../../utils/enums';
 
 export default function ProductDetail({route, navigation}) {
   console.log('my route', route);
@@ -887,25 +880,6 @@ export default function ProductDetail({route, navigation}) {
           navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
         }
       />
-      // <ProductCard
-      // onPress={() =>
-      //   navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
-      // }
-      //   onAddtoWishlist={() => _onAddtoWishlist(item)}
-      //   data={item}
-      //   cardStyle={{
-      //     backgroundColor: isDarkMode ? colors.whiteOpacity15 : colors.white,
-      //     marginHorizontal: moderateScale(10),
-      //   }}
-      //   addToCart={() =>
-      //     navigation.push(navigationStrings.PRODUCTDETAIL, {data: item})
-      //   }
-      //   bottomText={strings.VIEW_DETAIL}
-      //   nameTextStyle={{
-      //     ...styles.productName,
-      //     color: isDarkMode ? MyDarkTheme.colors.text : colors.black,
-      //   }}
-      // />
     );
   };
 

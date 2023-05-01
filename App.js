@@ -5,7 +5,7 @@ import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import React, {useEffect, useRef, useState} from 'react';
 import {Linking, Platform, SafeAreaView, Text, View} from 'react-native';
 import codePush from 'react-native-code-push';
-import {useDarkMode} from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dynamic';
 import FlashMessage from 'react-native-flash-message';
 import Modal from 'react-native-modal';
 import * as Progress from 'react-native-progress';
@@ -137,7 +137,7 @@ const App = () => {
   useEffect(() => {
     (async () => {
       const userData = await getUserData();
-      // notificationConfig();
+      notificationConfig();
       const {dispatch} = store;
       if (userData && !!userData.auth_token) {
         dispatch({
@@ -409,11 +409,13 @@ const App = () => {
   return (
     <SafeAreaProvider>
       <MenuProvider>
-        <Provider ref={blurRef} store={store}>
+        <Provider  store={store}>
           <ForegroundHandler />
           {!!progress ? progressView() : null}
           <Routes />
+        
           <NotificationModal />
+          
         </Provider>
       </MenuProvider>
       <Container

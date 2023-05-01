@@ -17,7 +17,7 @@ import {
   StatusBarHeight,
   textScale,
 } from '../styles/responsiveSize';
-import {useDarkMode} from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dynamic';
 import {MyDarkTheme} from '../styles/theme';
 
 const HeaderWithFilters = ({
@@ -101,15 +101,7 @@ const HeaderWithFilters = ({
         </View>
 
         <View style={{flexDirection: 'row', flex: 0.2}}>
-          {/* <TouchableOpacity>
-            <Image source={imagePath.search} />
-          </TouchableOpacity>
-          <TouchableOpacity style={{marginHorizontal: moderateScale(12)}}>
-            <Image source={imagePath.filter} />
-          </TouchableOpacity>
-          <TouchableOpacity>
-            <Image source={imagePath.locationSmall} />
-          </TouchableOpacity> */}
+   
         </View>
       </View>
     </>

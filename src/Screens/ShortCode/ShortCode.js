@@ -1,13 +1,15 @@
 import React, {useEffect, useState} from 'react';
 import {Image, Linking, Text, View} from 'react-native';
 import {getBundleId} from 'react-native-device-info';
+import {MaterialIndicator} from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
 import {useSelector} from 'react-redux';
+import RNFetchBlob from 'rn-fetch-blob-v2';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
-import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
 import strings from '../../constants/lang';
+import * as NavigationService from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import store from '../../redux/store';
@@ -18,13 +20,10 @@ import {
   width,
 } from '../../styles/responsiveSize';
 import {appIds, shortCodes} from '../../utils/constants/DynamicAppKeys';
+import {enums} from '../../utils/enums';
 import {getUrlRoutes, showError} from '../../utils/helperFunctions';
 import {getItem, setItem} from '../../utils/utils';
 import styles from './styles';
-import RNFetchBlob from 'rn-fetch-blob-v2';
-import {MaterialIndicator} from 'react-native-indicators';
-import * as NavigationService from '../../navigation/NavigationService';
-import {enums} from '../../utils/enums';
 
 const fs = RNFetchBlob.fs;
 
@@ -60,7 +59,6 @@ export default function ShortCode({route, navigation}) {
   useEffect(() => {
     console.log(getBundleId(), 'getBundleId()');
 
-    console.log(appIds.gomeat, 'appIds.gomeat');
     (async () => {
       const saveShortCode = await getItem('saveShortCode');
       switch (getBundleId()) {
@@ -82,6 +80,60 @@ export default function ShortCode({route, navigation}) {
             isShortcodePrefilled: true,
           });
           break;
+        case appIds.carlitoo:
+          updateState({
+            shortCode: shortCodes.carlitoo,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.washvalley:
+          updateState({
+            shortCode: shortCodes.washvalley,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.qseek:
+          updateState({
+            shortCode: shortCodes.qseek,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.qdelo:
+          updateState({
+            shortCode: shortCodes.qdelo,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.servern:
+          updateState({
+            shortCode: shortCodes.servern,
+            isShortcodePrefilled: true,
+          });
+          break;
+          case appIds.pik:
+            updateState({
+              shortCode: shortCodes.pik,
+              isShortcodePrefilled: true,
+            });
+            break;
+            case appIds.incubit:
+              updateState({
+                shortCode: shortCodes.incubit,
+                isShortcodePrefilled: true,
+              });
+              break;
+              case appIds.tkaff:
+                updateState({
+                  shortCode: shortCodes.tkaff,
+                  isShortcodePrefilled: true,
+                });
+                break;
+                case appIds.rally:
+                  updateState({
+                    shortCode: shortCodes.rally,
+                    isShortcodePrefilled: true,
+                  });
+                  break;
       }
     })();
   }, []);
@@ -116,13 +168,13 @@ export default function ShortCode({route, navigation}) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        // code: '245bae',
+        // code: '0fcc84',
         code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        // code: '245bae',
+        // code: '0fcc84',
         code: shortCode,
       };
     }
@@ -294,7 +346,8 @@ export default function ShortCode({route, navigation}) {
       statusBarColor={colors.white}
       bgColor={colors.white}
       isLoadingB={isLoading}
-      source={loaderOne}>
+      // source={loaderOne}
+    >
       {isShortcodePrefilled ? (
         <View style={{flex: 1}}>
           <View
@@ -389,11 +442,10 @@ export default function ShortCode({route, navigation}) {
                     : colors.blueBackGroudB,
                 },
               }}
-              btnTextStyle={{color: colors.textBlue}}
               onPress={_onSubmitShortCode}
               btnText={strings.SUBMIT}
               btnTextStyle={{
-                color: isBtnDisabled ? colors.white : colors.white,
+                color: colors.white,
               }}
             />
           </View>

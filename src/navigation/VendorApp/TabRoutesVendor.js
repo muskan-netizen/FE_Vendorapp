@@ -36,7 +36,7 @@ const getTabBarVisibility = (route, navigation, screen) => {
   }
 };
 
-const TabRoutesVendorNewTemplate = ({barColor = colors.themeColor2}) => {
+const TabRoutesVendor = ({barColor = colors.themeColor2}) => {
   const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
@@ -231,7 +231,7 @@ const TabRoutesVendorNewTemplate = ({barColor = colors.themeColor2}) => {
   );
 };
 
-export default TabRoutesVendorNewTemplate;
+export default TabRoutesVendor;
 
 const styles = StyleSheet.create({
   navigatorContainer: {

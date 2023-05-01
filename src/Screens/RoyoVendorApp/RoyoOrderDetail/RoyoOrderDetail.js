@@ -33,9 +33,11 @@ import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import {isEmpty} from 'lodash';
 import FastImage from 'react-native-fast-image';
 import strings from '../../../constants/lang';
+import navigationStrings from '../../../navigation/navigationStrings';
 
 const RoyoOrderDetail = (props) => {
-  const {data, selectedVendor} = props.route.params;
+  const {navigation} = props;
+  const {data, selectedVendor,index} = props.route.params;
   const {appData, appStyle, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
@@ -43,8 +45,8 @@ const RoyoOrderDetail = (props) => {
     address: '',
     isLoadingB: false,
     showUpcomingStatus: false,
-    current_status: data?.order_status.current_status,
-    upcoming_status: data?.order_status.upcoming_status,
+    current_status: data?.order_status?.current_status,
+    upcoming_status: data?.order_status?.upcoming_status,
     orderInfo: {},
     userDocumentList: [],
   });
@@ -109,7 +111,12 @@ const RoyoOrderDetail = (props) => {
       .catch(errorMethod);
   };
   const errorMethod = (error) => {
-    updateState({isLoading: false, isLoading: false, isLoadingC: false});
+    updateState({
+      isLoading: false,
+      isLoadingB: false,
+      isLoading: false,
+      isLoadingC: false,
+    });
     showError(error?.message || error?.error);
   };
   const updateOrderStatus = (acceptRejectData, status) => {
@@ -132,8 +139,8 @@ const RoyoOrderDetail = (props) => {
         if (res && res.status == 'success') {
           updateState({
             showUpcomingStatus: false,
-            current_status: res.order_status.current_status,
-            upcoming_status: res.order_status.upcoming_status,
+            current_status: res?.order_status?.current_status,
+            upcoming_status: res?.order_status?.upcoming_status,
           });
         }
       })
@@ -192,6 +199,11 @@ const RoyoOrderDetail = (props) => {
     );
   };
 
+  const backPress = ()=>{
+   
+    navigation.navigate(navigationStrings?.VENDOR_ORDER,{index:index});
+  }
+
   return (
     <WrapperContainer
       isLoading={isLoadingB}
@@ -203,6 +215,7 @@ const RoyoOrderDetail = (props) => {
         headerStyle={{marginVertical: moderateScaleVertical(16)}}
         leftIcon={imagePath.backRoyo}
         centerTitle={`Order #${data.order_number}`}
+        onPressLeft={backPress}
       />
       {/* <View style={{...styles.orderNumberBox, zIndex: -1}}>
         <Text style={styles.orderNumber}>Order #{data.order_number}</Text>
@@ -211,12 +224,12 @@ const RoyoOrderDetail = (props) => {
         style={styles.container}
         bounces={false}
         showsVerticalScrollIndicator={false}>
-        {current_status.id != 1 ? (
+        {current_status?.id != 1 ? (
           <View>
             <Text style={styles.jobStatus}>{strings.JOB_STATUS}</Text>
             <View style={styles.preparingBox}>
               <Text style={{...styles.font16Semibold, color: colors.white}}>
-                {current_status.title}
+                {current_status?.title}
               </Text>
               <TouchableOpacity
                 disabled={!data?.order_status?.upcoming_status}
@@ -225,27 +238,31 @@ const RoyoOrderDetail = (props) => {
               </TouchableOpacity>
             </View>
             {showUpcomingStatus && upcoming_status ? (
-              <View style={styles.upcomingStatus}>
+              <TouchableOpacity
+                activeOpacity={1}
+                style={styles.upcomingStatus}
+                onPress={() => updateOrderStatus(data, upcoming_status?.id)}>
                 <Text style={{...styles.font16Semibold, color: colors.white}}>
-                  {upcoming_status.title}
+                  {upcoming_status?.title}
                 </Text>
-                <TouchableOpacity
-                  onPress={() => updateOrderStatus(data, upcoming_status.id)}>
-                  <Image
-                    style={{tintColor: colors.white}}
-                    source={imagePath.selectedRoyo}
-                  />
-                </TouchableOpacity>
-              </View>
+
+                <Image
+                  style={{tintColor: colors.white}}
+                  source={imagePath.selectedRoyo}
+                />
+              </TouchableOpacity>
             ) : null}
           </View>
         ) : null}
         <View style={{...styles.orderNumberBox, zIndex: -1}}>
           {/* <Text style={styles.orderNumber}>Order #{data.order_number}</Text> */}
           <Text style={styles.orderNumber}>{strings.ORDERAT}:</Text>
-          <Text style={styles.orderTime}>{`${moment(data?.date_time).format(
+          {/* <Text style={styles.orderTime}>{`${moment(data?.date_time).format(
             'DD MMM,YYYY',
-          )} ${moment(data?.date_time).format('LT')} `}</Text>
+          )} ${moment(data?.date_time).format('LT')} `}</Text> */}
+          <Text style={styles.orderNumber}>
+            {data?.date_time}
+          </Text>
         </View>
         <FlatList
           bounces={false}
@@ -302,20 +319,20 @@ const RoyoOrderDetail = (props) => {
               {Number(data.payable_amount).toFixed(2)}
             </Text>
           </View>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        
+          {/* <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.DELIVERYFEE}</Text>
             <Text style={styles.font15Semibold}>
               {currencies?.primary_currency?.symbol}{' '}
               {Number(data.total_delivery_fee).toFixed(2)}
             </Text>
-          </View>
+          </View> */}
           <View style={styles.dashLine} />
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <Text style={styles.font15Medium}>{strings.TOTAL}</Text>
             <Text style={{...styles.font15Semibold, color: colors.themeColor2}}>
               {`${currencies?.primary_currency?.symbol} ${Number(
-                parseFloat(data.payable_amount) +
-                  parseFloat(data.total_delivery_fee),
+                parseFloat(data.payable_amount) 
               ).toFixed(2)}`}
             </Text>
           </View>
@@ -391,7 +408,7 @@ const RoyoOrderDetail = (props) => {
           {!isEmpty(userDocumentList) &&
             userDocumentList.map(renderUserDetails)}
         </View>
-        {current_status.id == 1 ? (
+        {current_status?.id == 1 ? (
           <View style={styles.buttonBox}>
             <ButtonWithLoader
               btnText={strings.REJECT}

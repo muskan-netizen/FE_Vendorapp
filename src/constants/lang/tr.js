@@ -224,7 +224,6 @@ export default {
   SHIPMENT_PURPOSE: 'Sevkiyat Amacı',
   CONFIRM_DETAILS_BUTTON: 'AYRINTILARI ONAYLA',
   DOCUMENTS: 'Belgeler',
-  PRODUCTS: 'Ürünler',
   NOPRODUCTCART: 'Boş Sepet',
   NODATAFOUND: 'Veri bulunamadı',
   RESET_PASSWORD: 'Şifreyi Sıfırla',
@@ -761,6 +760,6 @@ export default {
   ACTIVEDELEIVERIES:'Active Deliveries',
   PASTDELEIVERIES:'Past Deliveries',
   MYDELIERIES:"My Deliveries",
-    NODELIVERIESFOUND:'No Deliveries Found'
-
+    NODELIVERIESFOUND:'No Deliveries Found',
+    CATEGORIES: "Categories"
 };

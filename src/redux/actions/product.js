@@ -26,11 +26,13 @@ import {
   UPDATE_VENDOR_PRODUCT,
   WALLET_CREDIT,
   NEW_VENDOR_FILTER,
+  VENDOR_CATEGORIES,
+  ALL_VENDOR_DATA,
 } from '../../config/urls';
-import {apiGet, apiPost, setWalletData} from '../../utils/utils';
+import { apiGet, apiPost, setWalletData } from '../../utils/utils';
 import store from '../store';
 import types from '../types';
-const {dispatch} = store;
+const { dispatch } = store;
 
 // save vendor listing and category data
 export function saveProductListingAndCategoryInfo(data) {
@@ -40,12 +42,12 @@ export function saveProductListingAndCategoryInfo(data) {
   });
 }
 
-export function storeWishList(data) {}
+export function storeWishList(data) { }
 
 //Get all Products by Vendor id
 
 export function getProductByVendorId(query = '', data = {}, headers = {}) {
-  console.log("sendng headers",headers)
+  console.log("sendng headers", headers)
   return new Promise((resolve, reject) => {
     apiGet(GET_PRODUCT_DATA_BY_VENDORID + query, data, headers)
       .then((res) => {
@@ -438,4 +440,12 @@ export function deleteProductImage(data = {}, headers = {}) {
         reject(error);
       });
   });
+}
+
+export function allVendorCategories(query, headers) {
+  return apiGet(VENDOR_CATEGORIES + query, {}, headers)
+}
+
+export function allVendorData(query, headers) {
+  return apiGet(ALL_VENDOR_DATA + query, {}, headers)
 }

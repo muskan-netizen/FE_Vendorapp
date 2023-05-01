@@ -1,35 +1,39 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useNavigation} from '@react-navigation/native';
 import {cloneDeep} from 'lodash';
-import React, {useEffect, useState, useRef} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
+  Alert,
   I18nManager,
   Image,
   Platform,
   Text,
   TouchableOpacity,
   View,
-  TextInput,
-  Alert,
 } from 'react-native';
+import {useDarkMode} from 'react-native-dynamic';
 import DeviceInfo from 'react-native-device-info';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {useSelector} from 'react-redux';
 import BorderTextInput from '../../Components/BorderTextInput';
+import ButtonComponent from '../../Components/ButtonComponent';
+import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
 import GradientButton from '../../Components/GradientButton';
 import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
+import PhoneNumberInput from '../../Components/PhoneNumberInput';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
 import strings from '../../constants/lang';
+import {resetStackAndNavigate} from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
 import colors from '../../styles/colors';
-import PhoneNumberInput from '../../Components/PhoneNumberInput';
-import CountryPicker from 'react-native-country-picker-modal';
-import {enums} from '../../utils/enums';
-
 import {
   moderateScale,
   moderateScaleVertical,
 } from '../../styles/responsiveSize';
+import {MyDarkTheme} from '../../styles/theme';
+import {enums} from '../../utils/enums';
 import {showError} from '../../utils/helperFunctions';
 import {
   fbLogin,
@@ -37,16 +41,9 @@ import {
   handleAppleLogin,
   _twitterSignIn,
 } from '../../utils/socialLogin';
+import {checkIsAdmin} from '../../utils/utils';
 import validator from '../../utils/validations';
 import stylesFunc from './styles';
-import {useDarkMode} from 'react-native-dark-mode';
-import {MyDarkTheme} from '../../styles/theme';
-import TransparentButtonWithTxtAndIcon from '../../Components/ButtonComponent';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {mobile} from 'is_js';
-import {useNavigation} from '@react-navigation/native';
-import {checkIsAdmin} from '../../utils/utils';
-import {resetStackAndNavigate} from '../../navigation/NavigationService';
 
 export default function Login({navigation}) {
   const navigation_ = useNavigation();
@@ -75,10 +72,10 @@ export default function Login({navigation}) {
     },
     mobilNo: {
       phoneNo: '',
-      callingCode: appData?.profile.country?.phonecode
+      callingCode: !!appData?.profile.country?.phonecode
         ? appData?.profile?.country?.phonecode
         : '91',
-      cca2: appData?.profile?.country?.code
+      cca2: !!appData?.profile?.country?.code
         ? appData?.profile?.country?.code
         : 'IN',
       focus: false,
@@ -177,6 +174,7 @@ export default function Login({navigation}) {
       fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
       dialCode: mobilNo.focus ? mobilNo.callingCode : '',
       countryData: mobilNo.focus ? mobilNo.cca2 : '',
+      is_vendor_app: 1,
     };
     updateState({isLoading: true});
     console.log('chck login data >>>', data);
@@ -188,15 +186,27 @@ export default function Login({navigation}) {
         systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
+        console.log(res,"resLoginnnnnnn")
         if (!!res.data) {
+          if (!!res?.data?.is_phone) {
+            navigation.navigate(navigationStrings.OTP_VERIFICATION, {
+              username: mobilNo?.phoneNo,
+              dialCode: mobilNo?.callingCode,
+              countryData: mobilNo?.cca2,
+              data: res.data,
+            });
+          }
+          else {
+            resetStackAndNavigate(
+              navigation_,
+              navigationStrings.TABROUTESVENDORNEW,
+            );
+          }
           // checkIsAdmin(navigation_, navigation, res.data);
-          resetStackAndNavigate(
-            navigation_,
-            navigationStrings.TABROUTESVENDORNEW,
-          );
+          
         }
         updateState({isLoading: false});
-        getCartDetail();
+        // getCartDetail();
       })
       .catch(errorMethod);
   };
@@ -229,7 +239,9 @@ export default function Login({navigation}) {
         systemuser: DeviceInfo.getUniqueId(),
       })
       .then((res) => {
+        console.log(res,"resssloginnn")
         if (!!res.data) {
+
           res.data.is_phone
             ? navigation.navigate(navigationStrings.OTP_VERIFICATION, {
                 username: mobilNo?.phoneNo,
@@ -264,10 +276,11 @@ export default function Login({navigation}) {
   };
   //Error handling in api
   const errorMethod = (error) => {
-    console.log(error, 'error>error');
+    console.log(error, 'error>error11111');
+  
+    
     updateState({isLoading: false});
     if (error?.data && !error?.data?.user_exists) {
-     
       Alert.alert('', error?.message, [
         {
           text: 'Cancel',
@@ -280,9 +293,10 @@ export default function Login({navigation}) {
         },
       ]);
     } else {
-      setTimeout(() => {
-        showError(error?.message || error?.error);
-      }, 500);
+      showError(error?.error || error?.message || error?.error || error);
+      // setTimeout(() => {
+      //   showError(error?.message || error?.error || error);
+      // }, 500);
     }
   };
 
@@ -303,6 +317,7 @@ export default function Login({navigation}) {
     data['device_type'] = Platform.OS;
     data['device_token'] = DeviceInfo.getUniqueId();
     data['fcm_token'] = !!fcmToken ? fcmToken : DeviceInfo.getUniqueId();
+    data['is_vendor_app'] = 1;
 
     let query = '';
     if (
@@ -463,7 +478,7 @@ export default function Login({navigation}) {
       isLoadingB={isLoading}
       source={loaderOne}
       bgColor={isDarkMode ? MyDarkTheme.colors.background : colors.white}>
-      <View style={styles.headerContainer}>
+      {/* <View style={styles.headerContainer}>
         {!enums.isVendorStandloneApp && (
           <TouchableOpacity
             onPress={() => navigation.goBack(null)}
@@ -485,7 +500,7 @@ export default function Login({navigation}) {
             />
           </TouchableOpacity>
         )}
-      </View>
+      </View> */}
       <KeyboardAwareScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -512,13 +527,7 @@ export default function Login({navigation}) {
           {strings.ENTE_REGISTERED_EMAIL}
         </Text>
         <View style={{height: moderateScaleVertical(30)}} />
-        {/* <BorderTextInput
-            onChangeText={_onChangeText('email')}
-            placeholder={strings.YOUR_EMAIL}
-            value={email}
-            keyboardType={'email-ad
-            autoCapitalize={'none'}
-          /> */}
+       
         {!phoneInput && (
           <>
             <BorderTextInput
@@ -574,13 +583,17 @@ export default function Login({navigation}) {
             {strings.FORGOT}
           </Text>
         </View>
-
-        <GradientButton
-          containerStyle={{marginTop: moderateScaleVertical(10)}}
-          onPress={enums.isVendorStandloneApp ? _onLoginVendor : _onLogin}
-          btnText={strings.LOGIN_ACCOUNT}
+        <ButtonComponent 
+         btnText={strings.LOGIN_ACCOUNT}
+         containerStyle={{marginTop: moderateScaleVertical(10),backgroundColor:themeColors.primary_color}}
+         onPress={ _onLoginVendor }
         />
-        <View style={{marginTop: moderateScaleVertical(30)}}>
+        {/* <GradientButton
+          containerStyle={{marginTop: moderateScaleVertical(10)}}
+          onPress={ _onLoginVendor }
+          btnText={strings.LOGIN_ACCOUNT}
+        /> */}
+        {/* <View style={{marginTop: moderateScaleVertical(30)}}>
           {(!!google_login || !!fb_login || !!twitter_login || !!apple_login) &&
           !enums.isVendorStandloneApp ? (
             <View style={styles.socialRow}>
@@ -596,37 +609,6 @@ export default function Login({navigation}) {
               <View style={styles.hyphen} />
             </View>
           ) : null}
-          {/* <View style={styles.socialRowBtn}>
-            {!!google_login && (
-              <TouchableOpacity
-                onPress={() => openGmailLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.google} />
-              </TouchableOpacity>
-            )}
-            {!!fb_login && (
-              <TouchableOpacity
-                onPress={() => openFacebookLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.fb} />
-              </TouchableOpacity>
-            )}
-            {!!twitter_login && (
-              <TouchableOpacity
-                onPress={() => openTwitterLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.twitterIcon} />
-              </TouchableOpacity>
-            )}
-
-            {!!apple_login && Platform.OS == 'ios' && (
-              <TouchableOpacity
-                onPress={() => openAppleLogin()}
-                style={{marginHorizontal: moderateScale(20)}}>
-                <Image source={imagePath.apple} />
-              </TouchableOpacity>
-            )}
-          </View> */}
           <View
             style={{
               flexDirection: 'column',
@@ -715,8 +697,8 @@ export default function Login({navigation}) {
                 </View>
               )}
           </View>
-        </View>
-        {!enums.isVendorStandloneApp && (
+        </View> */}
+        {/* {!enums.isVendorStandloneApp && (
           <View style={styles.bottomContainer}>
             <Text
               style={
@@ -736,7 +718,7 @@ export default function Login({navigation}) {
               </Text>
             </Text>
           </View>
-        )}
+        )} */}
       </KeyboardAwareScrollView>
     </WrapperContainer>
   );

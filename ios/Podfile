@@ -1,17 +1,21 @@
 require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
-pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
-platform :ios, '11.0'
+# pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
+platform :ios, '13.0'
 
 abstract_target 'available_pods' do
   
   permissions_path = '../node_modules/react-native-permissions/ios'
   rn_maps_path = '../node_modules/react-native-maps'
    config = use_native_modules!
-   use_react_native!(:path => config["reactNativePath"])
+   use_react_native!(
+    :path => config[:reactNativePath],
+    # to enable hermes on iOS, change `false` to `true` and then install pods
+    :hermes_enabled => false
+  )
    pod 'react-native-google-maps', :path => rn_maps_path
    pod 'react-native-restart', :path => '../node_modules/react-native-restart'
-   pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
+  #  pod 'RNCharts', :path => '../node_modules/react-native-charts-wrapper'
    pod 'Permission-LocationAlways', :path => "#{permissions_path}/LocationAlways"
    pod 'Permission-LocationWhenInUse', :path => "#{permissions_path}/LocationWhenInUse"
    pod 'react-native-contacts', :path => '../node_modules/react-native-contacts'
@@ -28,6 +32,49 @@ abstract_target 'available_pods' do
 
 #GoMeat Target
 target 'GoMeat' do
+ 
+end
+
+#Carlitoo Target
+target 'Carlitoo' do
+ 
+end
+
+#QSeek Target
+target 'QSeek' do
+ 
+end
+
+#Qdelo Target
+target 'Qdelo' do
+ 
+end
+#Servern Target
+target 'Servern' do
+ 
+end
+
+#WashValley Target
+target 'WashValley' do
+ 
+end
+#PIK Target
+target 'PIK' do
+ 
+end
+
+
+#Incubit Target
+target 'Incubit' do
+ 
+end
+
+#Tkaff Target
+target 'Tkaff' do
+ 
+end
+#Rally Target
+target 'Rally' do
  
 end
 

@@ -5,7 +5,7 @@ import imagePath from '../constants/imagePath';
 import strings from '../constants/lang';
 import commonStylesFunc from '../styles/commonStyles';
 import {moderateScaleVertical, textScale} from '../styles/responsiveSize';
-import {useDarkMode} from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dynamic';
 import {MyDarkTheme} from '../styles/theme';
 import colors from '../styles/colors';
 import {appIds} from '../utils/constants/DynamicAppKeys';
@@ -16,9 +16,7 @@ const NoDataFound = ({
   containerStyle = {},
   text = strings.NODATAFOUND,
   textStyle = {},
-  image = appIds.codiner == DeviceInfo.getBundleId()
-    ? imagePath.noDataFound3
-    : imagePath.noDataFound2,
+  image = imagePath.noDataFound2,
 }) => {
   const {appStyle, themeColors} = useSelector((state) => state?.initBoot);
   const theme = useSelector((state) => state?.initBoot?.themeColor);

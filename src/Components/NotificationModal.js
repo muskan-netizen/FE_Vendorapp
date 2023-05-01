@@ -1,5 +1,6 @@
 //import liraries
 import React, {useState, useEffect} from 'react';
+import RejectResonModal from '../Components/RejectResonModal';
 import {
   View,
   Text,
@@ -7,6 +8,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {useSelector} from 'react-redux';
 import BottomSheet from 'reanimated-bottom-sheet';
@@ -42,14 +44,40 @@ const NotificationModal = () => {
     rejectLoader: false,
     selectedOrder: null,
     isRefreshing: false,
+    isRejectResonModal: false,
+    reason: '',
+    rejectedOrder: null,
   });
 
-  const {pageActive, acceptLoader, rejectLoader, selectedOrder, isRefreshing} =
-    state;
-
+  const {
+    pageActive,
+    acceptLoader,
+    rejectLoader,
+    selectedOrder,
+    isRefreshing,
+    isRejectResonModal,
+    reason,
+    rejectedOrder,
+  } = state;
+  console.log(rejectedOrder, 'reasonreason');
   //update state
   const updateState = (data) => setState((state) => ({...state, ...data}));
 
+  // ========================RejectResonModal===============
+  const onClose = () => {
+    updateState({
+      isRejectResonModal: false,
+    });
+  };
+  const _onChangeText = (key) => (val) => {
+    updateState({[key]: val});
+  };
+  const onSubmit = () => {
+    updateState({
+      isRejectResonModal: false,
+    });
+    updateOrderStatus(rejectedOrder, 8);
+  };
   useEffect(() => {
     if (!!userData?.auth_token) {
       (async () => {
@@ -87,9 +115,14 @@ const NotificationModal = () => {
     trailing: false,
   });
 
-  const updateOrderStatus = (acceptRejectData, status) => {
+  const updateOrderStatus = (acceptRejectData, status, rejectReasonText) => {
     const {vendors} = acceptRejectData;
-    console.log('accept rejecte data', acceptRejectData);
+    console.log(
+      'accept rejecte data',
+      acceptRejectData,
+      status,
+      rejectReasonText,
+    );
     console.log('status', status);
     updateState({selectedOrder: acceptRejectData});
     // return;
@@ -99,6 +132,7 @@ const NotificationModal = () => {
       updateState({rejectLoader: true});
     }
     let data = {};
+    data['reject_reason'] = rejectReasonText ? rejectReasonText : '';
     data['order_id'] = acceptRejectData?.id;
     data['vendor_id'] = vendors[0]?.vendor_id;
     data['order_status_option_id'] = status;
@@ -160,7 +194,11 @@ const NotificationModal = () => {
       <PendingOrderCard
         data={item}
         onPress={() => {}}
-        updateOrderStatus={(data, status) => updateOrderStatus(data, status)}
+        
+        // (data, status) => /
+        updateOrderStatus={(data, status, rejectReasonText) =>
+          updateOrderStatus(data, status, rejectReasonText)
+        }
         acceptLoader={acceptLoader}
         rejectLoader={rejectLoader}
         selectedOrder={selectedOrder}
@@ -187,15 +225,21 @@ const NotificationModal = () => {
       />
     </View>
   );
-
+  const onclose = () => {
+    actions.isVendorNotification(false);
+  };
   return (
     <Modal
       isVisible={!!pendingNotifications.length && isVendorNotification}
+      onBackButtonPress={onclose}
+      onBackdropPress={onclose}
       style={{
         margin: 0,
         justifyContent: 'flex-end',
+        flex: 1,
       }}>
-      <View style={{height: height / 1.8, alignItems: 'center'}}>
+      <KeyboardAvoidingView  behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={{height: height / 1.2, alignItems: 'center'}}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={{marginBottom: moderateScaleVertical(8)}}
@@ -217,17 +261,8 @@ const NotificationModal = () => {
             <View style={{marginBottom: moderateScaleVertical(12)}} />
           )}
         />
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
-    // <BottomSheet
-    //     renderHeader={() => <View style={{
-    //         ...styles.toolTipStyle,
-    //         backgroundColor: themeColors.primary_color,
-    //     }} />}
-    //     snapPoints={[height / 1.2, height / 3, 0]}
-    //     borderRadius={10}
-    //     renderContent={renderContent}
-    // />
   );
 };
 

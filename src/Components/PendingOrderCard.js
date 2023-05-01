@@ -1,11 +1,12 @@
 import moment from 'moment';
-import React from 'react';
+import React, {useState} from 'react';
 import {
   Image,
   ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -27,7 +28,7 @@ import {
   getColorCodeWithOpactiyNumber,
   getImageUrl,
 } from '../utils/helperFunctions';
-import {useDarkMode} from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dynamic';
 import {MyDarkTheme} from '../styles/theme';
 import {UIActivityIndicator} from 'react-native-indicators';
 import {currencyNumberFormatter} from '../utils/commonFunction';
@@ -52,6 +53,7 @@ const PendingOrderCard = ({
   const toggleTheme = useSelector((state) => state?.initBoot?.themeToggle);
   const darkthemeusingDevice = useDarkMode();
   const isDarkMode = toggleTheme ? darkthemeusingDevice : theme;
+  console.log(data, '>>>>>>data');
   const imageUrl =
     data && data.user_image
       ? getImageUrl(
@@ -62,7 +64,31 @@ const PendingOrderCard = ({
       : dummyUser;
   const fontFamily = appStyle?.fontSizeData;
 
+  //----------------- _Rejcted Reason state----------------------
+  const [rejectReason, setRejecReason] = useState(false);
+  const [rejectReasonText, setRejecReasoneText] = useState('');
+  const [rejectData, setRejectData] = useState({});
+
+  console.log(rejectReason, 'rejectReasonText');
   const styles = stylesFunc({fontFamily, themeColors});
+
+  //---------------------_Rejcted Reason -----------------
+  const _onRejectReason = (rejectdata, status) => {
+    if (data?.id == rejectdata?.id) {
+      setRejecReason(true);
+      setRejectData(rejectdata);
+    } else {
+      setRejecReason(false);
+    }
+  };
+
+  const onSubmit = () => {
+    if (rejectReasonText) {
+      updateOrderStatus(rejectData, 8, rejectReasonText);
+    } else {
+      alert(strings?.ENTER_REASON_FOR_REJECTING_ORDER);
+    }
+  };
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -232,13 +258,97 @@ const PendingOrderCard = ({
               alignItems: 'center',
               marginTop: moderateScale(15),
             }}>
-            <View style={styles.bottomFirstHalf}>
-              <View style={styles.currentStatusView}>
-                <Text style={styles.orderStatusStyle}>
-                  {data?.order_status?.current_status?.title}
-                </Text>
+            {/* ---------------------Reject reason view -------------------------- */}
+            {rejectReason ? (
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View
+                  style={{
+                    flex: 0.6,
+                    marginRight: moderateScale(10),
+                    borderColor: colors?.grayOpacity51,
+                    borderWidth: moderateScale(1),
+                    borderRadius: moderateScale(10),
+                  }}>
+                  <TextInput
+                    placeholder={`${strings?.ENTER} ${strings?.REJECT_REASON}`}
+                    style={{
+                      paddingVertical: moderateScaleVertical(13),
+                      paddingLeft: moderateScale(5),
+                    }}
+                    onChangeText={(text) => setRejecReasoneText(text)}
+                  />
+                </View>
+                <View
+                  style={{
+                    flex: 0.3,
+                    alignItems: 'flex-start',
+                    flexDirection: 'row',
+                  }}>
+                  <TouchableOpacity
+                    style={[
+                      styles.orderReject,
+                      {
+                        paddingVertical: moderateScaleVertical(15),
+
+                        borderRadius: moderateScale(10),
+                      },
+                      ,
+                    ]}
+                    onPress={() => setRejecReason(false)}>
+                    <Text style={styles.orderStatusStyleSecond}>
+                      {strings.CANCEL}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    disabled={rejectLoader || acceptLoader}
+                    onPress={onSubmit}
+                    style={[
+                      styles.orderAccept,
+                      {
+                        paddingVertical: moderateScaleVertical(15),
+                        marginLeft: moderateScale(10),
+                        borderRadius: moderateScale(10),
+                      },
+                      ,
+                    ]}>
+                    {rejectLoader &&
+                    !!selectedOrder &&
+                    selectedOrder.id == data?.id ? (
+                      <UIActivityIndicator size={15} color={colors.white} />
+                    ) : (
+                      <Text style={styles.orderStatusStyleSecond}>
+                        {strings.SUBMIT}
+                      </Text>
+                    )}
+                  </TouchableOpacity>
+                  {/* <TouchableOpacity
+                    style={[
+                      styles.orderAccept,
+                      {
+                        paddingVertical: moderateScaleVertical(15),
+                        marginLeft: moderateScale(10),
+                        borderRadius: moderateScale(10),
+                      },
+                      ,
+                    ]}
+                    onPress={onSubmit}>
+                    <Text style={styles.orderStatusStyleSecond}>
+                      {strings.SUBMIT}
+                    </Text>
+                  </TouchableOpacity> */}
+                </View>
               </View>
-            </View>
+            ) : null}
+            {!rejectReason ? (
+              <View style={styles.bottomFirstHalf}>
+                <View style={styles.currentStatusView}>
+                  <Text style={styles.orderStatusStyle}>
+                    {data?.order_status?.current_status?.title}
+                  </Text>
+                </View>
+              </View>
+            ) : null}
             {selectedTab &&
             data?.dispatch_traking_url &&
             data?.product_details[0]?.category_type !=
@@ -270,37 +380,39 @@ const PendingOrderCard = ({
               selectedTab != strings.SCHEDULED_ORDERS) ? null : (
               <View style={styles.bottomSecondHalf}>
                 {data?.order_status?.current_status?.id == 1 ? (
-                  <View style={{flexDirection: 'row'}}>
-                    <TouchableOpacity
-                      disabled={rejectLoader || acceptLoader}
-                      onPress={() => updateOrderStatus(data, 8)}
-                      style={styles.orderReject}>
-                      {rejectLoader &&
-                      !!selectedOrder &&
-                      selectedOrder.id == data?.id ? (
-                        <UIActivityIndicator size={16} color={colors.white} />
-                      ) : (
-                        <Text style={styles.orderStatusStyleSecond}>
-                          {strings.REJECT}
-                        </Text>
-                      )}
-                    </TouchableOpacity>
-                    <View style={{width: moderateScale(10)}} />
-                    <TouchableOpacity
-                      disabled={rejectLoader || acceptLoader}
-                      onPress={() => updateOrderStatus(data, 7)}
-                      style={styles.orderAccept}>
-                      {!!acceptLoader &&
-                      !!selectedOrder &&
-                      selectedOrder.id == data?.id ? (
-                        <UIActivityIndicator size={16} color={colors.white} />
-                      ) : (
-                        <Text style={styles.orderStatusStyleSecond}>
-                          {strings.ACCEPT}
-                        </Text>
-                      )}
-                    </TouchableOpacity>
-                  </View>
+                  !rejectReason ? (
+                    <View style={{flexDirection: 'row'}}>
+                      <TouchableOpacity
+                        disabled={rejectLoader || acceptLoader}
+                        onPress={() => _onRejectReason(data)}
+                        style={styles.orderReject}>
+                        {rejectLoader &&
+                        !!selectedOrder &&
+                        selectedOrder.id == data?.id ? (
+                          <UIActivityIndicator size={16} color={colors.white} />
+                        ) : (
+                          <Text style={styles.orderStatusStyleSecond}>
+                            {strings.REJECT}
+                          </Text>
+                        )}
+                      </TouchableOpacity>
+                      <View style={{width: moderateScale(10)}} />
+                      <TouchableOpacity
+                        disabled={rejectLoader || acceptLoader}
+                        onPress={() => updateOrderStatus(data, 7)}
+                        style={styles.orderAccept}>
+                        {!!acceptLoader &&
+                        !!selectedOrder &&
+                        selectedOrder.id == data?.id ? (
+                          <UIActivityIndicator size={16} color={colors.white} />
+                        ) : (
+                          <Text style={styles.orderStatusStyleSecond}>
+                            {strings.ACCEPT}
+                          </Text>
+                        )}
+                      </TouchableOpacity>
+                    </View>
+                  ) : null
                 ) : data?.order_status?.upcoming_status ? (
                   <TouchableOpacity
                     onPress={() =>
@@ -423,7 +535,7 @@ export function stylesFunc({fontFamily, themeColors}) {
     },
     orderReject: {
       backgroundColor: colors.redColor,
-      minWidth: moderateScale(70),
+      minWidth: moderateScale(75),
       minHeight: moderateScale(25),
       borderRadius: moderateScale(3),
       alignItems: 'center',
@@ -484,6 +596,11 @@ export function stylesFunc({fontFamily, themeColors}) {
       justifyContent: 'center',
       // backgroundColor: 'black',
       // flexWrap:'wrap'
+    },
+    submitStyle: {
+      backgroundColor: colors?.green,
+      borderRadius: moderateScale(10),
+      flex: 0.2,
     },
   });
   return styles;

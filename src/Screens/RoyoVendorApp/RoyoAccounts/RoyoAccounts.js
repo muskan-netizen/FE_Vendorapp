@@ -7,8 +7,10 @@ import {
   Image,
   TouchableOpacity,
   Share,
+  SafeAreaView,
 } from 'react-native';
 import {useSelector} from 'react-redux';
+import ButtonComponent from '../../../Components/ButtonComponent';
 import Header from '../../../Components/Header';
 import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../../Components/WrapperContainer';
@@ -23,8 +25,11 @@ import {
   moderateScale,
   moderateScaleVertical,
   textScale,
+  width,
 } from '../../../styles/responsiveSize';
 import {showError} from '../../../utils/helperFunctions';
+import QRCodeScanner from 'react-native-qrcode-scanner';
+import {RNCamera} from 'react-native-camera';
 
 const RoyoAccounts = (props) => {
   const {navigation} = props;
@@ -42,6 +47,8 @@ const RoyoAccounts = (props) => {
   const {appData, currencies, languages} = useSelector(
     (state) => state?.initBoot,
   );
+  let businessType = appData?.profile?.preferences?.business_type || null;
+
   const userData = useSelector((state) => state.auth.userData);
   const updateState = (data) => setState((state) => ({...state, ...data}));
 
@@ -165,12 +172,14 @@ const RoyoAccounts = (props) => {
       onPress: () =>
         navigation.navigate(navigationStrings.ROYO_VENDOR_TRANSACTIONS),
     },
-    // {
-    //   text: 'Payment Settings',
-    //   image: imagePath.paymentSettinRoyo,
-    //   onPress: () =>
-    //     navigation.navigate(navigationStrings.ROYO_VENDOR_PAYMENT_SETTINGS),
-    // },
+    businessType == 'laundry' && {
+      text: 'Scan QR',
+      image: imagePath.paymentSettinRoyo,
+      onPress: () => {
+        actions.saveScannedQrValue('');
+        navigation.navigate(navigationStrings.QR_ORDERS);
+      },
+    },
     {
       text: 'Signout',
       image: imagePath.signoutRoyo,
@@ -181,7 +190,7 @@ const RoyoAccounts = (props) => {
   return (
     <WrapperContainer
       bgColor="white"
-      isLoadingB={isLoading}
+      // isLoadingB={isLoading}
       source={loaderOne}
       statusBarColor="white"
       barStyle="dark-content">
@@ -227,7 +236,7 @@ const RoyoAccounts = (props) => {
           </View>
           {/* <Image style={{alignSelf: 'center'}} source={imagePath.edit1Royo} /> */}
         </View>
-        <View style={{marginTop: moderateScaleVertical(16)}}>
+        <View style={{marginTop: moderateScaleVertical(22)}}>
           {data.map((val, index) => {
             return (
               <TouchableOpacity
@@ -235,7 +244,7 @@ const RoyoAccounts = (props) => {
                 key={index}
                 style={{
                   flexDirection: 'row',
-                  marginVertical: moderateScaleVertical(15),
+                  marginTop: moderateScaleVertical(5),
                   alignItems: 'center',
                 }}>
                 <Image source={val.image} />

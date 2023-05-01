@@ -1,30 +1,30 @@
+import moment from 'moment';
 import React from 'react';
-import {Platform, TouchableOpacity} from 'react-native';
-import {View, Text, StyleSheet, Image} from 'react-native';
+import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import strings from '../constants/lang';
+import { StartPrinting } from '../Screens/PrinterConnection/PrinteFunc';
 import colors from '../styles/colors';
 import fontFamily from '../styles/fontFamily';
-import moment from 'moment';
 import {
   moderateScale,
   moderateScaleVertical,
-  textScale,
+  textScale
 } from '../styles/responsiveSize';
-import {getImageUrl} from '../utils/helperFunctions';
+import { getImageUrl } from '../utils/helperFunctions';
 import ButtonWithLoader from './ButtonWithLoader';
-import {StartPrinting} from '../Screens/PrinterConnection/PrinteFunc';
-import strings from '../constants/lang';
-import {string} from 'prop-types';
-import {useSelector} from 'react-redux';
+import RoundImg from './RoundImg';
 
 const OrderCard = (props) => {
-  const {appData, currencies, languages} = useSelector(
+  const { appData, currencies, languages } = useSelector(
     (state) => state?.initBoot,
   );
   const {
     item = {},
-    onPress = () => {},
+    onPress = () => { },
     updateOrderStatus,
     isBleDevice = false,
+    onRejectPress=()=>{}
   } = props;
   let count = item.item_count - 1;
   return (
@@ -48,7 +48,7 @@ const OrderCard = (props) => {
               marginLeft: moderateScale(10),
               height: moderateScaleVertical(25),
             }}
-            onPress={() => StartPrinting({id: item?.id})}
+            onPress={() => StartPrinting({ id: item?.id })}
           />
           {/* <TouchableOpacity
                   onPress={() => StartPrinting({id: item?.id})}
@@ -64,20 +64,21 @@ const OrderCard = (props) => {
         </View>
       )}
       <TouchableOpacity onPress={onPress}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={styles.font13Regular}>
             {strings.ORDER} {item?.order_number}
           </Text>
           <Text style={styles.date}>
-            {moment(new Date(item?.date_time)).format('DD-MMM, YYYY HH:mm A')}
+            {/* {moment(new Date(item?.date_time)).format('DD-MMM, YYYY HH:mm A')} */}
+            {item?.date_time}
           </Text>
         </View>
         <View
           style={[
             styles.rowSapce,
-            {flexDirection: 'column', alignItems: 'flex-start'},
+            { flexDirection: 'column', alignItems: 'flex-start' },
           ]}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <View
               style={{
                 height: moderateScaleVertical(48),
@@ -87,16 +88,14 @@ const OrderCard = (props) => {
                 marginRight: moderateScale(8),
               }}>
               {item?.product_details?.map((val, index) => (
-                <Image
+                <RoundImg
+                  img={getImageUrl(
+                    val?.image_path?.image_fit,
+                    val?.image_path?.image_path,
+                    '500/500',
+                  )}
                   key={index}
-                  source={{
-                    uri: getImageUrl(
-                      val?.image_path?.image_fit,
-                      val?.image_path?.image_path,
-                      '500/500',
-                    ),
-                  }}
-                  style={{
+                  imgStyle={{
                     ...styles.image,
                     zIndex: -index,
                     marginLeft: index != 0 ? -moderateScale(20) : 0,
@@ -104,7 +103,7 @@ const OrderCard = (props) => {
                 />
               ))}
             </View>
-            <Text style={[styles.font16Regular, {flex: 1}]}>
+            <Text style={[styles.font16Regular, { flex: 1 }]}>
               {item.product_details && item.product_details[0]
                 ? item.product_details[0].title
                 : ''}{' '}
@@ -123,7 +122,7 @@ const OrderCard = (props) => {
         </View>
       </TouchableOpacity>
       <View style={styles.line} />
-      <View style={{...styles.rowSapce, marginTop: moderateScaleVertical(12)}}>
+      <View style={{ ...styles.rowSapce, marginTop: moderateScaleVertical(12) }}>
         <View>
           <Text style={styles.orderText}>{strings.ORDER_TOTAL}</Text>
           <Text style={styles.totalPrice}>
@@ -154,16 +153,16 @@ const OrderCard = (props) => {
             </Text>
           </View>
         ) : (
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <ButtonWithLoader
               btnText="Reject"
               btnTextStyle={styles.btnText}
               btnStyle={styles.btnContainer}
-              onPress={() => updateOrderStatus(item, 8)}
+              onPress={() => onRejectPress(item, 8)}
             />
             <ButtonWithLoader
               btnText="Confirm"
-              btnTextStyle={{...styles.btnText, color: colors.white}}
+              btnTextStyle={{ ...styles.btnText, color: colors.white }}
               btnStyle={{
                 ...styles.btnContainer,
                 backgroundColor: colors.themeColor2,
@@ -198,7 +197,7 @@ const styles = StyleSheet.create({
   },
   font13Regular: {
     fontFamily: fontFamily.regular,
-    fontSize: 13,
+    fontSize: moderateScale(12),
     color: colors.blackOpacity66,
   },
   container: {
@@ -217,7 +216,7 @@ const styles = StyleSheet.create({
   },
   date: {
     fontFamily: fontFamily.regular,
-    fontSize: 13,
+    fontSize: moderateScale(12),
     color: colors.blackOpacity66,
   },
   btnText: {

@@ -19,6 +19,11 @@ import {
   GET_VENDOR_REVENUE_DASHBOARD_DATA,
   GET_VENDOR_PROFILE,
   GET_VENDOR_TRANSACTIONS,
+  SOTRE_VENDORS,
+  STORE_VENDOR_COUNT,
+  ALL_VENDOR_ORDERS,
+  GET_ORDER_QRCODE,
+  CLEAR_ORDER_FROM_BAG,
 } from '../../config/urls';
 import {apiGet, apiPost} from '../../utils/utils';
 import store from '../store';
@@ -290,5 +295,33 @@ export function acceptRejectDriveUpdate(data = {}, headers = {}) {
       .catch((error) => {
         reject(error);
       });
+  });
+}
+
+export function storeVendors(query, headers = {}) {
+  return apiGet(SOTRE_VENDORS + query, {}, headers);
+}
+
+export function vendorOrderCount(query, headers = {}) {
+  return apiGet(STORE_VENDOR_COUNT + query, {}, headers);
+}
+
+export function allVendorOrders(query, headers = {}) {
+  return apiGet(ALL_VENDOR_ORDERS + query, {}, headers);
+}
+
+export function getOrderByQrScan(query, headers = {}) {
+  console.log(query, 'query>>>>query');
+  return apiGet(GET_ORDER_QRCODE + query, {}, headers);
+}
+
+export function clearBagOrders(query, headers = {}) {
+  return apiGet(CLEAR_ORDER_FROM_BAG + query, {}, headers);
+}
+
+export function saveScannedQrValue(data) {
+  dispatch({
+    type: types.SCANNED_QR_VALUE,
+    payload: data,
   });
 }

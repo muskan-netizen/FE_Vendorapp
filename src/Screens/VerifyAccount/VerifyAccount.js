@@ -27,7 +27,7 @@ import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
 import CountryPicker, {Flag} from 'react-native-country-picker-modal';
 import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import validations from '../../utils/validations';
-import {useDarkMode} from 'react-native-dark-mode';
+import {useDarkMode} from 'react-native-dynamic';
 import {MyDarkTheme} from '../../styles/theme';
 import {useNavigation} from '@react-navigation/native';
 import {checkIsAdmin} from '../../utils/utils';
