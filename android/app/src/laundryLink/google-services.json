@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "131887282767",
+    "project_id": "laundrylink-vendor",
+    "storage_bucket": "laundrylink-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:131887282767:android:d75d8ac37bd9ab9b9f083a",
+        "android_client_info": {
+          "package_name": "com.laundryLink.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "131887282767-utqlltk0gq5qmlph925l1opr7ib0cig7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGbYE5iL_m_u7QdM17JpGI09NzlqCguLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "131887282767-utqlltk0gq5qmlph925l1opr7ib0cig7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "131887282767-r4bcipipuoi7bt3cd4psst6q4q874h25.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.laundryLink.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

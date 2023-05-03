@@ -134,6 +134,18 @@ export default function ShortCode({route, navigation}) {
                     isShortcodePrefilled: true,
                   });
                   break;
+                  case appIds.laundryLink:
+                    updateState({
+                      shortCode: shortCodes.laundryLink,
+                      isShortcodePrefilled: true,
+                    });
+                    break;
+                    case appIds.biteTrucks:
+                    updateState({
+                      shortCode: shortCodes.biteTrucks,
+                      isShortcodePrefilled: true,
+                    });
+                    break;
       }
     })();
   }, []);

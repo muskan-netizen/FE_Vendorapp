@@ -13,7 +13,9 @@ const shortCodes = {
   pik:'970884',
   incubit:'9bc5da',
   tkaff:'abae0e',
-  rally:'b860de'
+  rally:'b860de',
+  laundryLink:'7ea59f',
+  biteTrucks:'7dde39'
 };
 
 const appIds = {
@@ -64,6 +66,14 @@ const appIds = {
   rally: Platform.select({
     ios: 'com.rally.royovendor',
     android: 'com.rally.royovendor',
+  }),
+  laundryLink: Platform.select({
+    ios: 'com.laundryLink.royovendor',
+    android: 'com.laundryLink.royovendor',
+  }),
+  biteTrucks: Platform.select({
+    ios: 'com.biteTrucks.royovendor',
+    android: 'com.biteTrucks.royovendor',
   }),
 };
 
