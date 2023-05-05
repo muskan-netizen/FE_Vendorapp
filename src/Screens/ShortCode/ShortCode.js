@@ -146,6 +146,12 @@ export default function ShortCode({route, navigation}) {
                       isShortcodePrefilled: true,
                     });
                     break;
+                    case appIds.montra:
+                    updateState({
+                      shortCode: shortCodes.montra,
+                      isShortcodePrefilled: true,
+                    });
+                    break;
       }
     })();
   }, []);

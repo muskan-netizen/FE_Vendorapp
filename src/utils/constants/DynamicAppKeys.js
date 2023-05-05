@@ -15,7 +15,8 @@ const shortCodes = {
   tkaff:'abae0e',
   rally:'b860de',
   laundryLink:'7ea59f',
-  biteTrucks:'7dde39'
+  biteTrucks:'7dde39',
+  montra:'a5d3c3'
 };
 
 const appIds = {
@@ -74,6 +75,10 @@ const appIds = {
   biteTrucks: Platform.select({
     ios: 'com.biteTrucks.royovendor',
     android: 'com.biteTrucks.royovendor',
+  }),
+  montra: Platform.select({
+    ios: 'com.montra.royovendor',
+    android: 'com.montra.royovendor',
   }),
 };
 

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "828799621999",
+    "project_id": "montra-vendor",
+    "storage_bucket": "montra-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828799621999:android:3d429273b221651237269a",
+        "android_client_info": {
+          "package_name": "com.montra.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "828799621999-lrevd73ruagn9aa7vcv66g8m3nffod7n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQ7pR3ivxxDU_sdcP5r96FDsfiUjb01zI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "828799621999-lrevd73ruagn9aa7vcv66g8m3nffod7n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "828799621999-kmnig3jc461720m2gniefuv6j7ruieqr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.montra.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
