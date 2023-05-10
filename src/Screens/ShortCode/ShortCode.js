@@ -152,6 +152,12 @@ export default function ShortCode({route, navigation}) {
                       isShortcodePrefilled: true,
                     });
                     break;
+                    case appIds.myMeddy:
+                    updateState({
+                      shortCode: shortCodes.myMeddy,
+                      isShortcodePrefilled: true,
+                    });
+                    break;
       }
     })();
   }, []);

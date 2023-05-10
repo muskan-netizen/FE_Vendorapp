@@ -16,7 +16,8 @@ const shortCodes = {
   rally:'b860de',
   laundryLink:'7ea59f',
   biteTrucks:'7dde39',
-  montra:'a5d3c3'
+  montra:'a5d3c3',
+  myMeddy:'dda7d5'
 };
 
 const appIds = {
@@ -79,6 +80,10 @@ const appIds = {
   montra: Platform.select({
     ios: 'com.montra.royovendor',
     android: 'com.montra.royovendor',
+  }),
+  myMeddy: Platform.select({
+    ios: 'com.mymeddy.royovendor',
+    android: 'com.mymeddy.royovendor',
   }),
 };
 

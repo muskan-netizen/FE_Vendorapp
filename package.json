@@ -33,6 +33,8 @@
     "biteTrucksRelease": "cd android && ./gradlew assemblebiteTrucksRelease",
     "montra": "react-native run-android --variant=montraDebug --appIdSuffix=vendor",
     "montraRelease": "cd android && ./gradlew assemblemontraRelease",
+    "myMeddy": "react-native run-android --variant=myMeddyDebug --appIdSuffix=vendor",
+    "myMeddyRelease": "cd android && ./gradlew assemblemyMeddyRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
