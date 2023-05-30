@@ -1,0 +1,37 @@
+{
+  "project_info": {
+    "project_number": "723959423668",
+    "project_id": "metroeats-vendor",
+    "storage_bucket": "metroeats-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723959423668:android:b3a56070cf2c5437426de1",
+        "android_client_info": {
+          "package_name": "com.metroEats.royovendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCF90BLLIaAhyXHf6UrjVeVRCFIk276Z0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "723959423668-e5h36oak5dojfhvlpkfl1tkt4tun7klo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.metroEats.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

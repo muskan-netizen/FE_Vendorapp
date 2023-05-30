@@ -17,7 +17,9 @@ const shortCodes = {
   laundryLink:'7ea59f',
   biteTrucks:'7dde39',
   montra:'a5d3c3',
-  myMeddy:'dda7d5'
+  myMeddy:'dda7d5',
+  ethiopharma:'4dbfe1',
+  metroEats:'c9b30e'
 };
 
 const appIds = {
@@ -84,6 +86,14 @@ const appIds = {
   myMeddy: Platform.select({
     ios: 'com.mymeddy.royovendor',
     android: 'com.mymeddy.royovendor',
+  }),
+  ethiopharma: Platform.select({
+    ios: 'com.app.ethiopharma.vendor',
+    android: 'com.app.eihiopharama.vendor',
+  }),
+  metroEats: Platform.select({
+    ios: 'com.metroEats.royovendor',
+    android: 'com.metroEats.royovendor',
   }),
 };
 

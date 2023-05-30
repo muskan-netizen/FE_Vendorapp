@@ -1,13 +1,14 @@
-// export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
-// export const API_BASE_URL = 'https://demo.qdelo.com/api/v1'; 
- export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
+ //export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
+//export const API_BASE_URL = 'https://demo.qdelo.com/api/v1'; 
+export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
+//  export const API_BASE_URL = 'https://ethiopharma.rostaging.com/api/v1';
 
  
 // //export const API_BASE_URL = 'https://order.carlitoo.com/api/v1';
 // export const API_BASE_URL =
 // 'https://washvalley-order.netsolutionindia.com/api/v1';
 // export const API_BASE_URL = 'https://app.bendeta.biz/api/v1';
-// export const API_BASE_URL = 'https://tkaff-order.netsolutionindia.com/api/v1';
+ //export const API_BASE_URL = 'https://tkaff-order.netsolutionindia.com/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');
