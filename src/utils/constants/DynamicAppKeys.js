@@ -44,7 +44,7 @@ const appIds = {
     android: 'com.app.qseek.vendor',
   }),
   qdelo: Platform.select({
-    ios: 'com.app.qdelo.vendor',
+    ios: 'com.qdelo.vendor',
     android: 'com.qdelo.vendor',
   }),
   servern: Platform.select({
