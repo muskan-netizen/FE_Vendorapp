@@ -1,9 +1,9 @@
-import React, {useEffect, useState} from 'react';
-import {Image, Linking, Text, View} from 'react-native';
-import {getBundleId} from 'react-native-device-info';
-import {MaterialIndicator} from 'react-native-indicators';
+import React, { useEffect, useState } from 'react';
+import { Image, Linking, Text, View } from 'react-native';
+import { getBundleId } from 'react-native-device-info';
+import { MaterialIndicator } from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import RNFetchBlob from 'rn-fetch-blob-v2';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
 import WrapperContainer from '../../Components/WrapperContainer';
@@ -19,15 +19,15 @@ import {
   moderateScaleVertical,
   width,
 } from '../../styles/responsiveSize';
-import {appIds, shortCodes} from '../../utils/constants/DynamicAppKeys';
-import {enums} from '../../utils/enums';
-import {getUrlRoutes, showError} from '../../utils/helperFunctions';
-import {getItem, setItem} from '../../utils/utils';
+import { appIds, shortCodes } from '../../utils/constants/DynamicAppKeys';
+import { enums } from '../../utils/enums';
+import { getUrlRoutes, showError } from '../../utils/helperFunctions';
+import { getItem, setItem } from '../../utils/utils';
 import styles from './styles';
 
 const fs = RNFetchBlob.fs;
 
-export default function ShortCode({route, navigation}) {
+export default function ShortCode({ route, navigation }) {
   const shortCodeParam = route?.params?.shortCodeParam;
   // alert(shortCodeParam)
   const [state, setState] = useState({
@@ -40,7 +40,7 @@ export default function ShortCode({route, navigation}) {
     changeInShortCode: false,
     LoadingScreen: true,
   });
-  const {dispatch} = store;
+  const { dispatch } = store;
 
   const {
     shortCode,
@@ -50,8 +50,8 @@ export default function ShortCode({route, navigation}) {
     isShortcodePrefilled,
     LoadingScreen,
   } = state;
-  const updateState = (data) => setState((state) => ({...state, ...data}));
-  const {appData, appStyle, currencies, languages} = useSelector(
+  const updateState = (data) => setState((state) => ({ ...state, ...data }));
+  const { appData, appStyle, currencies, languages } = useSelector(
     (state) => state?.initBoot,
   );
   const userData = useSelector((state) => state.auth.userData);
@@ -110,66 +110,79 @@ export default function ShortCode({route, navigation}) {
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.pik:
-            updateState({
-              shortCode: shortCodes.pik,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.incubit:
-              updateState({
-                shortCode: shortCodes.incubit,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.tkaff:
-                updateState({
-                  shortCode: shortCodes.tkaff,
-                  isShortcodePrefilled: true,
-                });
-                break;
-                case appIds.rally:
-                  updateState({
-                    shortCode: shortCodes.rally,
-                    isShortcodePrefilled: true,
-                  });
-                  break;
-                  case appIds.laundryLink:
-                    updateState({
-                      shortCode: shortCodes.laundryLink,
-                      isShortcodePrefilled: true,
-                    });
-                    break;
-                    case appIds.biteTrucks:
-                    updateState({
-                      shortCode: shortCodes.biteTrucks,
-                      isShortcodePrefilled: true,
-                    });
-                    break;
-                    case appIds.montra:
-                    updateState({
-                      shortCode: shortCodes.montra,
-                      isShortcodePrefilled: true,
-                    });
-                    break;
-                    case appIds.myMeddy:
-                    updateState({
-                      shortCode: shortCodes.myMeddy,
-                      isShortcodePrefilled: true,
-                    });
-                    break;
-                    case appIds.ethiopharma:
-                    updateState({
-                      shortCode: shortCodes.ethiopharma,
-                      isShortcodePrefilled: true,
-                    });
-                    break;
-                    case appIds.metroEats:
-                      updateState({
-                        shortCode: shortCodes.metroEats,
-                        isShortcodePrefilled: true,
-                      });
-                      break;
+        case appIds.pik:
+          updateState({
+            shortCode: shortCodes.pik,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.incubit:
+          updateState({
+            shortCode: shortCodes.incubit,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.tkaff:
+          updateState({
+            shortCode: shortCodes.tkaff,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.rally:
+          updateState({
+            shortCode: shortCodes.rally,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.laundryLink:
+          updateState({
+            shortCode: shortCodes.laundryLink,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.biteTrucks:
+          updateState({
+            shortCode: shortCodes.biteTrucks,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.montra:
+          updateState({
+            shortCode: shortCodes.montra,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.myMeddy:
+          updateState({
+            shortCode: shortCodes.myMeddy,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.ethiopharma:
+          updateState({
+            shortCode: shortCodes.ethiopharma,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.metroEats:
+          updateState({
+            shortCode: shortCodes.metroEats,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.amba:
+          updateState({
+            shortCode: shortCodes.amba,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.doortaq:
+          updateState({
+            shortCode: shortCodes.doortaq,
+            isShortcodePrefilled: true,
+          });
+          break;
+
       }
     })();
   }, []);
@@ -182,7 +195,7 @@ export default function ShortCode({route, navigation}) {
 
   const checkScreen = () => {
     initApiHit();
-    updateState({isShortcodePrefilled: true});
+    updateState({ isShortcodePrefilled: true });
   };
 
   const moveToNewScreen = (screenName, data) => () => {
@@ -191,7 +204,7 @@ export default function ShortCode({route, navigation}) {
 
   //i did added in this fun signup page replace with tabroutes
   const _onSubmitShortCode = () => {
-    updateState({isLoading: true});
+    updateState({ isLoading: true });
     setTimeout(() => {
       initApiHit();
     }, 1000);
@@ -205,13 +218,13 @@ export default function ShortCode({route, navigation}) {
     if (!!res?.primary_language?.id) {
       header = {
         //code: 'dda7d5',
-         code: shortCode,
+        code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         //code: 'dda7d5',
-         code: shortCode,
+        code: shortCode,
       };
     }
 
@@ -219,7 +232,7 @@ export default function ShortCode({route, navigation}) {
       .initApp({}, header, false, null, null, true)
       .then((res) => {
         console.log(res, '<====headerResponse');
-        updateState({changeInShortCode: false});
+        updateState({ changeInShortCode: false });
         homeData(res.data);
       })
       .catch((error) => {
@@ -281,7 +294,7 @@ export default function ShortCode({route, navigation}) {
     if (deepLinkUrl != null) {
       navigation.navigate(navigationStrings.TABROUTESVENDORNEW, {
         screen: navigationStrings.ROYO_VENDOR_ORDER,
-        params: {index: 1},
+        params: { index: 1 },
       });
     } else {
       navigation.navigate(navigationStrings.TABROUTESVENDORNEW);
@@ -334,11 +347,11 @@ export default function ShortCode({route, navigation}) {
         true,
       )
       .then((homeData) => {
-        updateState({isLoading: false, LoadingScreen: false});
+        updateState({ isLoading: false, LoadingScreen: false });
         navigateToNextScreen(res, homeData.data);
       })
       .catch((error) => {
-        updateState({isLoading: false});
+        updateState({ isLoading: false });
         navigateToNextScreen(res, homeData.data);
       });
   };
@@ -371,9 +384,9 @@ export default function ShortCode({route, navigation}) {
 
   useEffect(() => {
     if (shortCode?.length === 6) {
-      updateState({isBtnDisabled: false});
+      updateState({ isBtnDisabled: false });
     } else {
-      updateState({isBtnDisabled: true});
+      updateState({ isBtnDisabled: true });
     }
   }, [shortCode, isLoading]);
 
@@ -382,10 +395,10 @@ export default function ShortCode({route, navigation}) {
       statusBarColor={colors.white}
       bgColor={colors.white}
       isLoadingB={isLoading}
-      // source={loaderOne}
+    // source={loaderOne}
     >
       {isShortcodePrefilled ? (
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           <View
             style={{
               flex: 1,
@@ -397,13 +410,13 @@ export default function ShortCode({route, navigation}) {
               height: '100%',
               backgroundColor: 'rgba(0,0,0,0.5',
             }}>
-            <View style={{position: 'absolute', bottom: moderateScale(100)}}>
+            <View style={{ position: 'absolute', bottom: moderateScale(100) }}>
               {LoadingScreen && (
                 <MaterialIndicator size={50} color={colors.greyMedium} />
               )}
             </View>
           </View>
-          <Image source={{uri: 'Splash'}} style={{flex: 1, zIndex: -1}} />
+          <Image source={{ uri: 'Splash' }} style={{ flex: 1, zIndex: -1 }} />
         </View>
       ) : (
         <View
@@ -412,18 +425,18 @@ export default function ShortCode({route, navigation}) {
             flex: 1,
             marginTop: width / 3,
           }}>
-          <Image style={{alignSelf: 'center'}} source={imagePath.logo} />
-          <View style={{height: moderateScaleVertical(50)}} />
+          <Image style={{ alignSelf: 'center' }} source={imagePath.logo} />
+          <View style={{ height: moderateScaleVertical(50) }} />
           <Text style={styles.enterShortCode}>{strings.ENTER_SHORT_CODE}</Text>
-          <View style={{height: 10}} />
+          <View style={{ height: 10 }} />
           <Text style={styles.enterShortCode2}>
             {strings.ENTERSHORTCODEBELOW}
           </Text>
 
-          <View style={{height: 10}} />
+          <View style={{ height: 10 }} />
 
           <SmoothPinCodeInput
-            containerStyle={{alignSelf: 'center'}}
+            containerStyle={{ alignSelf: 'center' }}
             password
             mask={
               <View
@@ -459,13 +472,13 @@ export default function ShortCode({route, navigation}) {
             value={shortCode}
             autoFocus={false}
             keyboardType={'default'}
-            onTextChange={(shortCode) => updateState({shortCode})}
+            onTextChange={(shortCode) => updateState({ shortCode })}
             onFulfill={(code) => onOtpInput(code)}
           />
 
-          <View style={{height: 20}} />
+          <View style={{ height: 20 }} />
 
-          <View style={{flex: 1, justifyContent: 'flex-end'}}>
+          <View style={{ flex: 1, justifyContent: 'flex-end' }}>
             <ButtonWithLoader
               // isLoading={isLoading}
               color={colors.black}
@@ -486,7 +499,7 @@ export default function ShortCode({route, navigation}) {
             />
           </View>
 
-          <View style={{height: 20}} />
+          <View style={{ height: 20 }} />
         </View>
         // </KeyboardAwareScrollView>
       )}

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "675721575168",
+    "project_id": "amba-vendor",
+    "storage_bucket": "amba-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:675721575168:android:b27e67481346d5d646d1e5",
+        "android_client_info": {
+          "package_name": "com.amba.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "675721575168-evfe4cph6co0sp2pj813kaa3853fdi1k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5eCeautWR_IgVd8lp_IsrZIhXRZgGLNM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "675721575168-evfe4cph6co0sp2pj813kaa3853fdi1k.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "675721575168-alcb56ojdhjvb3bohj7bc7pd87m9pi09.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.amba.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

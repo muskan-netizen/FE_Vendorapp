@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>675721575168-alcb56ojdhjvb3bohj7bc7pd87m9pi09.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.675721575168-alcb56ojdhjvb3bohj7bc7pd87m9pi09</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCv8yM3e6fyLGevaEL1CRbdxxNtdTo7_Ow</string>
+	<key>GCM_SENDER_ID</key>
+	<string>675721575168</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.amba.royovendor</string>
+	<key>PROJECT_ID</key>
+	<string>amba-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>amba-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:675721575168:ios:29b2057f9c5ba32246d1e5</string>
+</dict>
+</plist>

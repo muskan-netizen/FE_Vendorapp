@@ -19,7 +19,9 @@ const shortCodes = {
   montra:'a5d3c3',
   myMeddy:'dda7d5',
   ethiopharma:'4dbfe1',
-  metroEats:'c9b30e'
+  metroEats:'c9b30e',
+  amba:'8095d6',
+  doortaq:'350439'
 };
 
 const appIds = {
@@ -94,6 +96,14 @@ const appIds = {
   metroEats: Platform.select({
     ios: 'com.metroEats.royovendor',
     android: 'com.metroEats.royovendor',
+  }),
+  amba: Platform.select({
+    ios: 'com.amba.royovendor',
+    android: 'com.amba.royovendor',
+  }),
+  doortaq: Platform.select({
+    ios: 'com.doortaq.royovendor',
+    android: 'com.doortaq.royovendor',
   }),
 };
 

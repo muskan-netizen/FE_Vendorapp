@@ -100,7 +100,14 @@ end
 
 #MetroEats Target
 target 'MetroEats' do
- 
+end
+
+#Doortaq Target
+target 'Doortaq' do
+end
+
+#Amba Target
+target 'Amba' do
 end
 
 post_install do |installer|
