@@ -21,7 +21,8 @@ const shortCodes = {
   ethiopharma:'4dbfe1',
   metroEats:'c9b30e',
   amba:'8095d6',
-  doortaq:'350439'
+  doortaq:'350439',
+  voltaic: 'd8473d',
 };
 
 const appIds = {
@@ -104,6 +105,10 @@ const appIds = {
   doortaq: Platform.select({
     ios: 'com.doortaq.royovendor',
     android: 'com.doortaq.royovendor',
+  }),
+  voltaic: Platform.select({
+    ios: 'com.voltaic.vendor',
+    android: 'com.voltaic.vendor',
   }),
 };
 

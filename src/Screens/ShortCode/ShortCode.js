@@ -182,6 +182,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.voltaic:
+          updateState({
+            shortCode: shortCodes.voltaic,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();

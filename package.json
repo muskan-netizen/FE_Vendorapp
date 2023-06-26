@@ -43,6 +43,8 @@
     "ambaRelease": "cd android && ./gradlew assembleambaRelease",
     "doortaq": "react-native run-android --variant=doortaqDebug --appIdSuffix=vendor",
     "doortaqRelease": "cd android && ./gradlew assembledoortaqRelease",
+    "voltaic": "react-native run-android --variant=voltaicDebug --appIdSuffix=vendor",
+    "voltaicRelease": "cd android && ./gradlew assemblevoltaicRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
