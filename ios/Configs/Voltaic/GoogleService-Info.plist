@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>183982455333-ld02u1fiqhjijmpuj4pujngnv98e0hgt.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.183982455333-ld02u1fiqhjijmpuj4pujngnv98e0hgt</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>183982455333-1h88k7oaqjqbtdpc5etjohcb4bgf1aie.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDNdg0n2ZM-761WsiCyz3dfTHm_3r8yIKc</string>
+	<key>GCM_SENDER_ID</key>
+	<string>183982455333</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.voltaic.vendor</string>
+	<key>PROJECT_ID</key>
+	<string>voltaic-b0294</string>
+	<key>STORAGE_BUCKET</key>
+	<string>voltaic-b0294.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:183982455333:ios:7cf7ef7a93c67f94415dcc</string>
+</dict>
+</plist>
