@@ -23,6 +23,7 @@ const shortCodes = {
   amba:'8095d6',
   doortaq:'350439',
   voltaic: 'd8473d',
+  easyDrinks: '96eb54',
 };
 
 const appIds = {
@@ -109,6 +110,10 @@ const appIds = {
   voltaic: Platform.select({
     ios: 'com.voltaic.vendor',
     android: 'com.voltaic.vendor',
+  }),
+  easyDrinks: Platform.select({
+    ios: 'com.easyDrinks.vendor',
+    android: 'com.easyDrinks.vendor',
   }),
 };
 

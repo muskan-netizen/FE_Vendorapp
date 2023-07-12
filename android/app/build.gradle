@@ -452,6 +452,16 @@ android {
             resValue "string", "app_name", "Voltaic Vendor"
             resValue "string", "host_name", ""
          }
+         easyDrinks{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.easyDrinks.vendor'
+            resValue "string", "app_name", "Easy Drinks Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 

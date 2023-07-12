@@ -188,6 +188,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.easyDrinks:
+          updateState({
+            shortCode: shortCodes.easyDrinks,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();
