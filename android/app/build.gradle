@@ -332,124 +332,134 @@ android {
     //         resValue "string", "app_name", "Rally Vendor"
     //         resValue "string", "host_name", ""
     //      }
-    rally{
+    // rally{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.rally.royovendor'
+    //         resValue "string", "app_name", "Rally Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //       laundryLink{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.laundryLink.royovendor'
+    //         resValue "string", "app_name", "LaundryLink Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //      biteTrucks{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.biteTrucks.royovendor'
+    //         resValue "string", "app_name", "BiteTrucks Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //      montra{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.montra.royovendor'
+    //         resValue "string", "app_name", "Montra Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //       myMeddy{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.mymeddy.royovendor'
+    //         resValue "string", "app_name", "MyMeddy Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //         qdelo{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.qdelo.vendor'
+    //         resValue "string", "app_name", "qdelo"
+    //         resValue "string", "host_name", ""
+    //      }
+    //       tkaff{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.tkaff.vendor'
+    //         resValue "string", "app_name", "Tkaff Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //       ethiopharma{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.app.eihiopharama.vendor'
+    //         resValue "string", "app_name", "Ethiopharma Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //       metroEats{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.metroEats.royovendor'
+    //         resValue "string", "app_name", "MetroEats Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //      amba{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.amba.royovendor'
+    //         resValue "string", "app_name", "Amba Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //     doortaq{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.doortaq.royovendor'
+    //         resValue "string", "app_name", "Doortaq Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+    //      voltaic{
+    //         dimension "appType"
+    //         versionCode 1
+    //         versionName "1.0"
+    //         minSdkVersion rootProject.ext.minSdkVersion
+    //         targetSdkVersion rootProject.ext.targetSdkVersion         
+    //         applicationId 'com.voltaic.vendor'
+    //         resValue "string", "app_name", "Voltaic Vendor"
+    //         resValue "string", "host_name", ""
+    //      }
+         easyDrinks{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.rally.royovendor'
-            resValue "string", "app_name", "Rally Vendor"
-            resValue "string", "host_name", ""
-         }
-          laundryLink{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.laundryLink.royovendor'
-            resValue "string", "app_name", "LaundryLink Vendor"
-            resValue "string", "host_name", ""
-         }
-         biteTrucks{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.biteTrucks.royovendor'
-            resValue "string", "app_name", "BiteTrucks Vendor"
-            resValue "string", "host_name", ""
-         }
-         montra{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.montra.royovendor'
-            resValue "string", "app_name", "Montra Vendor"
-            resValue "string", "host_name", ""
-         }
-          myMeddy{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.mymeddy.royovendor'
-            resValue "string", "app_name", "MyMeddy Vendor"
-            resValue "string", "host_name", ""
-         }
-            qdelo{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.qdelo.vendor'
-            resValue "string", "app_name", "qdelo"
-            resValue "string", "host_name", ""
-         }
-          tkaff{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.tkaff.vendor'
-            resValue "string", "app_name", "Tkaff Vendor"
-            resValue "string", "host_name", ""
-         }
-          ethiopharma{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.app.eihiopharama.vendor'
-            resValue "string", "app_name", "Ethiopharma Vendor"
-            resValue "string", "host_name", ""
-         }
-          metroEats{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.metroEats.royovendor'
-            resValue "string", "app_name", "MetroEats Vendor"
-            resValue "string", "host_name", ""
-         }
-         amba{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.amba.royovendor'
-            resValue "string", "app_name", "Amba Vendor"
-            resValue "string", "host_name", ""
-         }
-        doortaq{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.doortaq.royovendor'
-            resValue "string", "app_name", "Doortaq Vendor"
-            resValue "string", "host_name", ""
-         }
-         voltaic{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.voltaic.vendor'
-            resValue "string", "app_name", "Voltaic Vendor"
+            applicationId 'com.easyDrinks.vendor'
+            resValue "string", "app_name", "Easy Drinks Vendor"
             resValue "string", "host_name", ""
          }
     }
