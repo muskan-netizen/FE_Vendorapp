@@ -1,71 +1,147 @@
+import notifee, {
+  AndroidColor,
+  AndroidStyle,
+  EventType,
+  AndroidImportance
+} from '@notifee/react-native';
+import messaging from '@react-native-firebase/messaging';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
-import messaging from '@react-native-firebase/messaging';
-import PushNotification from 'react-native-push-notification';
 import actions from '../redux/actions';
-import { printReciept, StartPrinting } from '../Screens/PrinterConnection/PrinteFunc';
+import { StartPrinting } from '../Screens/PrinterConnection/PrinteFunc';
+import { redirectFromNotification } from './helperFunctions';
 
-// let arr = []
-// let canEnablePrinter = true
 
 const ForegroundHandler = (props) => {
-
-  // const initPrinter = () => {
-  //   canEnablePrinter = false
-
-  //   printReciept(arr[0]).then(() => {
-  //     arr.shift()
-  //     setTimeout(() => {
-  //       if(arr.length > 0){
-  //         initPrinter()
-  //       }else{
-  //         canEnablePrinter = true
-  //       }
-  //     }, 2000);
-  //   })
-  // }
+  useEffect(() => {
+    return notifee.onForegroundEvent(({ type, detail }) => {
+      switch (type) {
+        case EventType.DISMISSED:
+          console.log('User dismissed notification', detail.notification);
+          break;
+        case EventType.PRESS:
+          console.log('User pressed notification', detail);
+          let clickActionUrl = detail?.notification?.data?.click_action || null;
+          redirectFromNotification(clickActionUrl);
+          break;
+      }
+    });
+  }, []);
 
   useEffect(() => {
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-      console.log("remote message foreground", remoteMessage)
-      const { data, messageId, notification } = remoteMessage
-      {
-        Platform.OS == 'ios' ?
-          PushNotificationIOS.addNotificationRequest({
-            id: messageId,
-            body: data?.body || '',
-            title: data?.title || '',
-            sound: notification.sound,
-          })
-          :
-          PushNotification.localNotification({
-            channelId: notification.android.channelId,
-            id: messageId,
-            body: data?.message || '',
-            title: data?.type || '',
-            soundName: notification.android.sound,
-            vibrate: true,
-            playSound: true
-          })
+      
+      const { data, messageId, notification } = remoteMessage;
+      console.log('remote message foreground',remoteMessage);
+
+      /// Create a channel (required for Android)
+
+      const channelId = await notifee.createChannel({
+        id: notification?.android?.channelId || 'default',
+        name: 'Default Channel',
+        vibration: true,
+        lightColor: AndroidColor.YELLOW,
+        sound: notification?.android?.sound || 'customnotii',
+        importance: AndroidImportance.HIGH,
+
+      });
+      console.log(channelId,"channelIdchannelId");
+      let displayNotificationData = {};
+
+      if (!!data?.fcm_options?.image || !!notification?.android?.imageUrl) {
+        if (Platform.OS == 'ios') {
+          
+          displayNotificationData = {
+            title: data?.title || notification?.title || '',
+            body: data?.body || notification?.body || '',
+            ios: {
+              attachments: [
+                {
+                  // Remote image
+                  url: data?.fcm_options?.image,
+                },
+              ],
+              sound: notification?.sound == 'notification.wav'
+              ? 'notification.wav'
+              : 'default',
+            },
+            data: { ...data },
+          };
+        } else {
+          displayNotificationData = {
+            title: data?.title || notification?.title || '',
+            body: data?.body || notification?.body || '',
+            android: {
+              sound: notification?.android?.sound || 'customnotii',
+              channelId,
+              pressAction: {
+                id: 'default',
+              },
+              importance: AndroidImportance.HIGH,
+              style: {
+                type: AndroidStyle.BIGPICTURE,
+                picture: notification?.android?.imageUrl,
+              },
+            },
+
+            data: { ...data },
+          };
+        }
+      } else {
+
+        displayNotificationData = {
+          title: data?.title || notification?.title || '',
+          body: data?.body || notification?.body || '',
+          android: {
+            sound:  'customnotii',
+            channelId,
+            pressAction: {
+              id: 'default',
+            },
+            importance: AndroidImportance.HIGH
+          },
+
+          data: { ...data },
+        };
+      }
+console.log(displayNotificationData,"displayNotificationDatadisplayNotificationDatadisplayNotificationDatadisplayNotificationData");
+      await notifee.displayNotification(displayNotificationData);
+
+      if (data?.title == 'bid_ride_request') {
+        actions.notificationDataForBid(data)
       }
 
-
-      if (Platform.OS == 'android' && notification.android.sound == 'notification') {
-        actions.isVendorNotification(true)
-        const { data } = remoteMessage.data
-        let _data = JSON.parse(data)
-        console.log('foreground notification listener checking data >>>>',_data)
-        console.log('foreground notification listener checking data >>>>',_data.vendors[0].vendor.auto_accept_order == 1)
-        if(_data.vendors[0].vendor.auto_accept_order == 1){
-          StartPrinting(_data)
+      if (
+        Platform.OS == 'android' &&
+        notification.android.sound == 'notification' &&
+        data.type != 'reached_location'
+      ) {
+        actions.isVendorNotification(true);
+        actions.refreshNotification(messageId);
+        const { data } = remoteMessage.data;
+        let _data = JSON.parse(data);
+        if (_data.vendors[0].vendor.auto_accept_order == 1) {
+          StartPrinting(_data);
         }
       }
 
-      if (Platform.OS == 'ios' && notification.sound == 'notification.wav') {
-        actions.isVendorNotification(true)
-      }
+      // // function for custion notii beloww
+      // if (Platform.OS == 'android' && notification.android.sound == 'customnotii.mp3') {
+      //   actions.isVendorNotification(true)
+      //   actions.refreshNotification(messageId);
+      //   const { data } = remoteMessage.data
+      //   let _data = JSON.parse(data)
+      //   console.log('foreground notification listener checking data >>>>',_data)
+      //   console.log('foreground notification listener checking data >>>>',_data.vendors[0].vendor.auto_accept_order == 1)
+      //   if(_data.vendors[0].vendor.auto_accept_order == 1){
+      //     StartPrinting(_data)
+      //   }
+      // }
 
+      if (Platform.OS == 'ios' && notification.sound == 'notification.wav' && data.type != 'reached_location') {
+        actions.isVendorNotification(true);
+        actions.refreshNotification(messageId);
+      }
     });
     return unsubscribe;
   }, []);

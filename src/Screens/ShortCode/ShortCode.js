@@ -4,7 +4,7 @@ import { getBundleId } from 'react-native-device-info';
 import { MaterialIndicator } from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
 import { useSelector } from 'react-redux';
-import RNFetchBlob from 'rn-fetch-blob-v2';
+import RNFetchBlob from 'rn-fetch-blob';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
