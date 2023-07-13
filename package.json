@@ -47,6 +47,8 @@
     "voltaicRelease": "cd android && ./gradlew assemblevoltaicRelease",
     "easyDrinks": "react-native run-android --variant=easyDrinksDebug --appIdSuffix=vendor",
     "easyDrinksRelease": "cd android && ./gradlew assembleeasyDrinksRelease",
+    "sabroson": "react-native run-android --variant=sabrosonDebug --appIdSuffix=vendor",
+    "sabrosonRelease": "cd android && ./gradlew assemblesabrosonRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

@@ -24,6 +24,7 @@ const shortCodes = {
   doortaq:'350439',
   voltaic: 'd8473d',
   easyDrinks: '96eb54',
+  sabroson:'af268c'
 };
 
 const appIds = {
@@ -114,6 +115,10 @@ const appIds = {
   easyDrinks: Platform.select({
     ios: 'com.easyDrinks.vendor',
     android: 'com.easyDrinks.vendor',
+  }),
+  sabroson: Platform.select({
+    ios: 'com.sabroson.vendor',
+    android: 'com.sabroson.vendor',
   }),
 };
 

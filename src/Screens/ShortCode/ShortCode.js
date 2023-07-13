@@ -194,6 +194,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.sabroson:
+          updateState({
+            shortCode: shortCodes.sabroson,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();
