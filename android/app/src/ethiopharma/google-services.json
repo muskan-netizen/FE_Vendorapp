@@ -29,6 +29,13 @@
             {
               "client_id": "300693187130-bq1f26a9r9faudst2p6lklqr3nqk02pd.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "300693187130-jinh2t9d37vpav6qderpd08gflv24473.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.ethiopharma.vendor"
+              }
             }
           ]
         }

@@ -58,6 +58,7 @@
     "@brooons/react-native-bluetooth-escpos-printer": "^1.1.5",
     "@gorhom/bottom-sheet": "^2.3.0",
     "@invertase/react-native-apple-authentication": "^2.1.2",
+    "@notifee/react-native": "^5.4.0",
     "@ptomasroos/react-native-multi-slider": "^2.2.2",
     "@react-native-async-storage/async-storage": "^1.17.11",
     "@react-native-community/blur": "https://github.com/flyingSAP/react-native-blur",
@@ -204,7 +205,7 @@
     "reanimated-bottom-sheet": "^1.0.0-alpha.22",
     "redux": "^4.0.5",
     "redux-thunk": "^2.3.0",
-    "rn-fetch-blob-v2": "^0.14.1",
+    "rn-fetch-blob": "^0.12.0",
     "toastify-react-native": "^2.0.0",
     "toggle-switch-react-native": "^3.2.0",
     "translate-json-object": "^2.3.7"

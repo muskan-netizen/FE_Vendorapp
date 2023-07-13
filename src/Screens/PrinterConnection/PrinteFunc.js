@@ -4,7 +4,7 @@ import {
 } from '@brooons/react-native-bluetooth-escpos-printer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Platform} from 'react-native';
-import RNFetchBlob from 'rn-fetch-blob-v2';
+import RNFetchBlob from 'rn-fetch-blob';
 import {appData, language} from './PrinterScreen';
 import actions from '../../redux/actions';
 import BackgroundService from 'react-native-background-actions';
