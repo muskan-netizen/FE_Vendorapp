@@ -1563,6 +1563,11 @@
     htmlparser2 "^7.1.2"
     ramda "^0.27.2"
 
+"@notifee/react-native@^5.4.0":
+  version "5.7.0"
+  resolved "https://registry.npmjs.org/@notifee/react-native/-/react-native-5.7.0.tgz#10fee6594db9e53ce22efddd00f043ae95b1e605"
+  integrity sha512-2AEI4IJvk+/qij0zkTnhF9aD04u9cs2RwXBk82bR/KaoYhbUc4M97q4IYBEkE+cATGzJE+qZT1rgUWqCiUhuSw==
+
 "@ptomasroos/react-native-multi-slider@^2.2.2":
   version "2.2.2"
   resolved "https://registry.npmjs.org/@ptomasroos/react-native-multi-slider/-/react-native-multi-slider-2.2.2.tgz#35a97fb8c355627c6a2ded010b360ac5728b44ad"
@@ -9312,10 +9317,10 @@ rn-color-matrices@^4.1.0:
   dependencies:
     clamp "^1.0.1"
 
-rn-fetch-blob-v2@^0.14.1:
-  version "0.14.1"
-  resolved "https://registry.npmjs.org/rn-fetch-blob-v2/-/rn-fetch-blob-v2-0.14.1.tgz#fa942aaaaf23024bf006d8002b3dbe8aa4aa8e86"
-  integrity sha512-JK33nDBWCEzqazXYDhuJaRO91onaerQtTbpLe79cuKYFWlsBURKdd1rxs3iaZ2ZpOew9CBZ4BfpbwgQGoJ+png==
+rn-fetch-blob@^0.12.0:
+  version "0.12.0"
+  resolved "https://registry.npmjs.org/rn-fetch-blob/-/rn-fetch-blob-0.12.0.tgz#ec610d2f9b3f1065556b58ab9c106eeb256f3cba"
+  integrity sha512-+QnR7AsJ14zqpVVUbzbtAjq0iI8c9tCg49tIoKO2ezjzRunN7YL6zFSFSWZm6d+mE/l9r+OeDM3jmb2tBb2WbA==
   dependencies:
     base-64 "0.1.0"
     glob "7.0.6"

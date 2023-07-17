@@ -200,6 +200,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.mamara:
+          updateState({
+            shortCode: shortCodes.mamara,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();

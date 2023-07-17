@@ -472,6 +472,16 @@ android {
             resValue "string", "app_name", "Sabroson Vendor"
             resValue "string", "host_name", ""
          }
+         mamara{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.mamara.vendor'
+            resValue "string", "app_name", "Mamara Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 

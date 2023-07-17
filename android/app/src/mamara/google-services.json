@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "801586584331",
+    "project_id": "mamara-vendor",
+    "storage_bucket": "mamara-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:801586584331:android:9a1609c6e7ccc57063e00e",
+        "android_client_info": {
+          "package_name": "com.mamara.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "801586584331-a0r9udkcf73ggavh0cpolptgdqc4i36o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mamara.vendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "801586584331-jk86oovta39vbup2pl6mfsqq1u8v0c47.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mamara.vendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "801586584331-u7ufkct612a3m0vs8ar3uiqcbmgej6fg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mamara.vendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "801586584331-qlmefqnbpl5fk1fu2lbv4687k1fc58fn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8iJQ5ChriPvu-KXhogfTkI-e91-Pr6Rg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "801586584331-qlmefqnbpl5fk1fu2lbv4687k1fc58fn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "801586584331-1veb6aroh0t1460tn5hug7nig9dmvjte.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mamara.vendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

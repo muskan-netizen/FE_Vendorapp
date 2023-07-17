@@ -49,6 +49,8 @@
     "easyDrinksRelease": "cd android && ./gradlew assembleeasyDrinksRelease",
     "sabroson": "react-native run-android --variant=sabrosonDebug --appIdSuffix=vendor",
     "sabrosonRelease": "cd android && ./gradlew assemblesabrosonRelease",
+    "mamara": "react-native run-android --variant=mamaraDebug --appIdSuffix=vendor",
+    "mamaraRelease": "cd android && ./gradlew assemblemamaraRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>801586584331-1veb6aroh0t1460tn5hug7nig9dmvjte.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.801586584331-1veb6aroh0t1460tn5hug7nig9dmvjte</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>801586584331-a0r9udkcf73ggavh0cpolptgdqc4i36o.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCOQ8CidEu9efxJmQd-1bGdkIphwCrvvvk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>801586584331</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.mamara.vendor</string>
+	<key>PROJECT_ID</key>
+	<string>mamara-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>mamara-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:801586584331:ios:e07b9448c104589463e00e</string>
+</dict>
+</plist>
