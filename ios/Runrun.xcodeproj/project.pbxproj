@@ -102,6 +102,7 @@
 		678679B2A0AE5A79E57776D2 /* libPods-available_pods-LaundryLink.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6EFA83A9D240AC29959AFF9A /* libPods-available_pods-LaundryLink.a */; };
 		6B59B00EDB99053708B71470 /* libPods-available_pods-Voltaic.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E0C32B39B6BF9E87580CC1A3 /* libPods-available_pods-Voltaic.a */; };
 		7313058E21B05AA601355C98 /* libPods-available_pods-Mamara.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE5FC1E1E31B8ADCEE9BD168 /* libPods-available_pods-Mamara.a */; };
+		77060A7384E9AD1606A12A83 /* libPods-available_pods-Mamara.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 358CF3CD0D9B63AD2C0BD871 /* libPods-available_pods-Mamara.a */; };
 		7A6CD6CA65DEAD4AF52FB5ED /* libPods-available_pods-PIK.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 38B0A253CA6B831235A55E73 /* libPods-available_pods-PIK.a */; };
 		7AAB3F1CA65E8EC2D6686780 /* libPods-available_pods-WashValley.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 68EFA4F8293777747783D7D4 /* libPods-available_pods-WashValley.a */; };
 		841600E82A00AF4F00857051 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
@@ -220,6 +221,35 @@
 		843F5CF42A2139F40031045B /* MetroEats(Production).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 843F5CF32A2139F40031045B /* MetroEats(Production).xcconfig */; };
 		843F5CF62A213A010031045B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 843F5CF52A213A010031045B /* Images.xcassets */; };
 		843F5CF82A213A260031045B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 843F5CF72A213A260031045B /* GoogleService-Info.plist */; };
+		844740542A669EB800450736 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
+		844740552A669EB800450736 /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
+		844740562A669EB800450736 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		8447405A2A669EB800450736 /* Eina02-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3826DFBC2200C27F72 /* Eina02-Regular.ttf */; };
+		8447405B2A669EB800450736 /* SFProDisplay-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78C2681E47000CC5BA2 /* SFProDisplay-Regular.ttf */; };
+		8447405F2A669EB800450736 /* Futura-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7902681E47100CC5BA2 /* Futura-Medium.ttf */; };
+		844740602A669EB800450736 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		844740612A669EB800450736 /* CircularStd-Book.otf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1E2673989300C16835 /* CircularStd-Book.otf */; };
+		844740622A669EB800450736 /* Metropolis-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0726F1B862001AAB4C /* Metropolis-Bold.otf */; };
+		844740632A669EB800450736 /* Futura Hv BT.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78E2681E47100CC5BA2 /* Futura Hv BT.ttf */; };
+		844740642A669EB800450736 /* SFProText-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78D2681E47000CC5BA2 /* SFProText-Regular.ttf */; };
+		844740662A669EB800450736 /* SFProText-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78F2681E47100CC5BA2 /* SFProText-SemiBold.ttf */; };
+		844740672A669EB800450736 /* SFProText-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7942681E47100CC5BA2 /* SFProText-Medium.ttf */; };
+		844740682A669EB800450736 /* notification.wav in Resources */ = {isa = PBXBuildFile; fileRef = 84D1CDDD2703529C00C05E36 /* notification.wav */; };
+		844740692A669EB800450736 /* Plists in Resources */ = {isa = PBXBuildFile; fileRef = 84DD36D82653D9EF00E2097D /* Plists */; };
+		8447406A2A669EB800450736 /* Futura-Normal.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7922681E47100CC5BA2 /* Futura-Normal.ttf */; };
+		8447406B2A669EB800450736 /* Eina02-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3626DFBC2200C27F72 /* Eina02-Bold.ttf */; };
+		8447406C2A669EB800450736 /* Futura-Book.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7932681E47100CC5BA2 /* Futura-Book.ttf */; };
+		8447406D2A669EB800450736 /* CircularStd-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1D2673989300C16835 /* CircularStd-Medium.otf */; };
+		8447406E2A669EB800450736 /* Metropolis-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0626F1B861001AAB4C /* Metropolis-SemiBold.otf */; };
+		8447406F2A669EB800450736 /* FuturaBT-Heavy.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78B2681E47000CC5BA2 /* FuturaBT-Heavy.ttf */; };
+		844740702A669EB800450736 /* CircularStd-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1C2673989300C16835 /* CircularStd-Bold.ttf */; };
+		844740712A669EB800450736 /* Metropolis-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0526F1B860001AAB4C /* Metropolis-Regular.otf */; };
+		844740722A669EB800450736 /* SFProText-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7912681E47100CC5BA2 /* SFProText-Bold.ttf */; };
+		844740732A669EB800450736 /* Eina02-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3726DFBC2200C27F72 /* Eina02-SemiBold.ttf */; };
+		844740832A669FA400450736 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8447407F2A669FA400450736 /* Images.xcassets */; };
+		844740842A669FA400450736 /* ICrafty(Development).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 844740802A669FA400450736 /* ICrafty(Development).xcconfig */; };
+		844740852A669FA400450736 /* ICrafty(Production).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 844740812A669FA400450736 /* ICrafty(Production).xcconfig */; };
+		844740862A669FA400450736 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 844740822A669FA400450736 /* GoogleService-Info.plist */; };
 		845983D12A5E913F00B7B810 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		845983D22A5E913F00B7B810 /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		845983D32A5E913F00B7B810 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -479,6 +509,7 @@
 		84E2CEBE2807F884004D3E96 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 84E2CEBD2807F884004D3E96 /* GoogleService-Info.plist */; };
 		8C24AF0E113D3BB1619DC3D8 /* libPods-available_pods-Sabroson.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2101F3F05563979C3DBB730F /* libPods-available_pods-Sabroson.a */; };
 		9DD48C2590004ED9DCF8F6E1 /* libPods-available_pods-Amba.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5325DBE80428D2526AD19C69 /* libPods-available_pods-Amba.a */; };
+		A152C2F82CD3E2BAC1A9765C /* libPods-available_pods-ICrafty.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B7F6DD968434A99985CC445D /* libPods-available_pods-ICrafty.a */; };
 		A2C0F8AB88A5D5D07F633021 /* libPods-available_pods-Tkaff.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D0374E2321DD6287A0C4BBB /* libPods-available_pods-Tkaff.a */; };
 		A357CD13E6BF29AB5B76AE5D /* libPods-available_pods-Montra.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 66964CE6E53913CA328FC62B /* libPods-available_pods-Montra.a */; };
 		A5834A186EE8F6B89D73C59F /* libPods-available_pods-Ethiopharma.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0EDA837D8318C75E207DF029 /* libPods-available_pods-Ethiopharma.a */; };
@@ -666,6 +697,7 @@
 		2101F3F05563979C3DBB730F /* libPods-available_pods-Sabroson.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Sabroson.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2B958FA706820FEEA0F17A69 /* Pods-available_pods-Tkaff.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Tkaff.release.xcconfig"; path = "Target Support Files/Pods-available_pods-Tkaff/Pods-available_pods-Tkaff.release.xcconfig"; sourceTree = "<group>"; };
 		30C535340D13AD2A61326F15 /* libPods-available_pods-Servern.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Servern.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		358CF3CD0D9B63AD2C0BD871 /* libPods-available_pods-Mamara.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Mamara.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		36AFA8C7013880B59477440F /* Pods-available_pods-GoMeat.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-GoMeat.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-GoMeat/Pods-available_pods-GoMeat.debug.xcconfig"; sourceTree = "<group>"; };
 		38B0A253CA6B831235A55E73 /* libPods-available_pods-PIK.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-PIK.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		390EA89FA50B5F3EEB31D375 /* libPods-available_pods-Carlitoo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Carlitoo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -691,6 +723,7 @@
 		68EFA4F8293777747783D7D4 /* libPods-available_pods-WashValley.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-WashValley.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6D0374E2321DD6287A0C4BBB /* libPods-available_pods-Tkaff.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Tkaff.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6EFA83A9D240AC29959AFF9A /* libPods-available_pods-LaundryLink.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-LaundryLink.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		70CC051B7A7A36EBFFB70757 /* Pods-available_pods-ICrafty.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-ICrafty.release.xcconfig"; path = "Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty.release.xcconfig"; sourceTree = "<group>"; };
 		71F344ECDFAC753318DC50F8 /* Pods-available_pods-Montra.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Montra.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Montra/Pods-available_pods-Montra.debug.xcconfig"; sourceTree = "<group>"; };
 		7393DE3D23482E94690F3728 /* libPods-available_pods-QSeek.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-QSeek.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		74E690B3D4C43BC117E744E3 /* Pods-available_pods-PIK.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-PIK.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-PIK/Pods-available_pods-PIK.debug.xcconfig"; sourceTree = "<group>"; };
@@ -726,6 +759,12 @@
 		843F5CF52A213A010031045B /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		843F5CF72A213A260031045B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		843F5CF92A213D460031045B /* MetroEats.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MetroEats.entitlements; sourceTree = "<group>"; };
+		8447407C2A669EB800450736 /* ICrafty.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ICrafty.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8447407F2A669FA400450736 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		844740802A669FA400450736 /* ICrafty(Development).xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = "ICrafty(Development).xcconfig"; sourceTree = "<group>"; };
+		844740812A669FA400450736 /* ICrafty(Production).xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = "ICrafty(Production).xcconfig"; sourceTree = "<group>"; };
+		844740822A669FA400450736 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		844740872A66A09200450736 /* ICrafty.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ICrafty.entitlements; sourceTree = "<group>"; };
 		844FDD1C2673989300C16835 /* CircularStd-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Bold.ttf"; sourceTree = "<group>"; };
 		844FDD1D2673989300C16835 /* CircularStd-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Medium.otf"; sourceTree = "<group>"; };
 		844FDD1E2673989300C16835 /* CircularStd-Book.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CircularStd-Book.otf"; sourceTree = "<group>"; };
@@ -818,6 +857,7 @@
 		A6C98B0BC00EC810A865FC3D /* libPods-available_pods-BiteTrucks.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-BiteTrucks.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABFC7AA1998D4B6CA01C1021 /* Pods-available_pods-Rally.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Rally.release.xcconfig"; path = "Target Support Files/Pods-available_pods-Rally/Pods-available_pods-Rally.release.xcconfig"; sourceTree = "<group>"; };
 		B683AEF9C3333413B9790316 /* libPods-available_pods-EasyDrinks.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-EasyDrinks.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7F6DD968434A99985CC445D /* libPods-available_pods-ICrafty.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-ICrafty.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8D39ABEA91E8AF18CE68DC0 /* Pods-available_pods-Ethiopharma.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Ethiopharma.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Ethiopharma/Pods-available_pods-Ethiopharma.debug.xcconfig"; sourceTree = "<group>"; };
 		BC0A4117D929E11E14D07811 /* Pods-available_pods-EasyDrinks.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-EasyDrinks.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-EasyDrinks/Pods-available_pods-EasyDrinks.debug.xcconfig"; sourceTree = "<group>"; };
 		C069F8D16042433ACF7B52A5 /* Pods-available_pods-Carlitoo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Carlitoo.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Carlitoo/Pods-available_pods-Carlitoo.debug.xcconfig"; sourceTree = "<group>"; };
@@ -827,6 +867,7 @@
 		D8A4D4FD3FC53B2C5F3689EB /* Pods-available_pods-Qdelo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Qdelo.release.xcconfig"; path = "Target Support Files/Pods-available_pods-Qdelo/Pods-available_pods-Qdelo.release.xcconfig"; sourceTree = "<group>"; };
 		D8DCD58C69D69C5666310981 /* Pods-available_pods-BiteTrucks.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-BiteTrucks.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-BiteTrucks/Pods-available_pods-BiteTrucks.debug.xcconfig"; sourceTree = "<group>"; };
 		DD3D03333DAEC8FAB0ED27D0 /* libPods-available_pods-Incubit.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Incubit.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE1CA6E5F172434F6A263938 /* Pods-available_pods-ICrafty.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-ICrafty.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty.debug.xcconfig"; sourceTree = "<group>"; };
 		DF87A0CC457D78698F77A91A /* Pods-available_pods-GoMeat.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-GoMeat.release.xcconfig"; path = "Target Support Files/Pods-available_pods-GoMeat/Pods-available_pods-GoMeat.release.xcconfig"; sourceTree = "<group>"; };
 		E0A5980829D43CE400379186 /* Incubit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Incubit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0A5980B29D43D3300379186 /* Incubit(Development).xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Incubit(Development).xcconfig"; sourceTree = "<group>"; };
@@ -852,7 +893,6 @@
 		E8B82FF2288FEDB000CC3600 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
-		EE5FC1E1E31B8ADCEE9BD168 /* libPods-available_pods-Mamara.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Mamara.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F20B5185DB7FE6870E9A9458 /* Pods-available_pods-MetroEats.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-MetroEats.release.xcconfig"; path = "Target Support Files/Pods-available_pods-MetroEats/Pods-available_pods-MetroEats.release.xcconfig"; sourceTree = "<group>"; };
 		F8341440293DD85C00F7ED25 /* PIK.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PIK.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F8341443293DD8B000F7ED25 /* PIK(Development).xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "PIK(Development).xcconfig"; sourceTree = "<group>"; };
@@ -921,6 +961,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		844740572A669EB800450736 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A152C2F82CD3E2BAC1A9765C /* libPods-available_pods-ICrafty.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		845983D42A5E913F00B7B810 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -934,6 +982,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7313058E21B05AA601355C98 /* libPods-available_pods-Mamara.a in Frameworks */,
+				77060A7384E9AD1606A12A83 /* libPods-available_pods-Mamara.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1137,6 +1186,8 @@
 				9BBE5BB1C8BF3FD7A0131A6C /* Pods-available_pods-Voltaic.release.xcconfig */,
 				55A5AD009E4146E792BCF77D /* Pods-available_pods-WashValley.debug.xcconfig */,
 				43AAE5FE19828AE0E53D0E63 /* Pods-available_pods-WashValley.release.xcconfig */,
+				DE1CA6E5F172434F6A263938 /* Pods-available_pods-ICrafty.debug.xcconfig */,
+				70CC051B7A7A36EBFFB70757 /* Pods-available_pods-ICrafty.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1160,7 +1211,6 @@
 				41D4904551F7B7BBAF07A497 /* libPods-available_pods-GoMeat.a */,
 				DD3D03333DAEC8FAB0ED27D0 /* libPods-available_pods-Incubit.a */,
 				6EFA83A9D240AC29959AFF9A /* libPods-available_pods-LaundryLink.a */,
-				EE5FC1E1E31B8ADCEE9BD168 /* libPods-available_pods-Mamara.a */,
 				56D9EAE9B4AE0802F57FC1E6 /* libPods-available_pods-MetroEats.a */,
 				66964CE6E53913CA328FC62B /* libPods-available_pods-Montra.a */,
 				38B0A253CA6B831235A55E73 /* libPods-available_pods-PIK.a */,
@@ -1172,6 +1222,8 @@
 				6D0374E2321DD6287A0C4BBB /* libPods-available_pods-Tkaff.a */,
 				E0C32B39B6BF9E87580CC1A3 /* libPods-available_pods-Voltaic.a */,
 				68EFA4F8293777747783D7D4 /* libPods-available_pods-WashValley.a */,
+				B7F6DD968434A99985CC445D /* libPods-available_pods-ICrafty.a */,
+				358CF3CD0D9B63AD2C0BD871 /* libPods-available_pods-Mamara.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1204,6 +1256,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				844740872A66A09200450736 /* ICrafty.entitlements */,
 				84615D562A651BFB001EDFF3 /* Mamara.entitlements */,
 				842475642A5FE54500E5BF6E /* Sabroson.entitlements */,
 				845984042A5E932300B7B810 /* EasyDrinks.entitlements */,
@@ -1261,6 +1314,7 @@
 				845983F92A5E913F00B7B810 /* EasyDrinks.app */,
 				842475592A5FE25A00E5BF6E /* Sabroson.app */,
 				84615D4B2A6519DF001EDFF3 /* Mamara.app */,
+				8447407C2A669EB800450736 /* ICrafty.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1316,9 +1370,21 @@
 			path = MetroEats;
 			sourceTree = "<group>";
 		};
+		8447407E2A669F1000450736 /* ICrafty */ = {
+			isa = PBXGroup;
+			children = (
+				844740822A669FA400450736 /* GoogleService-Info.plist */,
+				844740802A669FA400450736 /* ICrafty(Development).xcconfig */,
+				844740812A669FA400450736 /* ICrafty(Production).xcconfig */,
+				8447407F2A669FA400450736 /* Images.xcassets */,
+			);
+			path = ICrafty;
+			sourceTree = "<group>";
+		};
 		844804B42653CF490050AA67 /* Configs */ = {
 			isa = PBXGroup;
 			children = (
+				8447407E2A669F1000450736 /* ICrafty */,
 				84615D4D2A651A0E001EDFF3 /* Mamara */,
 				8424755B2A5FE2C900E5BF6E /* Sabroson */,
 				845983FB2A5E917900B7B810 /* EasyDrinks */,
@@ -1693,6 +1759,29 @@
 			productReference = 843F5CEE2A2139970031045B /* MetroEats.app */;
 			productType = "com.apple.product-type.application";
 		};
+		844740512A669EB800450736 /* ICrafty */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 844740792A669EB800450736 /* Build configuration list for PBXNativeTarget "ICrafty" */;
+			buildPhases = (
+				844740522A669EB800450736 /* [CP] Check Pods Manifest.lock */,
+				844740532A669EB800450736 /* Sources */,
+				844740572A669EB800450736 /* Frameworks */,
+				844740592A669EB800450736 /* Resources */,
+				844740742A669EB800450736 /* Bundle React Native code and images */,
+				844740752A669EB800450736 /* Start Packager */,
+				844740762A669EB800450736 /* ShellScript */,
+				844740772A669EB800450736 /* [CP] Embed Pods Frameworks */,
+				844740782A669EB800450736 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ICrafty;
+			productName = Runrun;
+			productReference = 8447407C2A669EB800450736 /* ICrafty.app */;
+			productType = "com.apple.product-type.application";
+		};
 		845983CE2A5E913F00B7B810 /* EasyDrinks */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 845983F62A5E913F00B7B810 /* Build configuration list for PBXNativeTarget "EasyDrinks" */;
@@ -2050,6 +2139,10 @@
 						DevelopmentTeam = 6FXUMT5X23;
 						ProvisioningStyle = Automatic;
 					};
+					844740512A669EB800450736 = {
+						DevelopmentTeam = 6FXUMT5X23;
+						ProvisioningStyle = Automatic;
+					};
 					845983CE2A5E913F00B7B810 = {
 						DevelopmentTeam = 6FXUMT5X23;
 						ProvisioningStyle = Automatic;
@@ -2142,6 +2235,7 @@
 				845983CE2A5E913F00B7B810 /* EasyDrinks */,
 				8424752E2A5FE25A00E5BF6E /* Sabroson */,
 				84615D202A6519DF001EDFF3 /* Mamara */,
+				844740512A669EB800450736 /* ICrafty */,
 			);
 		};
 /* End PBXProject section */
@@ -2375,6 +2469,39 @@
 				843F5CE32A2139970031045B /* Metropolis-Regular.otf in Resources */,
 				843F5CE42A2139970031045B /* SFProText-Bold.ttf in Resources */,
 				843F5CE52A2139970031045B /* Eina02-SemiBold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		844740592A669EB800450736 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8447405A2A669EB800450736 /* Eina02-Regular.ttf in Resources */,
+				844740832A669FA400450736 /* Images.xcassets in Resources */,
+				844740842A669FA400450736 /* ICrafty(Development).xcconfig in Resources */,
+				8447405B2A669EB800450736 /* SFProDisplay-Regular.ttf in Resources */,
+				8447405F2A669EB800450736 /* Futura-Medium.ttf in Resources */,
+				844740602A669EB800450736 /* LaunchScreen.storyboard in Resources */,
+				844740612A669EB800450736 /* CircularStd-Book.otf in Resources */,
+				844740622A669EB800450736 /* Metropolis-Bold.otf in Resources */,
+				844740632A669EB800450736 /* Futura Hv BT.ttf in Resources */,
+				844740642A669EB800450736 /* SFProText-Regular.ttf in Resources */,
+				844740852A669FA400450736 /* ICrafty(Production).xcconfig in Resources */,
+				844740662A669EB800450736 /* SFProText-SemiBold.ttf in Resources */,
+				844740672A669EB800450736 /* SFProText-Medium.ttf in Resources */,
+				844740862A669FA400450736 /* GoogleService-Info.plist in Resources */,
+				844740682A669EB800450736 /* notification.wav in Resources */,
+				844740692A669EB800450736 /* Plists in Resources */,
+				8447406A2A669EB800450736 /* Futura-Normal.ttf in Resources */,
+				8447406B2A669EB800450736 /* Eina02-Bold.ttf in Resources */,
+				8447406C2A669EB800450736 /* Futura-Book.ttf in Resources */,
+				8447406D2A669EB800450736 /* CircularStd-Medium.otf in Resources */,
+				8447406E2A669EB800450736 /* Metropolis-SemiBold.otf in Resources */,
+				8447406F2A669EB800450736 /* FuturaBT-Heavy.ttf in Resources */,
+				844740702A669EB800450736 /* CircularStd-Bold.ttf in Resources */,
+				844740712A669EB800450736 /* Metropolis-Regular.otf in Resources */,
+				844740722A669EB800450736 /* SFProText-Bold.ttf in Resources */,
+				844740732A669EB800450736 /* Eina02-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4400,6 +4527,181 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-MetroEats/Pods-available_pods-MetroEats-frameworks.sh\"\n";
+		};
+		844740522A669EB800450736 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-available_pods-ICrafty-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		844740742A669EB800450736 /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
+		};
+		844740752A669EB800450736 /* Start Packager */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Start Packager";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export RCT_METRO_PORT=\"${RCT_METRO_PORT:=8081}\"\necho \"export RCT_METRO_PORT=${RCT_METRO_PORT}\" > \"${SRCROOT}/../node_modules/react-native/scripts/.packager.env\"\nif [ -z \"${RCT_NO_LAUNCH_PACKAGER+xxx}\" ] ; then\n  if nc -w 5 -z localhost ${RCT_METRO_PORT} ; then\n    if ! curl -s \"http://localhost:${RCT_METRO_PORT}/status\" | grep -q \"packager-status:running\" ; then\n      echo \"Port ${RCT_METRO_PORT} already in use, packager is either not running or not running correctly\"\n      exit 2\n    fi\n  else\n    open \"$SRCROOT/../node_modules/react-native/scripts/launchPackager.command\" || echo \"Can't start packager automatically\"\n  fi\nfi\n";
+		};
+		844740762A669EB800450736 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty-frameworks.sh\"\n";
+		};
+		844740772A669EB800450736 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatSDK/ChatSDK.framework/ChatSDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskCommonUISDK/CommonUISDK.framework/CommonUISDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskMessagingAPISDK/MessagingAPI.framework/MessagingAPI",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskMessagingSDK/MessagingSDK.framework/MessagingSDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskSDKConfigurationsSDK/SDKConfigurations.framework/SDKConfigurations",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/razorpay-pod/Razorpay.framework/Razorpay",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CommonUISDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MessagingAPI.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MessagingSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDKConfigurations.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Razorpay.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		844740782A669EB800450736 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/FBSDKCoreKit/FacebookSDKStrings.bundle",
+				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
+				"${PODS_ROOT}/GooglePlaces/Frameworks/GooglePlaces.framework/Resources/GooglePlaces.bundle",
+				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RNImageCropPicker/QBImagePicker.bundle",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Entypo.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Feather.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Brands.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Regular.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Solid.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Fontisto.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Foundation.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Octicons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf",
+				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Zocial.ttf",
+				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/Stripe/Stripe.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/Stripe/Stripe3DS2.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/StripeCore/StripeCore.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/StripeFinancialConnections/StripeFinancialConnections.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/StripeUICore/StripeUICore.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/TOCropViewController/TOCropViewControllerBundle.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlaces.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/QBImagePicker.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AntDesign.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Entypo.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EvilIcons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Feather.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Brands.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Regular.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Solid.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fontisto.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Foundation.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Ionicons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MaterialCommunityIcons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MaterialIcons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Octicons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SimpleLineIcons.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Zocial.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Stripe.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Stripe3DS2.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/StripeCore.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/StripeFinancialConnections.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/StripeUICore.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/TOCropViewControllerBundle.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-ICrafty/Pods-available_pods-ICrafty-resources.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
 		845983F12A5E913F00B7B810 /* Bundle React Native code and images */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -6541,6 +6843,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		844740532A669EB800450736 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				844740542A669EB800450736 /* AppDelegate.m in Sources */,
+				844740552A669EB800450736 /* Royo.swift in Sources */,
+				844740562A669EB800450736 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		845983D02A5E913F00B7B810 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -7269,6 +7581,77 @@
 				PROJECT_PLIST = "$(PROJECT_PLIST)";
 				PROVISIONING_PROFILE_SPECIFIER = "MetroEats Vendor";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "MetroEats Vendor";
+				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		8447407A2A669EB800450736 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 844740802A669FA400450736 /* ICrafty(Development).xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ICrafty.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(PROJECT_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 6FXUMT5X23;
+				ENABLE_BITCODE = NO;
+				EXCLUDED_ARCHS = "";
+				"EXCLUDED_ARCHS[sdk=*]" = arm64;
+				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PROJECT_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROJECT_DEEPLINK = "${PROJECT_DEEPLINK}";
+				PROJECT_ENTITLEMENT = "";
+				PROJECT_PLIST = "$(PROJECT_PLIST)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		8447407B2A669EB800450736 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 844740812A669FA400450736 /* ICrafty(Production).xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ICrafty.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(PROJECT_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 6FXUMT5X23;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 6FXUMT5X23;
+				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PROJECT_BUNDLE_ID)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "$(PROJECT_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROJECT_DEEPLINK = "${PROJECT_DEEPLINK}";
+				PROJECT_ENTITLEMENT = "";
+				PROJECT_PLIST = "$(PROJECT_PLIST)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "iCrafty vendorApp";
 				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -8313,6 +8696,15 @@
 			buildConfigurations = (
 				843F5CEC2A2139970031045B /* Debug */,
 				843F5CED2A2139970031045B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		844740792A669EB800450736 /* Build configuration list for PBXNativeTarget "ICrafty" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8447407A2A669EB800450736 /* Debug */,
+				8447407B2A669EB800450736 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
