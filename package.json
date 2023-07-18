@@ -51,6 +51,8 @@
     "sabrosonRelease": "cd android && ./gradlew assemblesabrosonRelease",
     "mamara": "react-native run-android --variant=mamaraDebug --appIdSuffix=vendor",
     "mamaraRelease": "cd android && ./gradlew assemblemamaraRelease",
+    "iCrafty": "react-native run-android --variant=iCraftyDebug --appIdSuffix=vendor",
+    "iCraftyRelease": "cd android && ./gradlew assembleiCraftyRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

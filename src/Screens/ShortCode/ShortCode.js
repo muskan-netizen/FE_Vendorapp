@@ -206,6 +206,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.iCrafty:
+          updateState({
+            shortCode: shortCodes.iCrafty,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();

@@ -205,11 +205,6 @@ android {
     }
 
     flavorDimensions "appType"
-
-// productFlavors{
-    
-         
-// }
     productFlavors {
     //    gomeat{
     //         dimension "appType"
@@ -402,16 +397,16 @@ android {
     //         resValue "string", "app_name", "Tkaff Vendor"
     //         resValue "string", "host_name", ""
     //      }
-    //       ethiopharma{
-    //         dimension "appType"
-    //         versionCode 1
-    //         versionName "1.0"
-    //         minSdkVersion rootProject.ext.minSdkVersion
-    //         targetSdkVersion rootProject.ext.targetSdkVersion         
-    //         applicationId 'com.app.eihiopharama.vendor'
-    //         resValue "string", "app_name", "Ethiopharma Vendor"
-    //         resValue "string", "host_name", ""
-    //      }
+        //   ethiopharma{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.app.eihiopharama.vendor'
+        //     resValue "string", "app_name", "Ethiopharma Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
     //       metroEats{
     //         dimension "appType"
     //         versionCode 1
@@ -452,34 +447,44 @@ android {
     //         resValue "string", "app_name", "Voltaic Vendor"
     //         resValue "string", "host_name", ""
     //      }
-         easyDrinks{
+        //  easyDrinks{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.easyDrinks.vendor'
+        //     resValue "string", "app_name", "Easy Drinks Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //  sabroson{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.sabroson.vendor'
+        //     resValue "string", "app_name", "Sabroson Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //  mamara{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.mamara.vendor'
+        //     resValue "string", "app_name", "Mamara Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+         iCrafty{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.easyDrinks.vendor'
-            resValue "string", "app_name", "Easy Drinks Vendor"
-            resValue "string", "host_name", ""
-         }
-         sabroson{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.sabroson.vendor'
-            resValue "string", "app_name", "Sabroson Vendor"
-            resValue "string", "host_name", ""
-         }
-         mamara{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.mamara.vendor'
-            resValue "string", "app_name", "Mamara Vendor"
+            applicationId 'com.ICrafty.royoVendor'
+            resValue "string", "app_name", "iCrafty Vendor"
             resValue "string", "host_name", ""
          }
     }

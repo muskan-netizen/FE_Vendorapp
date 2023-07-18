@@ -25,7 +25,8 @@ const shortCodes = {
   voltaic: 'd8473d',
   easyDrinks: '96eb54',
   sabroson:'af268c',
-  mamara:'13ac2c'
+  mamara:'13ac2c',
+  iCrafty:'6076d6'
 };
 
 const appIds = {
@@ -124,6 +125,10 @@ const appIds = {
   mamara: Platform.select({
     ios: 'com.mamara.vendor',
     android: 'com.mamara.vendor',
+  }),
+  iCrafty: Platform.select({
+    ios: 'com.ICrafty.royoVendor',
+    android: 'com.ICrafty.royoVendor',
   }),
 };
 
