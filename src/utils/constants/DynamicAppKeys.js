@@ -26,7 +26,8 @@ const shortCodes = {
   easyDrinks: '96eb54',
   sabroson:'af268c',
   mamara:'13ac2c',
-  iCrafty:'6076d6'
+  iCrafty:'6076d6',
+  globalB2B:'da43de'
 };
 
 const appIds = {
@@ -129,6 +130,10 @@ const appIds = {
   iCrafty: Platform.select({
     ios: 'com.ICrafty.royoVendor',
     android: 'com.ICrafty.royoVendor',
+  }),
+  globalB2B: Platform.select({
+    ios: 'com.globalB2B.vendor',
+    android: 'com.globalB2B.vendor',
   }),
 };
 

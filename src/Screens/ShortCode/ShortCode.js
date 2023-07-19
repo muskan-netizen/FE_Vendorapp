@@ -212,6 +212,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.globalB2B:
+          updateState({
+            shortCode: shortCodes.globalB2B,
+            isShortcodePrefilled: true,
+          });
+          break;
 
       }
     })();

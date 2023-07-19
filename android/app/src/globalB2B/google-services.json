@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "109967033174",
+    "project_id": "global-b2b-vendor",
+    "storage_bucket": "global-b2b-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109967033174:android:3c157e0b9b15da87360cf7",
+        "android_client_info": {
+          "package_name": "com.globalB2B.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "109967033174-8andqb73qheqon3b9600e247m8d25081.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.globalB2B.vendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "109967033174-h3f1g8vftrhesps8o35bdibv9814vfua.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.globalB2B.vendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "109967033174-rk52h7vg30p18m9aulgi7cbip0kbn652.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.globalB2B.vendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "109967033174-d43jmd5blv6c7q64b0d89ckklvhcttqr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf-ywApaY7GbsXMCPkA2P45DtAqjk0kD0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "109967033174-d43jmd5blv6c7q64b0d89ckklvhcttqr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "109967033174-urco0dd0uiom3b6j6ali6385vl16vucd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.globalB2B.vendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

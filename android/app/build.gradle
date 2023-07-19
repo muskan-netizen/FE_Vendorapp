@@ -477,14 +477,24 @@ android {
         //     resValue "string", "app_name", "Mamara Vendor"
         //     resValue "string", "host_name", ""
         //  }
-         iCrafty{
+        //  iCrafty{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.ICrafty.royoVendor'
+        //     resValue "string", "app_name", "iCrafty Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+         globalB2B{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.ICrafty.royoVendor'
-            resValue "string", "app_name", "iCrafty Vendor"
+            applicationId 'com.globalB2B.vendor'
+            resValue "string", "app_name", "Global B2B Vendor"
             resValue "string", "host_name", ""
          }
     }

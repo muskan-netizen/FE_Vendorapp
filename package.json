@@ -53,6 +53,8 @@
     "mamaraRelease": "cd android && ./gradlew assemblemamaraRelease",
     "iCrafty": "react-native run-android --variant=iCraftyDebug --appIdSuffix=vendor",
     "iCraftyRelease": "cd android && ./gradlew assembleiCraftyRelease",
+    "globalB2B": "react-native run-android --variant=globalB2BDebug --appIdSuffix=vendor",
+    "globalB2BRelease": "cd android && ./gradlew assembleglobalB2BRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
