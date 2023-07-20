@@ -139,6 +139,17 @@ const App = () => {
     notificationListener();
   };
 
+  const getUserLogin = async () => {
+    const userData = await getUserData();
+    console.log(userData, " inAsynccc")
+    actions.saveUserData(userData)
+  }
+
+  useEffect(() => {
+    getUserLogin()
+  }, [])
+
+
   useEffect(() => {
     (async () => {
       const userData = await getUserData();
@@ -158,11 +169,10 @@ const App = () => {
             });
           }
         }
-
-        dispatch({
-          type: types.LOGIN,
-          payload: userData,
-        });
+        // dispatch({
+        //   type: types.LOGIN,
+        //   payload: userData,
+        // });
       }
       const getAppData = await getItem('appData');
       if (!!getAppData) {
