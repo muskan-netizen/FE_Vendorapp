@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "716552523058",
+    "project_id": "set-in-fashion-vendor",
+    "storage_bucket": "set-in-fashion-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:716552523058:android:55882c8c8eec297e259b2b",
+        "android_client_info": {
+          "package_name": "com.setInFashion.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "716552523058-54ks5tts79di7jqlclrmga6dr68ac0ss.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.setInFashion.royovendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "716552523058-896f2rfjo0jtt8djun7532jt1e2n3jj2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.setInFashion.royovendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "716552523058-jue5r1beu0oi7uj2oulu6vq5gk0iduqd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.setInFashion.royovendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "716552523058-qmigcja7h1bnr0kvum0gsm18ib3as1vf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXZovmCp6OfAsdhQsMgV5_58z_-57f5e4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "716552523058-qmigcja7h1bnr0kvum0gsm18ib3as1vf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "716552523058-vlrq39n1ou20fq6tvlodp9lsrkr6qe74.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.setInFashion.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

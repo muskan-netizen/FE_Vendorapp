@@ -218,6 +218,18 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.pdMarketplace:
+          updateState({
+            shortCode: shortCodes.pdMarketplace,
+            isShortcodePrefilled: true,
+          });
+          break;
+          case appIds.setInFashion:
+            updateState({
+              shortCode: shortCodes.setInFashion,
+              isShortcodePrefilled: true,
+            });
+            break;
 
       }
     })();

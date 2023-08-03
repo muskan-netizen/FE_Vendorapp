@@ -497,6 +497,26 @@ android {
             resValue "string", "app_name", "Global B2B Vendor"
             resValue "string", "host_name", ""
          }
+         pdMarketplace{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.pdMarketplace.vendor'
+            resValue "string", "app_name", "PD Marketplace Vendor"
+            resValue "string", "host_name", ""
+         }
+          setInFashion{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.setInFashion.royovendor'
+            resValue "string", "app_name", "SetInFashion Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 

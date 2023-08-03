@@ -27,7 +27,9 @@ const shortCodes = {
   sabroson:'af268c',
   mamara:'13ac2c',
   iCrafty:'6076d6',
-  globalB2B:'da43de'
+  globalB2B:'da43de',
+  pdMarketplace:'85fbdb',
+  setInFashion:'898726'
 };
 
 const appIds = {
@@ -134,6 +136,14 @@ const appIds = {
   globalB2B: Platform.select({
     ios: 'com.globalB2B.vendor',
     android: 'com.globalB2B.vendor',
+  }),
+  pdMarketplace: Platform.select({
+    ios: 'com.pdMarketplace.vendor',
+    android: 'com.pdMarketplace.vendor',
+  }),
+  setInFashion: Platform.select({
+    ios: 'com.setInFashion.royovendor',
+    android: 'com.setInFashion.royovendor',
   }),
 };
 
