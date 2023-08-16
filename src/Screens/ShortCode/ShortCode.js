@@ -230,6 +230,12 @@ export default function ShortCode({ route, navigation }) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.taste5000:
+            updateState({
+              shortCode: shortCodes.taste5000,
+              isShortcodePrefilled: true,
+            });
+            break;
 
       }
     })();

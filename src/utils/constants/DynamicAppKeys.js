@@ -29,7 +29,8 @@ const shortCodes = {
   iCrafty:'6076d6',
   globalB2B:'da43de',
   pdMarketplace:'85fbdb',
-  setInFashion:'898726'
+  setInFashion:'898726',
+  taste5000:'766cf8'
 };
 
 const appIds = {
@@ -144,6 +145,10 @@ const appIds = {
   setInFashion: Platform.select({
     ios: 'com.setInFashion.royovendor',
     android: 'com.setInFashion.royovendor',
+  }),
+  taste5000: Platform.select({
+    ios: 'com.taste5000.royovendor',
+    android: 'com.taste5000.royovendor',
   }),
 };
 

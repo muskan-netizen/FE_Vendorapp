@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>161680665339-h3ce3j99m9sgb95b86bs0455v8s9ajg7.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.161680665339-h3ce3j99m9sgb95b86bs0455v8s9ajg7</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>161680665339-2dcen1bmvqad7g0i0sm7nvmrtfq87olb.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyA5O2YppT5-7IGj15BcvAnHIDtp-4EFyyA</string>
+	<key>GCM_SENDER_ID</key>
+	<string>161680665339</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.taste5000.royovendor</string>
+	<key>PROJECT_ID</key>
+	<string>taste5000-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>taste5000-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:161680665339:ios:4b4f38d16cb1e3ff2e9e5e</string>
+</dict>
+</plist>

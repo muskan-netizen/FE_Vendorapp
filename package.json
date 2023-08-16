@@ -59,6 +59,8 @@
     "pdMarketplaceRelease": "cd android && ./gradlew assemblepdMarketplaceRelease",
     "setInFashion": "react-native run-android --variant=setInFashionDebug --appIdSuffix=vendor",
     "setInFashionRelease": "cd android && ./gradlew assemblesetInFashionRelease",
+    "taste5000": "react-native run-android --variant=taste5000Debug --appIdSuffix=vendor",
+    "taste5000Release": "cd android && ./gradlew assembletaste5000Release",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

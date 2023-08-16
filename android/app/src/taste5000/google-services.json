@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "161680665339",
+    "project_id": "taste5000-vendor",
+    "storage_bucket": "taste5000-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:161680665339:android:6a52a6d3a9a9c39b2e9e5e",
+        "android_client_info": {
+          "package_name": "com.taste5000.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "161680665339-2dcen1bmvqad7g0i0sm7nvmrtfq87olb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.taste5000.royovendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "161680665339-4djvi4gni54snp6bpl6rih5q9o2u5gts.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.taste5000.royovendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "161680665339-l6lrflj4kc7m5u4lkspas0vrt0115hl0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.taste5000.royovendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "161680665339-rben0n2ias5gvkat28muqt9p89h3p6fm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB12_XIDse-hN-w_HOOBS3FUr_s0ejAKj0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "161680665339-rben0n2ias5gvkat28muqt9p89h3p6fm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "161680665339-h3ce3j99m9sgb95b86bs0455v8s9ajg7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.taste5000.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

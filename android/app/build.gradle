@@ -517,6 +517,16 @@ android {
             resValue "string", "app_name", "SetInFashion Vendor"
             resValue "string", "host_name", ""
          }
+           taste5000{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.taste5000.royovendor'
+            resValue "string", "app_name", "Taste5000 Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 
