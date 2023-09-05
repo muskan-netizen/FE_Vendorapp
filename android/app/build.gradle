@@ -527,6 +527,16 @@ android {
             resValue "string", "app_name", "Taste5000 Vendor"
             resValue "string", "host_name", ""
          }
+          look{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.look.royovendor'
+            resValue "string", "app_name", "Look Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 

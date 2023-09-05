@@ -30,7 +30,8 @@ const shortCodes = {
   globalB2B:'da43de',
   pdMarketplace:'85fbdb',
   setInFashion:'898726',
-  taste5000:'766cf8'
+  taste5000:'766cf8',
+  look:'c2074f'
 };
 
 const appIds = {
@@ -149,6 +150,10 @@ const appIds = {
   taste5000: Platform.select({
     ios: 'com.taste5000.royovendor',
     android: 'com.taste5000.royovendor',
+  }),
+  look: Platform.select({
+    ios: 'com.look.royovendor',
+    android: 'com.look.royovendor',
   }),
 };
 
