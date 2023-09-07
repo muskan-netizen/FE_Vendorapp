@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "1009359036513",
+    "project_id": "zahub-vendor",
+    "storage_bucket": "zahub-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009359036513:android:cf4ba2a140c4a255438a20",
+        "android_client_info": {
+          "package_name": "com.zahub.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1009359036513-8i6je5pv07k7mrhocifa4ffp6rbe2oju.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zahub.royovendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "1009359036513-bc83bd3fpjod51kps64n2icic9abl848.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zahub.royovendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "1009359036513-bs3isvr34ng1pg4iqfdhocmsqe9b55vq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zahub.royovendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "1009359036513-jngl2vm82n134n64m1ucnti7h4bv0q9r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANNXt9_rANS8haBFAi8a5EB4DEK4xAGC4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1009359036513-jngl2vm82n134n64m1ucnti7h4bv0q9r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1009359036513-kcaib15dk4682c784jal0u4vmk93k2nn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.zahub.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

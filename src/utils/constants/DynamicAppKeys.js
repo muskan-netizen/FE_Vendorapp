@@ -31,7 +31,9 @@ const shortCodes = {
   pdMarketplace:'85fbdb',
   setInFashion:'898726',
   taste5000:'766cf8',
-  look:'c2074f'
+  look:'c2074f',
+  afroikan:'08ada1',
+  zahub:'08ada1'
 };
 
 const appIds = {
@@ -154,6 +156,14 @@ const appIds = {
   look: Platform.select({
     ios: 'com.look.royovendor',
     android: 'com.look.royovendor',
+  }),
+  afroikan: Platform.select({
+    ios: 'com.afroikan.royovendor',
+    android: 'com.afroikan.royovendor',
+  }),
+  zahub: Platform.select({
+    ios: 'com.zahub.royovendor',
+    android: 'com.zahub.royovendor',
   }),
 };
 

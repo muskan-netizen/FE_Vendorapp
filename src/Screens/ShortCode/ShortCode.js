@@ -242,6 +242,18 @@ export default function ShortCode({ route, navigation }) {
                 isShortcodePrefilled: true,
               });
               break;
+              case appIds.afroikan:
+              updateState({
+                shortCode: shortCodes.afroikan,
+                isShortcodePrefilled: true,
+              });
+              break;
+              case appIds.zahub:
+              updateState({
+                shortCode: shortCodes.zahub,
+                isShortcodePrefilled: true,
+              });
+              break;
 
       }
     })();

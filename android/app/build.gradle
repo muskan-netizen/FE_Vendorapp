@@ -537,6 +537,26 @@ android {
             resValue "string", "app_name", "Look Vendor"
             resValue "string", "host_name", ""
          }
+         afroikan{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.afroikan.royovendor'
+            resValue "string", "app_name", "Afroikan Vendor"
+            resValue "string", "host_name", ""
+         }
+          zahub{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.zahub.royovendor'
+            resValue "string", "app_name", "Zahub Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 
