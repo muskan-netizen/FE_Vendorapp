@@ -106,8 +106,8 @@ const appIds = {
     android: 'com.app.eihiopharama.vendor',
   }),
   metroEats: Platform.select({
-    ios: 'com.metroEats.royovendor',
-    android: 'com.metroEats.royovendor',
+    ios: 'com.metroEats.vendor',
+    android: 'com.metroEats.vendor',
   }),
   amba: Platform.select({
     ios: 'com.amba.royovendor',
