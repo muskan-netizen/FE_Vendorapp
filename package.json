@@ -67,6 +67,8 @@
     "afroikanRelease": "cd android && ./gradlew assembleafroikanRelease",
     "zahub": "react-native run-android --variant=zahubDebug --appIdSuffix=vendor",
     "zahubRelease": "cd android && ./gradlew assemblezahubRelease",
+    "wassi": "react-native run-android --variant=wassiDebug --appIdSuffix=vendor",
+    "wassiRelease": "cd android && ./gradlew assemblewassiRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

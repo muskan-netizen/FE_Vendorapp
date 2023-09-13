@@ -33,7 +33,8 @@ const shortCodes = {
   taste5000:'766cf8',
   look:'c2074f',
   afroikan:'08ada1',
-  zahub:'08ada1'
+  zahub:'08ada1',
+  wassi:'c7afc2'
 };
 
 const appIds = {
@@ -110,8 +111,8 @@ const appIds = {
     android: 'com.metroEats.vendor',
   }),
   amba: Platform.select({
-    ios: 'com.amba.royovendor',
-    android: 'com.amba.royovendor',
+    ios: 'com.amba.vendor',
+    android: 'com.amba.vendor',
   }),
   doortaq: Platform.select({
     ios: 'com.doortaq.royovendor',
@@ -164,6 +165,10 @@ const appIds = {
   zahub: Platform.select({
     ios: 'com.zahub.royovendor',
     android: 'com.zahub.royovendor',
+  }),
+  wassi: Platform.select({
+    ios: 'com.wassi.royovendor',
+    android: 'com.wassi.royovendor',
   }),
 };
 

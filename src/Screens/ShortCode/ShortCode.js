@@ -254,7 +254,12 @@ export default function ShortCode({ route, navigation }) {
                 isShortcodePrefilled: true,
               });
               break;
-
+              case appIds.wassi:
+              updateState({
+                shortCode: shortCodes.wassi,
+                isShortcodePrefilled: true,
+              });
+              break;
       }
     })();
   }, []);
