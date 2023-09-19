@@ -14,11 +14,13 @@ import {
 import { getImageUrl } from '../utils/helperFunctions';
 import ButtonWithLoader from './ButtonWithLoader';
 import RoundImg from './RoundImg';
-
+import { getBundleId } from 'react-native-device-info';
+import { appIds } from '../utils/constants/DynamicAppKeys';
 const OrderCard = (props) => {
   const { appData, currencies, languages } = useSelector(
     (state) => state?.initBoot,
   );
+ console.log( getBundleId()==appIds.zahub,"&*&*&*&*&")
   const {
     item = {},
     onPress = () => { },
@@ -73,6 +75,13 @@ const OrderCard = (props) => {
             {item?.date_time}
           </Text>
         </View>
+      {getBundleId()==appIds.zahub&&(
+       item?.scheduled_date_time==null?<></>:
+        <View style={{alignContent:"center",justifyContent:'space-between',flexDirection:"row"}}>
+          <Text style={styles.font13Regular}>{strings.SCHEDULED_FOR}</Text>
+          <Text style={styles.date}>{item?.scheduled_date_time}</Text>
+        </View>
+      )}
         <View
           style={[
             styles.rowSapce,

@@ -33,7 +33,7 @@ const shortCodes = {
   taste5000:'766cf8',
   look:'c2074f',
   afroikan:'08ada1',
-  zahub:'08ada1',
+  zahub:'6663f7',
   wassi:'c7afc2'
 };
 

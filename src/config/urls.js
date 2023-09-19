@@ -1,6 +1,6 @@
 //  export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
 // export const API_BASE_URL = 'https://demo.qdelo.com/api/v1'; 
-export const API_BASE_URL = 'https://ambadash.com/api/v1';
+export const API_BASE_URL = 'https://api.rostaging.com/api/v1';
 //  export const API_BASE_URL = 'https://ethiopharma.rostaging.com/api/v1';
 
  
