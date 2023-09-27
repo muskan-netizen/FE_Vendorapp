@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "622017448469",
+    "project_id": "metropolis-vendor",
+    "storage_bucket": "metropolis-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622017448469:android:75c7b787835812f53f1c1c",
+        "android_client_info": {
+          "package_name": "com.metropolis.royovendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwvPOvq4QogT3r9e3SoiyuXj3KTipUGug"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

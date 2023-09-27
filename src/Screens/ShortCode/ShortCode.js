@@ -260,6 +260,12 @@ export default function ShortCode({ route, navigation }) {
                 isShortcodePrefilled: true,
               });
               break;
+              case appIds.metropolis:
+                updateState({
+                  shortCode: shortCodes.metropolis,
+                  isShortcodePrefilled: true,
+                });
+                break;
       }
     })();
   }, []);
@@ -294,13 +300,13 @@ export default function ShortCode({ route, navigation }) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        //code: 'dda7d5',
+        //code: '62b45a',
         code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        //code: 'dda7d5',
+        //code: '62b45a',
         code: shortCode,
       };
     }

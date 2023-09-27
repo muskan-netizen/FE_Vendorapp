@@ -34,7 +34,8 @@ const shortCodes = {
   look:'c2074f',
   afroikan:'08ada1',
   zahub:'6663f7',
-  wassi:'c7afc2'
+  wassi:'c7afc2',
+  metropolis:'62b45a'
 };
 
 const appIds = {
@@ -169,6 +170,10 @@ const appIds = {
   wassi: Platform.select({
     ios: 'com.wassi.royovendor',
     android: 'com.wassi.royovendor',
+  }),
+  metropolis: Platform.select({
+    ios: 'com.metropolis.royovendor',
+    android: 'com.metropolis.royovendor',
   }),
 };
 

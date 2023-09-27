@@ -69,6 +69,8 @@
     "zahubRelease": "cd android && ./gradlew assemblezahubRelease",
     "wassi": "react-native run-android --variant=wassiDebug --appIdSuffix=vendor",
     "wassiRelease": "cd android && ./gradlew assemblewassiRelease",
+    "metropolis": "react-native run-android --variant=metropolisDebug --appIdSuffix=vendor",
+    "metropolisRelease": "cd android && ./gradlew assemblemetropolisRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
