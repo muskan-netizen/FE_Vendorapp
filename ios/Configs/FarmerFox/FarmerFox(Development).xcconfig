@@ -1,0 +1,13 @@
+#include "Pods/Target Support Files/Pods-available_pods-FarmerFox/Pods-available_pods-FarmerFox.debug.xcconfig"
+
+PROJECT_APPLE_ID = 6471490592
+PROJECT_BUNDLE_ID = com.farmerFox.royovendor
+PROJECT_APP_VERSION = 1.0
+PROJECT_BUILD_NUMBER = 1
+PROJECT_APP_NAME = FarmerFox Vendor
+//PROJECT_GOOGLE_CLIENT_ID = 735720765663-cu0p3dpo9q943k7qoh4e43p1g16u0rg7.apps.googleusercontent.com
+//PROJECT_GOOGLE_REVERSE_CLIENT_ID = com.googleusercontent.apps.735720765663-cu0p3dpo9q943k7qoh4e43p1g16u0rg7
+PROJECT_FACEBOOK_ID = 330961768556975
+PROJECT_TWITTER_ID = twitterkit-R66DHARfuoYAPowApUxNxwbPi
+PROJECT_PLIST = FarmerFoxInfo
+PROJECT_GOOGLE_PLACE_KEY = AIzaSyB85kLYYOmuAhBUPd7odVmL6gnQsSGWU-4

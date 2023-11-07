@@ -182,90 +182,96 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.voltaic:
+        case appIds.voltaic:
           updateState({
             shortCode: shortCodes.voltaic,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.easyDrinks:
+        case appIds.easyDrinks:
           updateState({
             shortCode: shortCodes.easyDrinks,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.sabroson:
+        case appIds.sabroson:
           updateState({
             shortCode: shortCodes.sabroson,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.mamara:
+        case appIds.mamara:
           updateState({
             shortCode: shortCodes.mamara,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.iCrafty:
+        case appIds.iCrafty:
           updateState({
             shortCode: shortCodes.iCrafty,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.globalB2B:
+        case appIds.globalB2B:
           updateState({
             shortCode: shortCodes.globalB2B,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.pdMarketplace:
+        case appIds.pdMarketplace:
           updateState({
             shortCode: shortCodes.pdMarketplace,
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.setInFashion:
-            updateState({
-              shortCode: shortCodes.setInFashion,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.taste5000:
-            updateState({
-              shortCode: shortCodes.taste5000,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.look:
-              updateState({
-                shortCode: shortCodes.look,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.afroikan:
-              updateState({
-                shortCode: shortCodes.afroikan,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.zahub:
-              updateState({
-                shortCode: shortCodes.zahub,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.wassi:
-              updateState({
-                shortCode: shortCodes.wassi,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.metropolis:
-                updateState({
-                  shortCode: shortCodes.metropolis,
-                  isShortcodePrefilled: true,
-                });
-                break;
+        case appIds.setInFashion:
+          updateState({
+            shortCode: shortCodes.setInFashion,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.taste5000:
+          updateState({
+            shortCode: shortCodes.taste5000,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.look:
+          updateState({
+            shortCode: shortCodes.look,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.afroikan:
+          updateState({
+            shortCode: shortCodes.afroikan,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.zahub:
+          updateState({
+            shortCode: shortCodes.zahub,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.wassi:
+          updateState({
+            shortCode: shortCodes.wassi,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.metropolis:
+          updateState({
+            shortCode: shortCodes.metropolis,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.farmerFox:
+          updateState({
+            shortCode: shortCodes.farmerFox,
+            isShortcodePrefilled: true,
+          });
+          break;
       }
     })();
   }, []);

@@ -35,7 +35,8 @@ const shortCodes = {
   afroikan:'08ada1',
   zahub:'6663f7',
   wassi:'c7afc2',
-  metropolis:'62b45a'
+  metropolis:'62b45a',
+  farmerFox:'98db0e',
 };
 
 const appIds = {
@@ -174,6 +175,10 @@ const appIds = {
   metropolis: Platform.select({
     ios: 'com.metropolis.royovendor',
     android: 'com.metropolis.royovendor',
+  }),
+  farmerFox: Platform.select({
+    ios: 'com.farmerFox.royovendor',
+    android: 'com.farmerFox.royovendor',
   }),
 };
 

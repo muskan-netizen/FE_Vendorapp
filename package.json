@@ -71,6 +71,8 @@
     "wassiRelease": "cd android && ./gradlew assemblewassiRelease",
     "metropolis": "react-native run-android --variant=metropolisDebug --appIdSuffix=vendor",
     "metropolisRelease": "cd android && ./gradlew assemblemetropolisRelease",
+    "farmerFox": "react-native run-android --variant=farmerFoxDebug --appIdSuffix=vendor",
+    "farmerFoxRelease": "cd android && ./gradlew assemblefarmerFoxRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
