@@ -407,16 +407,16 @@ android {
         //     resValue "string", "app_name", "Ethiopharma Vendor"
         //     resValue "string", "host_name", ""
         //  }
-    //       metroEats{
-    //         dimension "appType"
-    //         versionCode 1
-    //         versionName "1.0"
-    //         minSdkVersion rootProject.ext.minSdkVersion
-    //         targetSdkVersion rootProject.ext.targetSdkVersion         
-    //         applicationId 'com.metroEats.royovendor'
-    //         resValue "string", "app_name", "MetroEats Vendor"
-    //         resValue "string", "host_name", ""
-    //      }
+          metroEats{
+            dimension "appType"
+            versionCode 2
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.metroEats.vendor'
+            resValue "string", "app_name", "Metro Eats Vendor"
+            resValue "string", "host_name", ""
+         }
         //  amba{
         //     dimension "appType"
         //     versionCode 1
