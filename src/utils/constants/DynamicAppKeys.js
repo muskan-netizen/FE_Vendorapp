@@ -37,6 +37,7 @@ const shortCodes = {
   wassi:'c7afc2',
   metropolis:'62b45a',
   farmerFox:'98db0e',
+  domisQuick:'2276a7',
 };
 
 const appIds = {
@@ -179,6 +180,10 @@ const appIds = {
   farmerFox: Platform.select({
     ios: 'com.farmerFox.royovendor',
     android: 'com.farmerFox.royovendor',
+  }),
+  domisQuick: Platform.select({
+    ios: 'com.domisQuick.royovendor',
+    android: 'com.domisQuick.royovendor',
   }),
 };
 

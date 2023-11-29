@@ -587,6 +587,16 @@ android {
             resValue "string", "app_name", "FarmerFox Vendor"
             resValue "string", "host_name", ""
          }
+             domisQuick{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.domisQuick.royovendor'
+            resValue "string", "app_name", "Domis Quick Vendor"
+            resValue "string", "host_name", ""
+         }
     }
 }
 

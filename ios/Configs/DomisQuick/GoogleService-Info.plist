@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>1093046787879-vr4dh93uuug5nomugpstmcvdnaq9jipg.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.1093046787879-vr4dh93uuug5nomugpstmcvdnaq9jipg</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>1093046787879-4at0ggpd9dlfmagsgce0e4s4a28s7qd2.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyC5t6Vrz6afpyK_EWo8oE42UsgVdU494dQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>1093046787879</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.domisQuick.royovendor</string>
+	<key>PROJECT_ID</key>
+	<string>domis-quick-822dc</string>
+	<key>STORAGE_BUCKET</key>
+	<string>domis-quick-822dc.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:1093046787879:ios:3db90ac57db7781631d302</string>
+</dict>
+</plist>

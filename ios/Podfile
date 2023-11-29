@@ -167,10 +167,13 @@ end
 #Metropolis Target
 target 'Metropolis' do
 end
-
 #FarmerFox Target
 target 'FarmerFox' do
 end
+#DomisQuick Target
+target 'DomisQuick' do
+end
+
 
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|

@@ -73,6 +73,10 @@
     "metropolisRelease": "cd android && ./gradlew assemblemetropolisRelease",
     "farmerFox": "react-native run-android --variant=farmerFoxDebug --appIdSuffix=vendor",
     "farmerFoxRelease": "cd android && ./gradlew assemblefarmerFoxRelease",
+    
+    "domisQuick": "react-native run-android --variant=domisQuickDebug --appIdSuffix=vendor",
+    "domisQuickRelease": "cd android && ./gradlew assembledomisQuickRelease",
+    
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
