@@ -172,7 +172,7 @@ target 'FarmerFox' do
 end
 #DomisQuick Target
 target 'DomisQuick' do
-end
+end 
 
 #HattaFoodHub Target
 target 'HattaFoodHub' do

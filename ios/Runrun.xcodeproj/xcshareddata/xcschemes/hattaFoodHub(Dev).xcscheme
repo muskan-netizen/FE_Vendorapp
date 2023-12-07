@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+               BlueprintIdentifier = "3A72A5AF2B21D2DA003288FC"
                BuildableName = "HattaFoodHub.app"
                BlueprintName = "HattaFoodHub"
                ReferencedContainer = "container:Runrun.xcodeproj">
@@ -44,7 +44,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+            BlueprintIdentifier = "3A72A5AF2B21D2DA003288FC"
             BuildableName = "HattaFoodHub.app"
             BlueprintName = "HattaFoodHub"
             ReferencedContainer = "container:Runrun.xcodeproj">
@@ -61,7 +61,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+            BlueprintIdentifier = "3A72A5AF2B21D2DA003288FC"
             BuildableName = "HattaFoodHub.app"
             BlueprintName = "HattaFoodHub"
             ReferencedContainer = "container:Runrun.xcodeproj">
