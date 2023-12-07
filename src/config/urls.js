@@ -14,7 +14,9 @@
  //export const API_BASE_URL = 'https://tkaff-order.netsolutionindia.com/api/v1';
 //  export const API_BASE_URL = 'https://voltaic.royoorders.com/api/v1';
 // export const API_BASE_URL = 'https://order.bitetrucks.com/api/v1';
-export const API_BASE_URL = 'https://domisquick.com/api/v1';
+// export const API_BASE_URL = 'https://domisquick.com/api/v1';
+
+ export const API_BASE_URL = 'https://hattafoodhub.com/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');

@@ -77,6 +77,9 @@
     "domisQuick": "react-native run-android --variant=domisQuickDebug --appIdSuffix=vendor",
     "domisQuickRelease": "cd android && ./gradlew assembledomisQuickRelease",
     
+    "hattaFoodHub": "react-native run-android --variant=hattaFoodHubDebug --appIdSuffix=vendor",
+    "hattaFoodHubRelease": "cd android && ./gradlew assemblehattaFoodHubRelease",
+    
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

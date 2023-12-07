@@ -278,6 +278,12 @@ export default function ShortCode({ route, navigation }) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.hattaFoodHub:
+              updateState({
+                shortCode: shortCodes.hattaFoodHub,
+                isShortcodePrefilled: true,
+              });
+              break;
       }
     })();
   }, []);
@@ -312,13 +318,13 @@ export default function ShortCode({ route, navigation }) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        code: '2276a7',
+        code: 'be22d8',
         // code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        code: '2276a7',
+        code: 'be22d8',
         // code: shortCode,
       };
     }
