@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1420"
-   version = "1.3">
+   LastUpgradeVersion = "1500"
+   version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES">
@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+               BlueprintIdentifier = "A20C25D62B21F30200937B62"
                BuildableName = "HattaFoodHub.app"
                BlueprintName = "HattaFoodHub"
                ReferencedContainer = "container:Runrun.xcodeproj">
@@ -26,9 +26,8 @@
       buildConfiguration = "Release"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
-      <Testables>
-      </Testables>
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      shouldAutocreateTestPlan = "YES">
    </TestAction>
    <LaunchAction
       buildConfiguration = "Release"
@@ -44,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+            BlueprintIdentifier = "A20C25D62B21F30200937B62"
             BuildableName = "HattaFoodHub.app"
             BlueprintName = "HattaFoodHub"
             ReferencedContainer = "container:Runrun.xcodeproj">
@@ -61,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3AEC494E2B1F6CDC00BE0CFB"
+            BlueprintIdentifier = "A20C25D62B21F30200937B62"
             BuildableName = "HattaFoodHub.app"
             BlueprintName = "HattaFoodHub"
             ReferencedContainer = "container:Runrun.xcodeproj">

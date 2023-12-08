@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "14612422569",
+    "project_id": "kaizing-vendor",
+    "storage_bucket": "kaizing-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:14612422569:android:361c34e7757f0e13eb2eb8",
+        "android_client_info": {
+          "package_name": "com.kaizing.royovendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfyU2ZOyYmvMHbFo7qmnb2p-4LjwikPLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -38,6 +38,10 @@ const shortCodes = {
   metropolis:'62b45a',
   farmerFox:'98db0e',
   domisQuick:'2276a7',
+<<<<<<< Updated upstream
+=======
+  kaizing:'470ffc',
+>>>>>>> Stashed changes
   hattaFoodHub:'be22d8'
 };
 
@@ -185,6 +189,10 @@ const appIds = {
   domisQuick: Platform.select({
     ios: 'com.domisQuick.royovendor',
     android: 'com.domisQuick.royovendor',
+  }),
+  kaizing: Platform.select({
+    ios: 'com.kaizing.royovendor',
+    android: 'com.kaizing.royovendor',
   }),
   hattaFoodHub: Platform.select({
     ios: 'com.hattaFoodHub.vendor',
