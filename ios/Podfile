@@ -167,6 +167,22 @@ end
 #Metropolis Target
 target 'Metropolis' do
 end
+#FarmerFox Target
+target 'FarmerFox' do
+end
+#DomisQuick Target
+target 'DomisQuick' do
+end 
+
+#HattaFoodHub Target
+target 'HattaFoodHub' do
+end
+#Kaizing Target
+target 'Kaizing' do
+end
+
+
+
 
 #Emart Target
 target 'Emart' do

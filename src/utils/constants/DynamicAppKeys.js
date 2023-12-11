@@ -36,8 +36,11 @@ const shortCodes = {
   zahub:'6663f7',
   wassi:'c7afc2',
   metropolis:'62b45a',
-  emart:'6ca3a4'
-
+  emart:'6ca3a4',
+  farmerFox:'98db0e',
+  domisQuick:'2276a7',
+  kaizing:'470ffc',
+  hattaFoodHub:'be22d8'
 };
 
 const appIds = {
@@ -180,6 +183,22 @@ const appIds = {
   emart: Platform.select({
     ios: 'com.emart.royovendor',
     android: 'com.emart.royovendor',
+  }),
+  farmerFox: Platform.select({
+    ios: 'com.farmerFox.royovendor',
+    android: 'com.farmerFox.royovendor',
+  }),
+  domisQuick: Platform.select({
+    ios: 'com.domisQuick.royovendor',
+    android: 'com.domisQuick.royovendor',
+  }),
+  kaizing: Platform.select({
+    ios: 'com.kaizing.royovendor',
+    android: 'com.kaizing.royovendor',
+  }),
+  hattaFoodHub: Platform.select({
+    ios: 'com.hattaFoodHub.vendor',
+    android: 'com.hattaFoodHub.vendor',
   }),
 };
 

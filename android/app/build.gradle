@@ -407,16 +407,16 @@ android {
         //     resValue "string", "app_name", "Ethiopharma Vendor"
         //     resValue "string", "host_name", ""
         //  }
-    //       metroEats{
-    //         dimension "appType"
-    //         versionCode 1
-    //         versionName "1.0"
-    //         minSdkVersion rootProject.ext.minSdkVersion
-    //         targetSdkVersion rootProject.ext.targetSdkVersion         
-    //         applicationId 'com.metroEats.royovendor'
-    //         resValue "string", "app_name", "MetroEats Vendor"
-    //         resValue "string", "host_name", ""
-    //      }
+          metroEats{
+            dimension "appType"
+            versionCode 2
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.metroEats.vendor'
+            resValue "string", "app_name", "Metro Eats Vendor"
+            resValue "string", "host_name", ""
+         }
         //  amba{
         //     dimension "appType"
         //     versionCode 1
@@ -487,94 +487,134 @@ android {
         //     resValue "string", "app_name", "iCrafty Vendor"
         //     resValue "string", "host_name", ""
         //  }
-         globalB2B{
+        //  globalB2B{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.globalB2B.vendor'
+        //     resValue "string", "app_name", "Global B2B Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //  pdMarketplace{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.pdMarketplace.vendor'
+        //     resValue "string", "app_name", "PD Marketplace Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //   setInFashion{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.setInFashion.royovendor'
+        //     resValue "string", "app_name", "SetInFashion Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //    taste5000{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.taste5000.royovendor'
+        //     resValue "string", "app_name", "Taste5000 Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //   look{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.look.royovendor'
+        //     resValue "string", "app_name", "Look Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //  afroikan{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.afroikan.royovendor'
+        //     resValue "string", "app_name", "Afroikan Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //   zahub{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.zahub.royovendor'
+        //     resValue "string", "app_name", "Zahub Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //   wassi{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.wassi.royovendor'
+        //     resValue "string", "app_name", "Wassi Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        //   metropolis{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.metropolis.royovendor'
+        //     resValue "string", "app_name", "Metropolis Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+        // farmerFox{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.farmerFox.royovendor'
+        //     resValue "string", "app_name", "FarmerFox Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
+             domisQuick{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.globalB2B.vendor'
-            resValue "string", "app_name", "Global B2B Vendor"
+            applicationId 'com.domisQuick.royovendor'
+            resValue "string", "app_name", "Domis Quick Vendor"
             resValue "string", "host_name", ""
          }
-         pdMarketplace{
+          kaizing{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.pdMarketplace.vendor'
-            resValue "string", "app_name", "PD Marketplace Vendor"
+            applicationId 'com.kaizing.royovendor'
+            resValue "string", "app_name", "Kaizing Vendor"
             resValue "string", "host_name", ""
          }
-          setInFashion{
+         hattaFoodHub{
             dimension "appType"
             versionCode 1
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.setInFashion.royovendor'
-            resValue "string", "app_name", "SetInFashion Vendor"
-            resValue "string", "host_name", ""
-         }
-           taste5000{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.taste5000.royovendor'
-            resValue "string", "app_name", "Taste5000 Vendor"
-            resValue "string", "host_name", ""
-         }
-          look{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.look.royovendor'
-            resValue "string", "app_name", "Look Vendor"
-            resValue "string", "host_name", ""
-         }
-         afroikan{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.afroikan.royovendor'
-            resValue "string", "app_name", "Afroikan Vendor"
-            resValue "string", "host_name", ""
-         }
-          zahub{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.zahub.royovendor'
-            resValue "string", "app_name", "Zahub Vendor"
-            resValue "string", "host_name", ""
-         }
-          wassi{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.wassi.royovendor'
-            resValue "string", "app_name", "Wassi Vendor"
-            resValue "string", "host_name", ""
-         }
-          metropolis{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.metropolis.royovendor'
-            resValue "string", "app_name", "Metropolis Vendor"
+            applicationId 'com.hattaFoodHub.vendor'
+            resValue "string", "app_name", "HattaFoodHuB Vendor"
             resValue "string", "host_name", ""
          }
           emart{
