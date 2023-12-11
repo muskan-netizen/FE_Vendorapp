@@ -272,48 +272,48 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
-          case appIds.domisQuick:
-            updateState({
-              shortCode: shortCodes.domisQuick,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.hattaFoodHub:
-              updateState({
-                shortCode: shortCodes.hattaFoodHub,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.afroikan:
-              updateState({
-                shortCode: shortCodes.afroikan,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.zahub:
-              updateState({
-                shortCode: shortCodes.zahub,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.wassi:
-              updateState({
-                shortCode: shortCodes.wassi,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.metropolis:
-                updateState({
-                  shortCode: shortCodes.metropolis,
-                  isShortcodePrefilled: true,
-                });
-                break;
-                case appIds.emart:
-                  updateState({
-                    shortCode: shortCodes.emart,
-                    isShortcodePrefilled: true,
-                  });
-                  break;
+        case appIds.domisQuick:
+          updateState({
+            shortCode: shortCodes.domisQuick,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.hattaFoodHub:
+          updateState({
+            shortCode: shortCodes.hattaFoodHub,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.afroikan:
+          updateState({
+            shortCode: shortCodes.afroikan,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.zahub:
+          updateState({
+            shortCode: shortCodes.zahub,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.wassi:
+          updateState({
+            shortCode: shortCodes.wassi,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.metropolis:
+          updateState({
+            shortCode: shortCodes.metropolis,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.emart:
+          updateState({
+            shortCode: shortCodes.emart,
+            isShortcodePrefilled: true,
+          });
+          break;
       }
     })();
   }, []);
@@ -348,14 +348,14 @@ export default function ShortCode({ route, navigation }) {
 
     if (!!res?.primary_language?.id) {
       header = {
-        code: 'be22d8',
-        // code: shortCode,
+        // code: 'be22d8',
+        code: shortCode,
         language: res?.primary_language?.id,
       };
     } else {
       header = {
-        code: 'be22d8',
-        // code: shortCode,
+        // code: 'be22d8',
+        code: shortCode,
       };
     }
 

@@ -1,4 +1,4 @@
-//  export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
+ export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
 // export const API_BASE_URL = 'https://demo.qdelo.com/api/v1'; 
 // export const API_BASE_URL = 'https://grub.royoorders.com/api/v1';
 // export const API_BASE_URL = 'https://api.rostaging.com/api/v1';

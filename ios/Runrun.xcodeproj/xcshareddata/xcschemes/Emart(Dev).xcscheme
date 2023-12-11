@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "84BD3BF32B2740B200E93824"
+               BlueprintIdentifier = "840D77552B275216001FD73D"
                BuildableName = "Emart.app"
                BlueprintName = "Emart"
                ReferencedContainer = "container:Runrun.xcodeproj">
@@ -43,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "84BD3BF32B2740B200E93824"
+            BlueprintIdentifier = "840D77552B275216001FD73D"
             BuildableName = "Emart.app"
             BlueprintName = "Emart"
             ReferencedContainer = "container:Runrun.xcodeproj">
@@ -60,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "84BD3BF32B2740B200E93824"
+            BlueprintIdentifier = "840D77552B275216001FD73D"
             BuildableName = "Emart.app"
             BlueprintName = "Emart"
             ReferencedContainer = "container:Runrun.xcodeproj">
