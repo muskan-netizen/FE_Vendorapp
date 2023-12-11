@@ -266,6 +266,12 @@ export default function ShortCode({ route, navigation }) {
                   isShortcodePrefilled: true,
                 });
                 break;
+                case appIds.emart:
+                  updateState({
+                    shortCode: shortCodes.emart,
+                    isShortcodePrefilled: true,
+                  });
+                  break;
       }
     })();
   }, []);

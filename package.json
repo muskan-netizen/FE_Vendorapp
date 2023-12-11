@@ -71,6 +71,8 @@
     "wassiRelease": "cd android && ./gradlew assemblewassiRelease",
     "metropolis": "react-native run-android --variant=metropolisDebug --appIdSuffix=vendor",
     "metropolisRelease": "cd android && ./gradlew assemblemetropolisRelease",
+    "emart": "react-native run-android --variant=emartDebug --appIdSuffix=vendor",
+    "emartRelease": "cd android && ./gradlew assembleemartRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

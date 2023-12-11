@@ -347,16 +347,16 @@ android {
     //         resValue "string", "app_name", "LaundryLink Vendor"
     //         resValue "string", "host_name", ""
     //      }
-         biteTrucks{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.biteTrucks.royovendor'
-            resValue "string", "app_name", "BiteTrucks Vendor"
-            resValue "string", "host_name", ""
-         }
+        //  biteTrucks{
+        //     dimension "appType"
+        //     versionCode 1
+        //     versionName "1.0"
+        //     minSdkVersion rootProject.ext.minSdkVersion
+        //     targetSdkVersion rootProject.ext.targetSdkVersion         
+        //     applicationId 'com.biteTrucks.royovendor'
+        //     resValue "string", "app_name", "BiteTrucks Vendor"
+        //     resValue "string", "host_name", ""
+        //  }
     //      montra{
     //         dimension "appType"
     //         versionCode 1
@@ -575,6 +575,16 @@ android {
             targetSdkVersion rootProject.ext.targetSdkVersion         
             applicationId 'com.metropolis.royovendor'
             resValue "string", "app_name", "Metropolis Vendor"
+            resValue "string", "host_name", ""
+         }
+          emart{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.emart.royovendor'
+            resValue "string", "app_name", "Emart Vendor"
             resValue "string", "host_name", ""
          }
     }
