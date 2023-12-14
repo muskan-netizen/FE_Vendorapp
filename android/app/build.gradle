@@ -427,16 +427,16 @@ android {
         //     resValue "string", "app_name", "Amba Vendor"
         //     resValue "string", "host_name", ""
         //  }
-    //     doortaq{
-    //         dimension "appType"
-    //         versionCode 1
-    //         versionName "1.0"
-    //         minSdkVersion rootProject.ext.minSdkVersion
-    //         targetSdkVersion rootProject.ext.targetSdkVersion         
-    //         applicationId 'com.doortaq.royovendor'
-    //         resValue "string", "app_name", "Doortaq Vendor"
-    //         resValue "string", "host_name", ""
-    //      }
+        doortaq{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.doortaq.vendor'
+            resValue "string", "app_name", "DOORTAQ Partner"
+            resValue "string", "host_name", ""
+         }
     //      voltaic{
     //         dimension "appType"
     //         versionCode 1

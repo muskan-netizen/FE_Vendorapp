@@ -1,43 +1,26 @@
 {
   "project_info": {
-    "project_number": "98705102791",
-    "project_id": "doortaq-vendor",
-    "storage_bucket": "doortaq-vendor.appspot.com"
+    "project_number": "721859873000",
+    "project_id": "doortaq-partner",
+    "storage_bucket": "doortaq-partner.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:98705102791:android:806acd2c1d5e42e90b6be2",
+        "mobilesdk_app_id": "1:721859873000:android:9e5051f0bbdf9ce9c2215d",
         "android_client_info": {
-          "package_name": "com.doortaq.royovendor"
+          "package_name": "com.doortaq.vendor"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "98705102791-arpbtda0flcmg34ga5gpc70f36o6sc32.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCxOwEz6cBmgcwFd2xjd4nutqCIh7Ozotg"
+          "current_key": "AIzaSyCNDa4bQF2oZJXEfAFTVFCoIZ2gU5CN6uU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "98705102791-arpbtda0flcmg34ga5gpc70f36o6sc32.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "98705102791-cd2ta4ca8t87id9ps0ghk0ak280h9em8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.doortaq.royovendor"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

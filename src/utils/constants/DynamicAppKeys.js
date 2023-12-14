@@ -121,8 +121,8 @@ const appIds = {
     android: 'com.amba.vendor',
   }),
   doortaq: Platform.select({
-    ios: 'com.doortaq.royovendor',
-    android: 'com.doortaq.royovendor',
+    ios: 'com.doortaq.vendor',
+    android: 'com.doortaq.vendor',
   }),
   voltaic: Platform.select({
     ios: 'com.voltaic.vendor',
