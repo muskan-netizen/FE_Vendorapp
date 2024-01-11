@@ -2,22 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>723959423668-e5h36oak5dojfhvlpkfl1tkt4tun7klo.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.723959423668-e5h36oak5dojfhvlpkfl1tkt4tun7klo</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCCMmu5SqZbeg6a1Ddh7TL9VQwgPWOKP7A</string>
+	<string>AIzaSyANxSny9cHhc2Xa9Dj_anpfWvGPojUiu3Y</string>
 	<key>GCM_SENDER_ID</key>
-	<string>723959423668</string>
+	<string>414552509837</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.metroEats.royovendor</string>
+	<string>com.metroEats.vendor</string>
 	<key>PROJECT_ID</key>
-	<string>metroeats-vendor</string>
+	<string>metroeats-vendor-bc2b1</string>
 	<key>STORAGE_BUCKET</key>
-	<string>metroeats-vendor.appspot.com</string>
+	<string>metroeats-vendor-bc2b1.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:723959423668:ios:83d15ded306c02d5426de1</string>
+	<string>1:414552509837:ios:a39436635d7d5752c981c4</string>
 </dict>
 </plist>
