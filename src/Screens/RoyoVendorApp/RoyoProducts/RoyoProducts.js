@@ -410,8 +410,19 @@ const RoyoProducts = (props) => {
 
 
 
-  const renderCatogry = ({ item, index }) => (
-    <View
+  const renderCatogry = ({ item, index }) => {
+
+    // let imageUri = getImageUrl(item.cat_image.proxy_url, '2000/')
+    const imageUrl = !!item?.cat_image?.proxy_url
+    ? getImageUrl(
+      item?.cat_image?.image_fit,
+      item?.cat_image?.image_path,
+      '200/200',
+    )
+    : getImageUrl(item.image.image_fit, item.image.image_path, '200/200');
+    console.log(imageUrl,'jsabdfkjbdsfk');
+    
+   return <View
       key={index}
       style={{
         marginBottom: moderateScaleVertical(16),
@@ -424,7 +435,8 @@ const RoyoProducts = (props) => {
               ? moderateScale(10)
               : 0,
       }}>
-      {console.log(item)}
+      {/* {console.log(item ,'mshdbfjdhsfbjdh',`${item.cat_image.proxy_url}200/200${item.cat_image.image_path}` )} */}
+
       <TouchableOpacity
         // disabled
         onPress={() => selectedCategory(item)}
@@ -465,7 +477,7 @@ const RoyoProducts = (props) => {
         {item.name}
       </Text>
     </View>
-  );
+};
 
   const _reDirectToVendorList = () => {
     vendorPage.current = 1
