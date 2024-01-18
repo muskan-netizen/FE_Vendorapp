@@ -1,26 +1,36 @@
 {
   "project_info": {
-    "project_number": "1093046787879",
-    "project_id": "domis-quick-822dc",
-    "storage_bucket": "domis-quick-822dc.appspot.com"
+    "project_number": "913082800392",
+    "project_id": "domis-quick-vendor",
+    "storage_bucket": "domis-quick-vendor.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1093046787879:android:19c5e4a5562b3cfc31d302",
+        "mobilesdk_app_id": "1:913082800392:android:bffbe322f4f3e4bdf174bd",
         "android_client_info": {
-          "package_name": "com.domisQuick.royovendor"
+          "package_name": "com.domisQuick.vendor"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "913082800392-nn8v4skho3nt4m48g026f7bbeur94pnl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyAEwMD6xcuiAIH-OZ-6BWpQCmC58P3ugI8"
+          "current_key": "AIzaSyAXcNcuOnoqmI_objxL5slZI-m142USUMo"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "913082800392-nn8v4skho3nt4m48g026f7bbeur94pnl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
