@@ -81,6 +81,9 @@
     "kaizingRelease": "cd android && ./gradlew assemblekaizingRelease",
     "hattaFoodHub": "react-native run-android --variant=hattaFoodHubDebug --appIdSuffix=vendor",
     "hattaFoodHubRelease": "cd android && ./gradlew assemblehattaFoodHubRelease",
+    "numan": "react-native run-android --variant=numanDebug --appIdSuffix=vendor",
+    "numanRelease": "cd android && ./gradlew assemblenumanRelease",
+
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

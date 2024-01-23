@@ -302,15 +302,21 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
-        case appIds.metropolis:
-          updateState({
-            shortCode: shortCodes.metropolis,
-            isShortcodePrefilled: true,
-          });
-          break;
+        // case appIds.metropolis:
+        //   updateState({
+        //     shortCode: shortCodes.metropolis,
+        //     isShortcodePrefilled: true,
+        //   });
+        //   break;
         case appIds.emart:
           updateState({
             shortCode: shortCodes.emart,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.numan:
+          updateState({
+            shortCode: shortCodes.numan,
             isShortcodePrefilled: true,
           });
           break;

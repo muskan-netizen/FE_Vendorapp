@@ -40,7 +40,8 @@ const shortCodes = {
   farmerFox:'98db0e',
   domisQuick:'2276a7',
   kaizing:'470ffc',
-  hattaFoodHub:'be22d8'
+  hattaFoodHub:'be22d8',
+  numan:'08252d' 
 };
 
 const appIds = {
@@ -199,6 +200,10 @@ const appIds = {
   hattaFoodHub: Platform.select({
     ios: 'com.hattaFoodHub.vendor',
     android: 'com.hattaFoodHub.vendor',
+  }),
+  numan: Platform.select({
+    ios: 'com.numan.royovendor',
+    android: 'com.numan.royovendor',
   }),
 };
 

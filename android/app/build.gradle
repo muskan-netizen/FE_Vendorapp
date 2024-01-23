@@ -617,7 +617,7 @@ android {
             resValue "string", "app_name", "HattaFoodHuB Vendor"
             resValue "string", "host_name", ""
          }
-          emart{
+        emart{
             dimension "appType"
             versionCode 1
             versionName "1.0"
@@ -626,7 +626,17 @@ android {
             applicationId 'com.emart.royovendor'
             resValue "string", "app_name", "Emart Vendor"
             resValue "string", "host_name", ""
-         }
+        }
+        numan{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.numan.royovendor'
+            resValue "string", "app_name", "Numan Vendor"
+            resValue "string", "host_name", ""
+        }
     }
 }
 

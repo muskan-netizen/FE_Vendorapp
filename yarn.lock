@@ -8171,9 +8171,9 @@ react-native-code-input@^1.0.6:
     lodash "^4.17.4"
     prop-types "^15.5.10"
 
-react-native-code-push@^7.0.4:
+react-native-code-push@7.1.0:
   version "7.1.0"
-  resolved "https://registry.npmjs.org/react-native-code-push/-/react-native-code-push-7.1.0.tgz#9767518d684017993ff32875bfd349ce01298d35"
+  resolved "https://registry.yarnpkg.com/react-native-code-push/-/react-native-code-push-7.1.0.tgz#9767518d684017993ff32875bfd349ce01298d35"
   integrity sha512-ZBc4166cbdPUP0m/013IzVZBVwrHdyFAp/JJCYuVyL0G6ki3Yp8a9f7zGm6xTvMzanOT6cm051iYqqNznvGiCA==
   dependencies:
     code-push "^4.1.0"
@@ -8723,10 +8723,10 @@ react-native-scalable-image@^1.1.0:
   resolved "https://registry.npmjs.org/react-native-scalable-image/-/react-native-scalable-image-1.1.0.tgz#b8cb9db6f11d1bd2a1a7b35cced30eb01f215a99"
   integrity sha512-XwIALxv6vxUben3wVQ65GEldqRITxLZa1u5hKwuHn79Bt0sQ7rehWQc9UU6sLW5Gca4SQPEGNgqddQkF/cIGbw==
 
-react-native-screens@^3.19.0:
-  version "3.20.0"
-  resolved "https://registry.npmjs.org/react-native-screens/-/react-native-screens-3.20.0.tgz#4d154177395e5541387d9a05bc2e12e54d2fb5b1"
-  integrity sha512-joWUKWAVHxymP3mL9gYApFHAsbd9L6ZcmpoZa6Sl3W/82bvvNVMqcfP7MeNqVCg73qZ8yL4fW+J/syusHleUgg==
+react-native-screens@3.25.0:
+  version "3.25.0"
+  resolved "https://registry.yarnpkg.com/react-native-screens/-/react-native-screens-3.25.0.tgz#cf45e271ce733c9cf782fef8c9b3eb9e53faf01d"
+  integrity sha512-TSC2Ad0hh763I8QT6XxMsPXAagQ+RawDSdFtKRvIz9fCYr96AjRwwaqmYivbqlDywOgcRBkIVynkFtp0ThmlYw==
   dependencies:
     react-freeze "^1.0.0"
     warn-once "^0.1.0"
@@ -8801,9 +8801,9 @@ react-native-sticky-parallax-header@^0.4.1:
   dependencies:
     prop-types "^15.7.2"
 
-react-native-sunmi-v2-printer@^1.0.1:
+react-native-sunmi-v2-printer@1.0.1:
   version "1.0.1"
-  resolved "https://registry.npmjs.org/react-native-sunmi-v2-printer/-/react-native-sunmi-v2-printer-1.0.1.tgz#7de583abf3bfb565d7c27ca7b7724369266b9494"
+  resolved "https://registry.yarnpkg.com/react-native-sunmi-v2-printer/-/react-native-sunmi-v2-printer-1.0.1.tgz#7de583abf3bfb565d7c27ca7b7724369266b9494"
   integrity sha512-ebSprBl/+D5mv5XzPeEG033x6KKbhGHCyKmTHiW0SLt7vzs/xK+hw/kg3NYHa6aC9ZsFh4jyQqnrcVTo8HF1kg==
 
 react-native-svg@^12.1.1:
