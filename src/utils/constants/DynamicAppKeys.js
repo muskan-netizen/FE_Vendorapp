@@ -190,8 +190,8 @@ const appIds = {
     android: 'com.farmerFox.royovendor',
   }),
   domisQuick: Platform.select({
-    ios: 'com.domisQuick.royovendor',
-    android: 'com.domisQuick.royovendor',
+    ios: 'com.domisQuick.vendor',
+    android: 'com.domisQuick.vendor',
   }),
   kaizing: Platform.select({
     ios: 'com.kaizing.royovendor',

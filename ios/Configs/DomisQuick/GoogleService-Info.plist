@@ -3,23 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1093046787879-vr4dh93uuug5nomugpstmcvdnaq9jipg.apps.googleusercontent.com</string>
+	<string>913082800392-lo08c6hr946grs9qp24uqoov5oea7hpt.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1093046787879-vr4dh93uuug5nomugpstmcvdnaq9jipg</string>
-	<key>ANDROID_CLIENT_ID</key>
-	<string>1093046787879-4at0ggpd9dlfmagsgce0e4s4a28s7qd2.apps.googleusercontent.com</string>
+	<string>com.googleusercontent.apps.913082800392-lo08c6hr946grs9qp24uqoov5oea7hpt</string>
 	<key>API_KEY</key>
-	<string>AIzaSyC5t6Vrz6afpyK_EWo8oE42UsgVdU494dQ</string>
+	<string>AIzaSyAHULho3WszveSY5QDFi8Z4ZcHWW0hQ-u8</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1093046787879</string>
+	<string>913082800392</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.domisQuick.royovendor</string>
+	<string>com.domisQuick.vendor</string>
 	<key>PROJECT_ID</key>
-	<string>domis-quick-822dc</string>
+	<string>domis-quick-vendor</string>
 	<key>STORAGE_BUCKET</key>
-	<string>domis-quick-822dc.appspot.com</string>
+	<string>domis-quick-vendor.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1093046787879:ios:3db90ac57db7781631d302</string>
+	<string>1:913082800392:ios:b0656ba39f91b9bff174bd</string>
 </dict>
 </plist>
