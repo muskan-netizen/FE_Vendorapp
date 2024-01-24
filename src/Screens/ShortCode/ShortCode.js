@@ -320,6 +320,18 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+        case appIds.iter:
+          updateState({
+            shortCode: shortCodes.iter,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.alhazi:
+          updateState({
+            shortCode: shortCodes.alhazi,
+            isShortcodePrefilled: true,
+          });
+          break;
       }
     })();
   }, []);
