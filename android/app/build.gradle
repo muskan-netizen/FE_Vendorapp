@@ -654,7 +654,7 @@ android {
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
             applicationId 'com.alhazi.royovendor'
-            resValue "string", "app_name", "Alhazi Vendor"
+            resValue "string", "app_name", "Alhaji Vendor"
             resValue "string", "host_name", ""
         }
     }
