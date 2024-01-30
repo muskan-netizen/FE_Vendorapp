@@ -83,6 +83,10 @@
     "hattaFoodHubRelease": "cd android && ./gradlew assemblehattaFoodHubRelease",
     "numan": "react-native run-android --variant=numanDebug --appIdSuffix=vendor",
     "numanRelease": "cd android && ./gradlew assemblenumanRelease",
+    "iter": "react-native run-android --variant=iterDebug --appIdSuffix=vendor",
+    "iterRelease": "cd android && ./gradlew assembleiterRelease",
+    "alhazi": "react-native run-android --variant=alhaziDebug --appIdSuffix=vendor",
+    "alhaziRelease": "cd android && ./gradlew assemblealhaziRelease",
 
     "android": "react-native run-android",
     "ios": "react-native run-ios",

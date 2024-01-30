@@ -15,6 +15,8 @@
 // export const API_BASE_URL = 'https://order.bitetrucks.com/api/v1';
 // export const API_BASE_URL = 'https://emart.royoorders.com/api/v1';
 // export const API_BASE_URL = 'https://numan.rostaging.com/api/v1';
+// export const API_BASE_URL = 'https://iter.rostaging.com/api/v1';
+// export const API_BASE_URL = 'https://alhaji.rostaging.com/api/v1';
 
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;

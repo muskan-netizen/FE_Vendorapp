@@ -189,6 +189,14 @@ end
 target 'Numan' do
 end
 
+#Iter Target
+target 'Iter' do
+end
+
+#Alhazi Target
+target 'Alhazi' do
+end
+
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|
     config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"

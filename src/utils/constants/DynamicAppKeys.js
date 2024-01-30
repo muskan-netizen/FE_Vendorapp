@@ -39,9 +39,11 @@ const shortCodes = {
   emart:'6ca3a4',
   farmerFox:'98db0e',
   domisQuick:'2276a7',
-  kaizing:'470ffc',
-  hattaFoodHub:'be22d8',
-  numan:'08252d' 
+  kaizing: '470ffc',
+  hattaFoodHub: 'be22d8',
+  numan: '08252d',
+  iter: '465761',
+  alhazi: 'b4e008',
 };
 
 const appIds = {
@@ -204,6 +206,14 @@ const appIds = {
   numan: Platform.select({
     ios: 'com.numan.royovendor',
     android: 'com.numan.royovendor',
+  }),
+  iter: Platform.select({
+    ios: 'com.iter.royovendor',
+    android: 'com.iter.royovendor',
+  }),
+  alhazi: Platform.select({
+    ios: 'com.alhazi.royovendor',
+    android: 'com.alhazi.royovendor',
   }),
 };
 

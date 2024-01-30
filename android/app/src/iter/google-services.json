@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "907230908006",
+    "project_id": "iter-2dcd0",
+    "storage_bucket": "iter-2dcd0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:907230908006:android:3b93ea78ee7260037067a7",
+        "android_client_info": {
+          "package_name": "com.iter.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "907230908006-f98f0nhets18k6h4n3ounue94trsksv7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIP6fP29osiABkSvAQI1zoCW9ErmEHL78"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "907230908006-f98f0nhets18k6h4n3ounue94trsksv7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "907230908006-e8itj2h4hs772cjokkn12clhgglnentd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.iter.royovendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
