@@ -434,7 +434,7 @@ android {
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
             applicationId 'com.doortaq.vendor'
-            resValue "string", "app_name", "DOORTAQ Partner"
+            resValue "string", "app_name", "DoorTaq Partner"
             resValue "string", "host_name", ""
          }
     //      voltaic{
