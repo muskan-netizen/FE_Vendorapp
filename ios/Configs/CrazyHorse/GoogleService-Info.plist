@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>1097041132774-r6t83ct9nio9ol01590gp88319d3rgp8.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.1097041132774-r6t83ct9nio9ol01590gp88319d3rgp8</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDC1T6gT79pRuUf0spexZlrvWXOw-I5SfE</string>
+	<key>GCM_SENDER_ID</key>
+	<string>1097041132774</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.crazyHorse.royovendor</string>
+	<key>PROJECT_ID</key>
+	<string>crazyhorse-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>crazyhorse-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:1097041132774:ios:30c002f8ad58ef42b0cf27</string>
+</dict>
+</plist>

@@ -87,6 +87,8 @@
     "iterRelease": "cd android && ./gradlew assembleiterRelease",
     "alhazi": "react-native run-android --variant=alhaziDebug --appIdSuffix=vendor",
     "alhaziRelease": "cd android && ./gradlew assemblealhaziRelease",
+    "crazyHorse": "react-native run-android --variant=crazyHorseDebug --appIdSuffix=vendor",
+    "crazyHorseRelease": "cd android && ./gradlew assemblecrazyHorseRelease",
 
     "android": "react-native run-android",
     "ios": "react-native run-ios",

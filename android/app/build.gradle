@@ -657,6 +657,16 @@ android {
             resValue "string", "app_name", "Alhaji Vendor"
             resValue "string", "host_name", ""
         }
+        crazyHorse{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.crazyHorse.royovendor'
+            resValue "string", "app_name", "Crazyhorse Vendor"
+            resValue "string", "host_name", ""
+        }
     }
 }
 
