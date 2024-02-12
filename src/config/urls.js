@@ -17,7 +17,7 @@
 // export const API_BASE_URL = 'https://numan.rostaging.com/api/v1';
 // export const API_BASE_URL = 'https://iter.rostaging.com/api/v1';
 // export const API_BASE_URL = 'https://alhaji.rostaging.com/api/v1';
-
+// export const API_BASE_URL = 'https://admin.chdeliveries.ca/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');

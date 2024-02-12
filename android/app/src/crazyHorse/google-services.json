@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1097041132774",
+    "project_id": "crazyhorse-vendor",
+    "storage_bucket": "crazyhorse-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097041132774:android:de2f196dcf7bc7dbb0cf27",
+        "android_client_info": {
+          "package_name": "com.crazyHorse.royovendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1097041132774-p46ujt1a9i6f7i6km03pnuaf425uru1d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGyb-yDSEZaTUB-R37caBNB_BTLLWi2iA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1097041132774-p46ujt1a9i6f7i6km03pnuaf425uru1d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1097041132774-alne7p2gdujsrtrsg2hcje7ck0se70qj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.crazyhorse.royoorder"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

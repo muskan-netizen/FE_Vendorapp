@@ -44,6 +44,7 @@ const shortCodes = {
   numan: '08252d',
   iter: '465761',
   alhazi: 'b4e008',
+  crazyHorse: '27dd96',
 };
 
 const appIds = {
@@ -214,6 +215,10 @@ const appIds = {
   alhazi: Platform.select({
     ios: 'com.alhazi.royovendor',
     android: 'com.alhazi.royovendor',
+  }),
+  crazyHorse: Platform.select({
+    ios: 'com.crazyHorse.royovendor',
+    android: 'com.crazyHorse.royovendor',
   }),
 };
 

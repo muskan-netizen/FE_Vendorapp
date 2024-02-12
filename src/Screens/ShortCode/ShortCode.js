@@ -332,6 +332,12 @@ export default function ShortCode({ route, navigation }) {
             isShortcodePrefilled: true,
           });
           break;
+          case appIds.crazyHorse:
+            updateState({
+              shortCode: shortCodes.crazyHorse,
+              isShortcodePrefilled: true,
+            });
+            break;
       }
     })();
   }, []);
