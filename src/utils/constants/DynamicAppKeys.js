@@ -217,8 +217,8 @@ const appIds = {
     android: 'com.alhazi.royovendor',
   }),
   crazyHorse: Platform.select({
-    ios: 'com.crazyHorse.royovendor',
-    android: 'com.crazyHorse.royovendor',
+    ios: 'com.crazyHorse.vendor',
+    android: 'com.crazyHorse.vendor',
   }),
 };
 
