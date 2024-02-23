@@ -417,16 +417,16 @@ android {
             resValue "string", "app_name", "Metro Eats Vendor"
             resValue "string", "host_name", ""
          }
-        //  amba{
-        //     dimension "appType"
-        //     versionCode 1
-        //     versionName "1.0"
-        //     minSdkVersion rootProject.ext.minSdkVersion
-        //     targetSdkVersion rootProject.ext.targetSdkVersion         
-        //     applicationId 'com.amba.vendor'
-        //     resValue "string", "app_name", "Amba Vendor"
-        //     resValue "string", "host_name", ""
-        //  }
+         amba{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.amba.vendor'
+            resValue "string", "app_name", "Amba Vendor"
+            resValue "string", "host_name", ""
+         }
         doortaq{
             dimension "appType"
             versionCode 1
