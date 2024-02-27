@@ -44,6 +44,7 @@ import {
 import {checkIsAdmin} from '../../utils/utils';
 import validator from '../../utils/validations';
 import stylesFunc from './styles';
+import messaging from '@react-native-firebase/messaging';
 
 export default function Login({navigation}) {
   const navigation_ = useNavigation();
@@ -160,6 +161,24 @@ export default function Login({navigation}) {
 
   const _onLoginVendor = async () => {
     let fcmToken = await AsyncStorage.getItem('fcmToken');
+
+    if (!fcmToken) {
+      // requestUserPermission(); 
+      if (Platform.OS === 'ios') {
+        await messaging().registerDeviceForRemoteMessages();
+      }
+      try {
+        const fcmToken = await messaging().getToken();
+        if (!!fcmToken) {
+          console.log(fcmToken, 'the new genrated token');
+          await AsyncStorage.setItem('fcmToken', fcmToken);
+        }
+      } catch (error) {
+        console.log(error, 'error in fcmToken');
+        showError('Errror in generating token ')
+      }
+      return
+    }
 
     const checkValid = isValidData();
     if (!checkValid) {

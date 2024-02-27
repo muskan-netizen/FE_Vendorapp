@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {Alert} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Alert } from 'react-native';
 import {
   View,
   Text,
@@ -9,14 +9,14 @@ import {
   Share,
   SafeAreaView,
 } from 'react-native';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import ButtonComponent from '../../../Components/ButtonComponent';
 import Header from '../../../Components/Header';
-import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
+import { loaderOne } from '../../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../../Components/WrapperContainer';
 import imagePath from '../../../constants/imagePath';
 import strings from '../../../constants/lang';
-import {resetStackAndNavigate} from '../../../navigation/NavigationService';
+import { resetStackAndNavigate } from '../../../navigation/NavigationService';
 import navigationStrings from '../../../navigation/navigationStrings';
 import actions from '../../../redux/actions';
 import colors from '../../../styles/colors';
@@ -27,12 +27,15 @@ import {
   textScale,
   width,
 } from '../../../styles/responsiveSize';
-import {showError} from '../../../utils/helperFunctions';
+import { showError } from '../../../utils/helperFunctions';
 import QRCodeScanner from 'react-native-qrcode-scanner';
-import {RNCamera} from 'react-native-camera';
+import { RNCamera } from 'react-native-camera';
+import FastImage from 'react-native-fast-image';
+import { appIds } from '../../../utils/constants/DynamicAppKeys';
+import { getBundleId } from 'react-native-device-info';
 
 const RoyoAccounts = (props) => {
-  const {navigation} = props;
+  const { navigation } = props;
 
   const [state, setState] = useState({
     selectedVendor: null,
@@ -42,17 +45,17 @@ const RoyoAccounts = (props) => {
     vendorDetail: {},
   });
 
-  const {selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail} =
+  const { selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail } =
     state;
-  const {appData, currencies, languages} = useSelector(
+  const { appData, currencies, languages } = useSelector(
     (state) => state?.initBoot,
   );
   let businessType = appData?.profile?.preferences?.business_type || null;
 
   const userData = useSelector((state) => state.auth.userData);
-  const updateState = (data) => setState((state) => ({...state, ...data}));
+  const updateState = (data) => setState((state) => ({ ...state, ...data }));
 
-  const {storeSelectedVendor} = useSelector((state) => state?.order);
+  const { storeSelectedVendor } = useSelector((state) => state?.order);
   useEffect(() => {
     updateState({
       selectedVendor: storeSelectedVendor,
@@ -66,7 +69,7 @@ const RoyoAccounts = (props) => {
 
   useEffect(() => {
     console.log('check selectedVendor', selectedVendor);
-    updateState({isLoading: true});
+    updateState({ isLoading: true });
     _getVendorProfile(selectedVendor);
   }, [selectedVendor]);
 
@@ -74,8 +77,8 @@ const RoyoAccounts = (props) => {
     let vendordId = !!storeSelectedVendor?.id
       ? storeSelectedVendor?.id
       : selectedVendor?.id
-      ? selectedVendor?.id
-      : '';
+        ? selectedVendor?.id
+        : '';
     console.log('res__getRevnueData>>>profile>>account', vendordId);
     let data = {};
     data['vendor_id'] = vendordId;
@@ -136,8 +139,8 @@ const RoyoAccounts = (props) => {
     let vendordId = !!storeSelectedVendor?.id
       ? storeSelectedVendor?.id
       : selectedVendor?.id
-      ? selectedVendor?.id
-      : '';
+        ? selectedVendor?.id
+        : '';
     actions
       ._getListOfVendorOrders(
         `?limit=${1}&page=${1}&selected_vendor_id=${vendordId}`,
@@ -162,7 +165,7 @@ const RoyoAccounts = (props) => {
       .catch(errorMethod);
   };
   const errorMethod = (error) => {
-    updateState({isLoading: false, isRefreshing: false});
+    updateState({ isLoading: false, isRefreshing: false });
     showError(error?.message || error?.error);
   };
   const data = [
@@ -187,6 +190,39 @@ const RoyoAccounts = (props) => {
     },
   ];
 
+
+  const updateVendorProfile = () => {
+    console.log(vendorDetail?.show_slot, 'vendorDetail?.show_slot');
+    updateState({
+      isLoading: true,
+    });
+    let data = {
+      vendor_id: vendorDetail?.id,
+      is_available: !!vendorDetail?.is_available ? 0 : 1
+    }
+    console.log(data,'sdgnsdfjg>>>>');
+    actions
+      .updateVendorProfile(
+        data,
+        {
+          code: appData?.profile?.code,
+          currency: currencies?.primary_currency?.id,
+          language: languages?.primary_language?.id,
+        },
+      )
+      .then(res => {
+        console.log('updateVendorProfile>>>> ', res, );
+        updateState({
+          isRefreshing: false,
+          isLoading: false,
+          vendorDetail: res?.data,
+        });
+      })
+      .catch(error => {
+        console.log('updateVendorProfile', error, 'res');
+      });
+  };
+
   return (
     <WrapperContainer
       bgColor="white"
@@ -195,7 +231,7 @@ const RoyoAccounts = (props) => {
       statusBarColor="white"
       barStyle="dark-content">
       <Header
-        headerStyle={{marginVertical: moderateScaleVertical(16)}}
+        headerStyle={{ marginVertical: moderateScaleVertical(16) }}
         // centerTitle="Accounts | Foodies hub  "
         centerTitle={`Accounts | ${selectedVendor?.name} `}
         noLeftIcon
@@ -223,8 +259,25 @@ const RoyoAccounts = (props) => {
               <Text style={styles.addLogo}>{strings.ADD_LOGO}</Text>
             </View>
           )}
-          <View style={{flex: 1, justifyContent: 'center'}}>
-            <Text style={styles.font16Semibold}>{selectedVendor?.name}</Text>
+          <View style={{ flex: 1, justifyContent: 'center' }}>
+            <View
+              style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={styles.font16Semibold}>{selectedVendor?.name}</Text>
+            { getBundleId() == appIds.doortaq && <TouchableOpacity
+                activeOpacity={0.9}
+                onPress={updateVendorProfile}>
+                <FastImage
+                  source={
+                    !!vendorDetail?.is_available
+                      ? imagePath.icToggleon
+                      : imagePath.icToggleoff
+                  }
+                  resizeMode='contain'
+                  style={{ height: moderateScale(30), width: moderateScale(30) }}
+                />
+              </TouchableOpacity>
+              }
+            </View>
             <Text
               style={{
                 fontSize: 13,
@@ -234,9 +287,20 @@ const RoyoAccounts = (props) => {
               {vendorDetail?.address}
             </Text>
           </View>
+          {/* <View style={{ flex: 1, justifyContent: 'center' }}>
+            <Text style={styles.font16Semibold}>{selectedVendor?.name}</Text>
+            <Text
+              style={{
+                fontSize: 13,
+                fontFamily: fontFamily.regular,
+                color: colors.blackOpacity66,
+              }}>
+              {vendorDetail?.address}
+            </Text>
+          </View> */}
           {/* <Image style={{alignSelf: 'center'}} source={imagePath.edit1Royo} /> */}
         </View>
-        <View style={{marginTop: moderateScaleVertical(22)}}>
+        <View style={{ marginTop: moderateScaleVertical(22) }}>
           {data.map((val, index) => {
             return (
               <TouchableOpacity

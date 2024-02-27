@@ -34,6 +34,9 @@ import {isEmpty} from 'lodash';
 import FastImage from 'react-native-fast-image';
 import strings from '../../../constants/lang';
 import navigationStrings from '../../../navigation/navigationStrings';
+import { getBundleId } from 'react-native-device-info';
+import { appIds } from '../../../utils/constants/DynamicAppKeys';
+import RejectResonModal from '../../../Components/RejectResonModal';
 
 const RoyoOrderDetail = (props) => {
   const {navigation} = props;
@@ -49,6 +52,8 @@ const RoyoOrderDetail = (props) => {
     upcoming_status: data?.order_status?.upcoming_status,
     orderInfo: {},
     userDocumentList: [],
+    isRejectResonModal:false,
+    rejectedOrder:{},
   });
   const {
     showUpcomingStatus,
@@ -58,6 +63,8 @@ const RoyoOrderDetail = (props) => {
     address,
     orderInfo,
     userDocumentList,
+    isRejectResonModal,
+    rejectedOrder,
   } = state;
   const shareOptions = {
     title: 'Share via',
@@ -152,6 +159,28 @@ const RoyoOrderDetail = (props) => {
       });
   };
 
+
+  const onClose=()=>{
+    updateState({
+      isRejectResonModal:false
+    })
+  }
+  const onSubmit = ()=>{
+    updateOrderStatus(data,8)
+    updateState({
+      isRejectResonModal:false
+    })
+  }
+  const _onChangeText = (key) => (val) => {
+    updateState({[key]: val});
+  };
+  const onRejectPress = (item,status)=>{
+    updateState({
+      isRejectResonModal:true,
+      // rejectedOrder:item,
+     
+    })
+  }
   const updateState = (data) => setState((state) => ({...state, ...data}));
   const toggleUpcomingStatus = () => {
     updateState({
@@ -342,7 +371,7 @@ const RoyoOrderDetail = (props) => {
             padding: moderateScaleVertical(16),
             backgroundColor: colors.whiteSmokeColor,
           }}>
-          <View style={styles.flexRow}>
+          { getBundleId() != appIds.doortaq && <View style={styles.flexRow}>
             <Text style={styles.font14Semibold}>
               {strings.DELIEVERY_ADDRESS}
             </Text>
@@ -375,7 +404,7 @@ const RoyoOrderDetail = (props) => {
                 />
               </TouchableOpacity>
             </View>
-          </View>
+          </View>}
 
           <View style={styles.locationBox}>
             <Image style={styles.locationImage} source={imagePath.icMap} />
@@ -414,7 +443,7 @@ const RoyoOrderDetail = (props) => {
               btnText={strings.REJECT}
               btnTextStyle={styles.btnText}
               btnStyle={styles.btnContainer}
-              onPress={() => updateOrderStatus(data, 8)}
+              onPress={onRejectPress}
             />
             <ButtonWithLoader
               btnText={strings.CONFIRM}
@@ -429,6 +458,16 @@ const RoyoOrderDetail = (props) => {
           </View>
         ) : null}
       </ScrollView>
+      {
+        !!isRejectResonModal && (
+          <RejectResonModal 
+           isVisible={isRejectResonModal}
+           onClose={onClose}
+           onSubmit={onSubmit}
+           onChangeText={_onChangeText('reason')}
+          />
+        )
+      }
     </WrapperContainer>
   );
 };

@@ -10,16 +10,14 @@ import actions from './src/redux/actions';
 // Register background handler
 messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   const {data, notification} = remoteMessage;
-
   if (
-    Platform.OS == 'android' &&
     notification.android.sound == 'notification'
   ) {
     let _data = JSON.parse(data.data);
-    if (_data.vendors[0].vendor.auto_accept_order == 1) {
+    if (_data.vendors[0].vendor.auto_accept_order == 1 &&  Platform.OS == 'android' ) {
       StartPrinting(_data);
     } else {
-      actions.isVendorNotification(true);ß
+      actions.isVendorNotification(true);
     }
   }
 });
