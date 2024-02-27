@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1097041132774-r6t83ct9nio9ol01590gp88319d3rgp8.apps.googleusercontent.com</string>
+	<string>555404435795-jf8qmo8055maep5kbtsshvkrddvnlvb1.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1097041132774-r6t83ct9nio9ol01590gp88319d3rgp8</string>
+	<string>com.googleusercontent.apps.555404435795-jf8qmo8055maep5kbtsshvkrddvnlvb1</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDC1T6gT79pRuUf0spexZlrvWXOw-I5SfE</string>
+	<string>AIzaSyA63Ex-ooWrZpsXsPAvrJgSTGJkItDWPcU</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1097041132774</string>
+	<string>555404435795</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.crazyHorse.royovendor</string>
+	<string>com.crazyHorse.vendor</string>
 	<key>PROJECT_ID</key>
-	<string>crazyhorse-vendor</string>
+	<string>crazy-horse-vendor</string>
 	<key>STORAGE_BUCKET</key>
-	<string>crazyhorse-vendor.appspot.com</string>
+	<string>crazy-horse-vendor.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1097041132774:ios:30c002f8ad58ef42b0cf27</string>
+	<string>1:555404435795:ios:45b73feb137d158d2d01a6</string>
 </dict>
 </plist>
