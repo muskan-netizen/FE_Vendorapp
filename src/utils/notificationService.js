@@ -8,6 +8,7 @@ import { getItem } from './utils';
 import { PERMISSIONS } from 'react-native-permissions';
 import { redirectFromNotification } from './helperFunctions';
 import * as NavigationService from '../navigation/NavigationService';
+import notifee from '@notifee/react-native';
 
 export async function requestUserPermission(callback = () => { }) {
 
@@ -64,6 +65,23 @@ const getFcmToken = async () => {
         console.log(fcmToken, 'the new genrated token');
         // user has a device token
         await AsyncStorage.setItem('fcmToken', fcmToken);
+
+        await notifee.requestPermission();
+        // Create a channel (required for Android)
+        const channelId = await notifee.createChannel({
+          id: 'sound-channel-id',
+          name: 'Default Channel',
+          sound: 'notification',
+          vibration: true,
+          vibrationPattern: [300, 500],
+        });
+        const channelId2 = await notifee.createChannel({
+          id: 'default',
+          name: 'Default Channel',
+          sound: 'default',
+          vibration: true,
+          vibrationPattern: [300, 500],
+        }); 
       }
     } catch (error) {
       console.log(error, 'error in fcmToken');
