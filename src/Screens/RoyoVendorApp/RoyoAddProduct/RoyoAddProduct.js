@@ -332,7 +332,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
     formData.append('compare_at_price', compareAtPrice);
     formData.append('has_inventory', isTrackInventory ? 1 : 0);
     formData.append('quantity', quantity);
-    formData.append('sell_stock_out', isSellWhenOutOfStock);
+    formData.append('sell_stock_out', isSellWhenOutOfStock?1:0);
     formData.append('minimum_order_count', minimumOrderCount);
     formData.append('batch_count', batchCount);
     variantIds.map((item) => {
@@ -405,7 +405,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
           isLoadingB: false,
         });
         console.log('asdasdsd', productDetailParam);
-
+        console.log(res,"resresresresresresres")
         await paramData?.onCallBack();
         setTimeout(() => {
           navigation.goBack();
