@@ -120,7 +120,8 @@ export default ({fontFamily, buttonTextColor}) => {
       // borderWidth: 0.7,
     },
     buttonTextWhite: {
-      fontFamily: fontFamily?.bold ? fontFamily?.bold : 'SFProText-Bold',
+      fontFamily: fontFamily?.bold,
+      // fontFamily: fontFamily?.bold ? fontFamily?.bold : 'SFProText-Bold',
       textTransform: 'uppercase',
       color: buttonTextColor?.secondary_color
         ? buttonTextColor?.secondary_color

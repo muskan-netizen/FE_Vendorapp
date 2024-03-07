@@ -89,7 +89,8 @@
     "alhaziRelease": "cd android && ./gradlew assemblealhaziRelease",
     "crazyHorse": "react-native run-android --variant=crazyHorseDebug --appIdSuffix=vendor",
     "crazyHorseRelease": "cd android && ./gradlew assemblecrazyHorseRelease",
-
+    "redFox": "react-native run-android --variant=redFoxDebug --appIdSuffix=vendor",
+    "redFoxRelease": "cd android && ./gradlew assembleredFoxRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

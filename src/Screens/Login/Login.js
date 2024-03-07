@@ -595,7 +595,7 @@ export default function Login({navigation}) {
           <Text
             onPress={moveToNewScreen(navigationStrings.FORGOT_PASSWORD)}
             style={{
-              fontFamily: fontFamily.bold,
+              // fontFamily: fontFamily.bold,
               color: themeColors.primary_color,
             }}>
             {' '}

@@ -45,6 +45,7 @@ const shortCodes = {
   iter: '465761',
   alhazi: 'b4e008',
   crazyHorse: '27dd96',
+  redFox:'2b02a9'
 };
 
 const appIds = {
@@ -219,6 +220,10 @@ const appIds = {
   crazyHorse: Platform.select({
     ios: 'com.crazyHorse.vendor',
     android: 'com.crazyHorse.vendor',
+  }),
+  redFox: Platform.select({
+    ios: 'com.redFox.vendor',
+    android: 'com.redFox.vendor',
   }),
 };
 
