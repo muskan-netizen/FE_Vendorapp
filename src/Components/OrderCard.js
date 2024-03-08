@@ -161,7 +161,7 @@ const OrderCard = (props) => {
               {item?.order_status?.current_status?.title}
             </Text>
           </View>
-        ) : (
+        ) : getBundleId() !== appIds.doortaq ? (
           <View style={{ flexDirection: 'row' }}>
             <ButtonWithLoader
               btnText="Reject"
@@ -180,7 +180,7 @@ const OrderCard = (props) => {
               onPress={() => updateOrderStatus(item, 7)}
             />
           </View>
-        )}
+        ): <></>}
       </View>
     </View>
   );
