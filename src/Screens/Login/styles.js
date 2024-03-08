@@ -14,14 +14,14 @@ export default ({themeColors, fontFamily}) => {
     header: {
       color: colors.black,
       fontSize: textScale(24),
-      fontFamily: fontFamily.bold,
+      // fontFamily: fontFamily.bold,
       textAlign: 'center',
     },
     txtSmall: {
-      ...commonStyles.mediumFont14,
+      // ...commonStyles.mediumFont14,
       lineHeight: 24,
       textAlign: 'center',
-      fontFamily: fontFamily.medium,
+      // fontFamily: fontFamily.medium,
       marginTop: moderateScaleVertical(15),
     },
     socialRow: {
@@ -57,10 +57,10 @@ export default ({themeColors, fontFamily}) => {
       borderWidth: 0,
     },
     orText: {
-      ...commonStyles.mediumFont14,
+      // ...commonStyles.mediumFont14,
       lineHeight: 24,
       textAlign: 'center',
-      fontFamily: fontFamily.medium,
+      // fontFamily: fontFamily.medium,
       opacity: 0.6,
       marginTop: 0,
       marginHorizontal: moderateScale(16),
@@ -68,7 +68,7 @@ export default ({themeColors, fontFamily}) => {
     orText2: {
       lineHeight: 24,
       textAlign: 'center',
-      fontFamily: fontFamily.bold,
+      // fontFamily: fontFamily.bold,
       marginTop: 0,
       marginHorizontal: moderateScale(16),
       color: colors.black,
@@ -93,14 +93,14 @@ export default ({themeColors, fontFamily}) => {
       // paddingBottom: (height * 1) / 100,
     },
     modalText: {
-      fontFamily: fontFamily.reguler,
+      // fontFamily: fontFamily.reguler,
       fontSize: textScale(16),
       color: colors.black,
     },
     textInputText: {
       flex: 0.7,
 
-      fontFamily: fontFamily.reguler,
+      // fontFamily: fontFamily.reguler,
       fontSize: textScale(16),
       color: colors.grayOpacity51,
       borderBottomColor: colors.gray,

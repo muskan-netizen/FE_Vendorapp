@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "393209274902",
+    "project_id": "redfox-vendor",
+    "storage_bucket": "redfox-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393209274902:android:3c3e7c571708b4b2350b37",
+        "android_client_info": {
+          "package_name": "com.redFox.vendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWNYxKVzCFh4vUVJpzLzSjo3ZlKYx6WMY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
