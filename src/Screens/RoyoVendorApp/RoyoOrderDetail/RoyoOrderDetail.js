@@ -315,7 +315,9 @@ const RoyoOrderDetail = (props) => {
                     ),
                   }}
                 />
-                <View style={{ flex: 1, justifyContent: 'space-around' }}>
+                <View style={{flex:1}}>
+                <View style={{flexDirection:'row', flex: 1,justifyContent: 'space-around',alignItems:'center' }}>
+                <View style={{}}>
                   <Text style={styles.font16Medium}>
                     {item?.translation?.title}
                   </Text>
@@ -327,12 +329,26 @@ const RoyoOrderDetail = (props) => {
                     {currencies?.primary_currency?.symbol}{' '}
                     {Number(item.price).toFixed(2)}
                   </Text>
+
+                
                 </View>
                 <Text style={styles.font16Semibold}>
                   {`${currencies?.primary_currency?.symbol} ${Number(
                     item.quantity * item.price,
                   ).toFixed(2)}`}
                 </Text>
+                </View>
+                {!isEmpty(item?.addon) && <View style={{marginLeft: moderateScale(24),marginTop:moderateScale(8)}}>
+                {item?.addon?.map((items) => {
+                    return (
+                        <Text style={{fontSize:textScale(12)}}>
+                          {`${items?.set?.title} (${items?.option?.title}) = ${Number(items?.option?.price).toFixed(2)} `}
+                        </Text>
+                    )
+                  })}
+                </View>}
+                </View>
+                
               </View>
             );
           }}
@@ -344,7 +360,7 @@ const RoyoOrderDetail = (props) => {
 
         <View style={{ margin: moderateScaleVertical(16) }}>
 
-         
+
 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={styles.font15Medium}>{strings.SUBTOTAL}</Text>
@@ -361,12 +377,12 @@ const RoyoOrderDetail = (props) => {
               {Number(data.total_delivery_fee).toFixed(2)}
             </Text>
           </View> */}
-           {!!orderInfo?.specific_instructions && <View style={{ marginVertical:moderateScale(8), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Text style={{...styles.font15Medium,width:moderateScale(width/3)}}>
+          {!!orderInfo?.specific_instructions && <View style={{ marginVertical: moderateScale(8), flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ ...styles.font15Medium, width: moderateScale(width / 3) }}>
               {strings.SPECIAL_INSTRUCTION}
             </Text>
-            <Text style={{...styles.font14Regular, width:moderateScale(width/2), textAlign:'right'}}>
-            {orderInfo?.specific_instructions}
+            <Text style={{ ...styles.font14Regular, width: moderateScale(width / 2), textAlign: 'right' }}>
+              {orderInfo?.specific_instructions}
             </Text>
           </View>
           }
