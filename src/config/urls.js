@@ -6,6 +6,7 @@
 
 //  export const API_BASE_URL = 'https://metroeats.com.au/api/v1';
 //  export const API_BASE_URL = 'https://ethiopharma.rostaging.com/api/v1';
+ export const API_BASE_URL = 'https://order.doortaq.com/api/v1';
 
  
 // //export const API_BASE_URL = 'https://order.carlitoo.com/api/v1';
@@ -19,7 +20,7 @@
 // export const API_BASE_URL = 'https://iter.rostaging.com/api/v1';
 // export const API_BASE_URL = 'https://alhaji.rostaging.com/api/v1';
 // export const API_BASE_URL = 'https://admin.chdeliveries.ca/api/v1';
-export const API_BASE_URL = 'https://redfox.rostaging.com/api/v1';
+// export const API_BASE_URL = 'https://redfox.rostaging.com/api/v1';
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');

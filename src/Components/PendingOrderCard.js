@@ -32,6 +32,8 @@ import {useDarkMode} from 'react-native-dynamic';
 import {MyDarkTheme} from '../styles/theme';
 import {UIActivityIndicator} from 'react-native-indicators';
 import {currencyNumberFormatter} from '../utils/commonFunction';
+import { getBuildId, getBundleId } from 'react-native-device-info';
+import { appIds } from '../utils/constants/DynamicAppKeys';
 const PendingOrderCard = ({
   data = {},
   titlestyle,
@@ -166,6 +168,7 @@ const PendingOrderCard = ({
           contentContainerStyle={styles.scrollableContainer}>
           {data?.product_details.map((i, inx) => {
             return (
+              <View style={{flexDirection:'row', alignItems:'center',}} >
               <ImageBackground
                 source={{
                   uri: getImageUrl(
@@ -188,6 +191,17 @@ const PendingOrderCard = ({
                     }>{`x${i.qty}`}</Text>
                 </View>
               </ImageBackground>
+
+             {getBundleId() == appIds?.doortaq && <View style={{ marginLeft: moderateScale(width/30)}} >
+              <Text style={  isDarkMode
+                    ? [styles.orderLableStyle, {color: MyDarkTheme.colors.text}]
+                    : {...styles.orderLableStyle, color: colors.black, opacity:0.8,}} >{i?.name}</Text>
+              <Text style={  isDarkMode
+                    ? [styles.orderLableStyle, {color: MyDarkTheme.colors.text}]
+                    :{...styles.orderLableStyle, color: colors.black, opacity:0.8,}} >{`Price: ${Number(!!i?.price ? i?.price : 0).toFixed(2)}`}</Text>
+              </View>
+              }
+            </View>
             );
           })}
         </ScrollView>

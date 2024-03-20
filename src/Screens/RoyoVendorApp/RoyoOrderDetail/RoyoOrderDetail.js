@@ -290,7 +290,8 @@ const RoyoOrderDetail = (props) => {
             'DD MMM,YYYY',
           )} ${moment(data?.date_time).format('LT')} `}</Text> */}
           <Text style={styles.orderNumber}>
-            {data?.date_time}
+            {data?.date_time} 
+            {/* {moment.utc(data?.date_time).local().format('DD-MMM-YYYY hh:mm:a')} */}
           </Text>
         </View>
         <FlatList
@@ -303,6 +304,7 @@ const RoyoOrderDetail = (props) => {
           }
           keyExtractor={(val, index) => index}
           renderItem={({ item, index }) => {
+            console.log(item, "dgdfdffgdf");
             return (
               <View style={styles.itemBox}>
                 <Image
@@ -341,11 +343,23 @@ const RoyoOrderDetail = (props) => {
                 {!isEmpty(item?.addon) && <View style={{marginLeft: moderateScale(24),marginTop:moderateScale(8)}}>
                 {item?.addon?.map((items) => {
                     return (
-                        <Text style={{fontSize:textScale(12)}}>
+                        <Text style={styles.font13Regular}>
                           {`${items?.set?.title} (${items?.option?.title}) = ${Number(items?.option?.price).toFixed(2)} `}
                         </Text>
                     )
                   })}
+                </View>}
+
+                {!isEmpty(item?.variant_options) && <View style={{marginLeft: moderateScale(24),}}>
+                {item?.variant_options?.map((items) => {
+                    return (
+                        <Text style={styles.font13Regular}>
+                          {`${items?.title} = (${items?.option})`}
+                        </Text>
+                    )
+                  })}
+
+
                 </View>}
                 </View>
                 
