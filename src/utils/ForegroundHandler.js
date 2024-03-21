@@ -10,6 +10,8 @@ import { Platform } from 'react-native';
 import actions from '../redux/actions';
 import { StartPrinting } from '../Screens/PrinterConnection/PrinteFunc';
 import { redirectFromNotification } from './helperFunctions';
+import { getBundleId } from 'react-native-device-info';
+import { appIds } from './constants/DynamicAppKeys';
 
 
 const ForegroundHandler = (props) => {
@@ -116,7 +118,7 @@ console.log(displayNotificationData,"displayNotificationDatadisplayNotificationD
         notification.android.sound == 'notification' &&
         data.type != 'reached_location'
       ) {
-        actions.isVendorNotification(true);
+        getBundleId() == appIds?.doortaq ? null :  actions.isVendorNotification(true);
         actions.refreshNotification(messageId);
         const { data } = remoteMessage.data;
         let _data = JSON.parse(data);
@@ -139,7 +141,7 @@ console.log(displayNotificationData,"displayNotificationDatadisplayNotificationD
       // }
 
       if (Platform.OS == 'ios' && notification.sound == 'notification.wav' && data.type != 'reached_location') {
-        actions.isVendorNotification(true);
+       getBundleId() == appIds.doortaq ? null :  actions.isVendorNotification(true);
         actions.refreshNotification(messageId);
       }
     });
