@@ -170,7 +170,7 @@ const appIds = {
     android: 'com.look.royovendor',
   }),
   afroikan: Platform.select({
-    ios: 'com.afroikan.royovendor',
+    ios: 'com.afroikan.vendor',
     android: 'com.afroikan.vendor',
   }),
   zahub: Platform.select({

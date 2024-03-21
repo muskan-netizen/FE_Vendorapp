@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>735720765663-cu0p3dpo9q943k7qoh4e43p1g16u0rg7.apps.googleusercontent.com</string>
+	<string>172602972790-11ps5mbl40s96tgu904l5j60pn7gqa9j.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.735720765663-cu0p3dpo9q943k7qoh4e43p1g16u0rg7</string>
+	<string>com.googleusercontent.apps.172602972790-11ps5mbl40s96tgu904l5j60pn7gqa9j</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>735720765663-5o3347p9kdu64t2ifivkdhl6om5gnmh7.apps.googleusercontent.com</string>
+	<string>172602972790-c5vlb5dccdsmfknd6punfsd2botsecsb.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyA-GeLGhiwP-6SxQewcatkYuEYFSAu_L_k</string>
+	<string>AIzaSyBYA49WIaayYsBxlgnTs9uHRAZQxsgNjuc</string>
 	<key>GCM_SENDER_ID</key>
-	<string>735720765663</string>
+	<string>172602972790</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.afroikan.royovendor</string>
+	<string>com.afroikan.vendor</string>
 	<key>PROJECT_ID</key>
-	<string>afroikan-vendor</string>
+	<string>afroikan-vendor-329c1</string>
 	<key>STORAGE_BUCKET</key>
-	<string>afroikan-vendor.appspot.com</string>
+	<string>afroikan-vendor-329c1.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:735720765663:ios:d13b12d43f23aa1540116a</string>
+	<string>1:172602972790:ios:3a629037026a7c4ce7dd57</string>
 </dict>
 </plist>
