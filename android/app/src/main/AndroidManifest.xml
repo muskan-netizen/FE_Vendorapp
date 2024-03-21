@@ -85,7 +85,7 @@
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" />
-            <data  android:host="sales.focushires.com" />
+            <data  android:host="afroikan.com" />
        </intent-filter>
 
       

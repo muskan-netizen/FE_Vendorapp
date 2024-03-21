@@ -1,65 +1,58 @@
 {
   "project_info": {
-    "project_number": "735720765663",
-    "project_id": "afroikan-vendor",
-    "storage_bucket": "afroikan-vendor.appspot.com"
+    "project_number": "172602972790",
+    "project_id": "afroikan-vendor-329c1",
+    "storage_bucket": "afroikan-vendor-329c1.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:735720765663:android:f8fd378545ec870a40116a",
+        "mobilesdk_app_id": "1:172602972790:android:f4ba938fcd9c19fbe7dd57",
         "android_client_info": {
-          "package_name": "com.afroikan.royovendor"
+          "package_name": "com.afroikan.vendor"
         }
       },
       "oauth_client": [
         {
-          "client_id": "735720765663-5o3347p9kdu64t2ifivkdhl6om5gnmh7.apps.googleusercontent.com",
+          "client_id": "172602972790-c5vlb5dccdsmfknd6punfsd2botsecsb.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.afroikan.royovendor",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "735720765663-u2h6as9mfj8dusbs6q3ii65p3gtbro9u.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.afroikan.royovendor",
-            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
-          }
-        },
-        {
-          "client_id": "735720765663-ubf5m4rq7nekfdd8d377dhdfpjfod6mq.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.afroikan.royovendor",
+            "package_name": "com.afroikan.vendor",
             "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
           }
         },
         {
-          "client_id": "735720765663-13o5iji2fvseecn9qrie62t6phefkek1.apps.googleusercontent.com",
+          "client_id": "172602972790-t92gqsruuob0tf94vlhkftnstfm7n2el.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.afroikan.vendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "172602972790-uppn6kffndnftmcdl6dltobgfaa6ehso.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.afroikan.vendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "172602972790-kujt1l9m67sskjff9huoopnvinrifvg1.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAimygvkspYqEBNOCbT5Luj6-i8Wodqays"
+          "current_key": "AIzaSyBAPGaEMsFdYtYPd1dmwH9UUG2bBXlnJU0"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "735720765663-13o5iji2fvseecn9qrie62t6phefkek1.apps.googleusercontent.com",
+              "client_id": "172602972790-kujt1l9m67sskjff9huoopnvinrifvg1.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "735720765663-cu0p3dpo9q943k7qoh4e43p1g16u0rg7.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.afroikan.royovendor"
-              }
             }
           ]
         }
