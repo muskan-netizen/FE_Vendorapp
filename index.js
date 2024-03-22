@@ -6,6 +6,8 @@ console.disableYellowBox = true;
 import messaging from '@react-native-firebase/messaging';
 import {StartPrinting} from './src/Screens/PrinterConnection/PrinteFunc';
 import actions from './src/redux/actions';
+import { getBundleId } from 'react-native-device-info';
+import { appIds } from './src/utils/constants/DynamicAppKeys';
 
 // Register background handler
 messaging().setBackgroundMessageHandler(async (remoteMessage) => {
@@ -17,7 +19,7 @@ messaging().setBackgroundMessageHandler(async (remoteMessage) => {
     if (_data.vendors[0].vendor.auto_accept_order == 1 &&  Platform.OS == 'android' ) {
       StartPrinting(_data);
     } else {
-      actions.isVendorNotification(true);
+      getBundleId() == appIds?.doortaq ? null : actions.isVendorNotification(true);
     }
   }
 });
@@ -32,7 +34,7 @@ messaging().getInitialNotification(async (remoteMessage) => {
     if (_data.vendors[0].vendor.auto_accept_order == 1) {
       StartPrinting(_data);
     } else {
-      actions.isVendorNotification(true);
+      getBundleId() == appIds?.doortaq ? null : actions.isVendorNotification(true);
     }
   }
 });

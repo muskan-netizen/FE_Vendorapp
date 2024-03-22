@@ -79,7 +79,7 @@ const NotificationModal = () => {
     updateOrderStatus(rejectedOrder, 8);
   };
   useEffect(() => {
-    if (!!userData?.auth_token) {
+    if (!!userData?.auth_token && isVendorNotification ) {
       (async () => {
         try {
           const res = await actions.allPendingOrders(
