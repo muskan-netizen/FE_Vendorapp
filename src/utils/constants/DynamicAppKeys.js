@@ -199,7 +199,7 @@ const appIds = {
   }),
   kaizing: Platform.select({
     ios: 'com.kaizing.royovendor',
-    android: 'com.kaizing.royovendor',
+    android: 'com.kaizing.vendor',
   }),
   hattaFoodHub: Platform.select({
     ios: 'com.hattaFoodHub.vendor',

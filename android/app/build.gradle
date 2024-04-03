@@ -604,7 +604,7 @@ android {
             versionName "1.0"
             minSdkVersion rootProject.ext.minSdkVersion
             targetSdkVersion rootProject.ext.targetSdkVersion         
-            applicationId 'com.kaizing.royovendor'
+            applicationId 'com.kaizing.vendor'
             resValue "string", "app_name", "Kaizing Vendor"
             resValue "string", "host_name", ""
          }
