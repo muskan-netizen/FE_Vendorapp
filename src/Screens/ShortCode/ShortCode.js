@@ -394,7 +394,7 @@ export default function ShortCode({ route, navigation }) {
       .then((res) => {
         console.log(res, '<====headerResponse');
         updateState({ changeInShortCode: false });
-        homeData(res.data);
+        {!!appIds.doortaq ?  navigateToNextScreen() : homeData(res.data)}
       })
       .catch((error) => {
         console.log(error, 'error>>>error>>error');
@@ -497,6 +497,11 @@ export default function ShortCode({ route, navigation }) {
   };
 
   const homeData = (res) => {
+    console.log( {
+      code: res?.profile?.code,
+      currency: res?.currencies?.find((x) => x.is_primary).currency_id,
+      language: res?.languages?.find((x) => x.is_primary).language_id,
+    },'sjdfjdfsdfsdg>>');
     actions
       .homeData(
         {},
