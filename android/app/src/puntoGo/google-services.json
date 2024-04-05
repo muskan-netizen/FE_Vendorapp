@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "220999896507",
+    "project_id": "puntogo-vendor",
+    "storage_bucket": "puntogo-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220999896507:android:e5d7ccfd45def56c4c089e",
+        "android_client_info": {
+          "package_name": "com.app.puntoGo.vendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBA1gfhd7TY8kqc-Wb2iJZYQxRfysEAl_M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
