@@ -68,6 +68,12 @@ export default function ShortCode({ route, navigation }) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.ventusInternational:
+              updateState({
+                shortCode: shortCodes.ventusInternational,
+                isShortcodePrefilled: true,
+              });
+              break;
       }
     })();
   }, []);

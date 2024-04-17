@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>943171861420-hfii3tc131maqfdlsvv0vs1sqc9a29mn.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.943171861420-hfii3tc131maqfdlsvv0vs1sqc9a29mn</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>943171861420-4c7fb0sg9l1m42q24aqrjrkn9gggj2lc.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCtJDh7B3vUyM8Wr5vPKordf3vPJ-ubweo</string>
+	<key>GCM_SENDER_ID</key>
+	<string>943171861420</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.ventusInternational.vendor</string>
+	<key>PROJECT_ID</key>
+	<string>ventus-international</string>
+	<key>STORAGE_BUCKET</key>
+	<string>ventus-international.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:943171861420:ios:54d469ac921882fa919809</string>
+</dict>
+</plist>

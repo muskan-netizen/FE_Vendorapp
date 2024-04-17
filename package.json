@@ -5,6 +5,8 @@
   "scripts": {
     "puntoGo": "react-native run-android --variant=puntoGoDebug --appIdSuffix=vendor",
     "puntoGoRelease": "cd android && ./gradlew assemblepuntoGoRelease",
+    "ventusInternational": "react-native run-android --variant=ventusInternationalDebug --appIdSuffix=vendor",
+    "ventusInternationalRelease": "cd android && ./gradlew assembleventusInternationalRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
