@@ -5,6 +5,8 @@
   "scripts": {
     "puntoGo": "react-native run-android --variant=puntoGoDebug --appIdSuffix=vendor",
     "puntoGoRelease": "cd android && ./gradlew assemblepuntoGoRelease",
+    "goloba": "react-native run-android --variant=golobaDebug --appIdSuffix=vendor",
+    "golobaRelease": "cd android && ./gradlew assemblegolobaRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

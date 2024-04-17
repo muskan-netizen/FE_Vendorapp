@@ -1,0 +1,12 @@
+#include "Pods/Target Support Files/Pods-available_pods-Goloba/Pods-available_pods-Goloba.release.xcconfig"
+
+PROJECT_APPLE_ID = 6498632185
+PROJECT_BUNDLE_ID = com.goloba.vendor
+PROJECT_APP_VERSION = 1.0
+PROJECT_BUILD_NUMBER = 1
+PROJECT_APP_NAME = Goloba Vendor
+PROJECT_GOOGLE_CLIENT_ID = 852510172868-d86dh21cia2nfdb6q69v1s47f62lnvk6.apps.googleusercontent.com
+PROJECT_GOOGLE_REVERSE_CLIENT_ID =com.googleusercontent.apps.852510172868-d86dh21cia2nfdb6q69v1s47f62lnvk6
+PROJECT_FACEBOOK_ID = 330961768556975
+PROJECT_PLIST = GolobaInfo
+PROJECT_GOOGLE_PLACE_KEY = AIzaSyB85kLYYOmuAhBUPd7odVmL6gnQsSGWU-4

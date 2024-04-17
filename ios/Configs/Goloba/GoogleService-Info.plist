@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>852510172868-d86dh21cia2nfdb6q69v1s47f62lnvk6.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.852510172868-d86dh21cia2nfdb6q69v1s47f62lnvk6</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>852510172868-3g4mv7okkr4n6et8tn270vn5nldnklqu.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAZWL7yiHKrk73T52WzvRg458QzaZWdvo8</string>
+	<key>GCM_SENDER_ID</key>
+	<string>852510172868</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.goloba.vendor</string>
+	<key>PROJECT_ID</key>
+	<string>goloba-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>goloba-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:852510172868:ios:378f46c771f9cbcc658b91</string>
+</dict>
+</plist>

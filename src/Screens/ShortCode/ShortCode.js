@@ -68,6 +68,12 @@ export default function ShortCode({ route, navigation }) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.goloba:
+            updateState({
+              shortCode: shortCodes.goloba,
+              isShortcodePrefilled: true,
+            });
+            break;
       }
     })();
   }, []);
@@ -103,13 +109,13 @@ export default function ShortCode({ route, navigation }) {
     if (!!res?.primary_language?.id) {
       header = {
         // code: 'be22d8',
-        code: '47f78e',
+        code: '40e2c2',
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: '47f78e',
+        code: '40e2c2',
       };
     }
 
