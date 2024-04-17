@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "943171861420",
+    "project_id": "ventus-international",
+    "storage_bucket": "ventus-international.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:943171861420:android:596dbd035431d637919809",
+        "android_client_info": {
+          "package_name": "com.ventusInternational.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "943171861420-4c7fb0sg9l1m42q24aqrjrkn9gggj2lc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ventusInternational.vendor",
+            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
+          }
+        },
+        {
+          "client_id": "943171861420-j0svqfu6veqtqbo1mhoeliigols0dl9f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ventusInternational.vendor",
+            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
+          }
+        },
+        {
+          "client_id": "943171861420-vd4u5al00mrnc34amiicm8uokrsl37ks.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ventusInternational.vendor",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "943171861420-3o8o1fjbk4uls6iuepj3dp1gjvqcod22.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfP6HvDArgjTVtGnQN0olWZsN1Dabff6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "943171861420-3o8o1fjbk4uls6iuepj3dp1gjvqcod22.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "943171861420-hfii3tc131maqfdlsvv0vs1sqc9a29mn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ventusInternational.vendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
