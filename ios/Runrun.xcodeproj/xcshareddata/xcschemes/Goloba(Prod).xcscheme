@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "84AD445A2BCFDC09009345F6"
+               BlueprintIdentifier = "84AD44922BCFE3A7009345F6"
                BuildableName = "Goloba.app"
                BlueprintName = "Goloba"
                ReferencedContainer = "container:Runrun.xcodeproj">
@@ -43,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "84AD445A2BCFDC09009345F6"
+            BlueprintIdentifier = "84AD44922BCFE3A7009345F6"
             BuildableName = "Goloba.app"
             BlueprintName = "Goloba"
             ReferencedContainer = "container:Runrun.xcodeproj">
@@ -60,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "84AD445A2BCFDC09009345F6"
+            BlueprintIdentifier = "84AD44922BCFE3A7009345F6"
             BuildableName = "Goloba.app"
             BlueprintName = "Goloba"
             ReferencedContainer = "container:Runrun.xcodeproj">
