@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 const shortCodes = {
   puntoGo: '47f78e',
   goloba:'40e2c2',
-  ventusInternational: 'dd125d',
+  ventusInternational:'dd125d',
 };
 
 const appIds = {
@@ -19,6 +19,7 @@ const appIds = {
     ios: 'com.ventusInternational.vendor',
     android: 'com.ventusInternational.vendor',
   }),
+  
 };
 
 export { appIds, shortCodes };

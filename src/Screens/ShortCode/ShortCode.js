@@ -115,13 +115,13 @@ export default function ShortCode({ route, navigation }) {
     if (!!res?.primary_language?.id) {
       header = {
         // code: 'be22d8',
-        code: '40e2c2',
+        code: 'dd125d',
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: '40e2c2',
+        code: 'dd125d',
       };
     }
 

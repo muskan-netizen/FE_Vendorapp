@@ -1,8 +1,8 @@
 //  export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
 ////  export const API_BASE_URL = 'https://puntogo-order.netsolutionindia.com/api/v1';
-// export const API_BASE_URL = 'https://ventusinternational.rostaging.com/api/v1';
+export const API_BASE_URL = 'https://ventusinternational.rostaging.com/api/v1';
  
- export const API_BASE_URL='https://goloba.rostaging.com/api/v1'
+//  export const API_BASE_URL='https://goloba.rostaging.com/api/v1'
 
 export const getApiUrl = (endpoint) => API_BASE_URL + endpoint;
 export const SEND_OTP = getApiUrl('/auth/sendOtp');
