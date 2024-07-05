@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "757585583823",
+    "project_id": "vonzuu-vendor",
+    "storage_bucket": "vonzuu-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757585583823:android:b79fb9f7dfdd97e8db21ba",
+        "android_client_info": {
+          "package_name": "com.vonzuu.vendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAe7jtxnDUXA-Vw47rgwuVx1Kk4_Q_L4YA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

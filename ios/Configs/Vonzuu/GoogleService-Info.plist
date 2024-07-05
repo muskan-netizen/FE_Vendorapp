@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>757585583823-otef189m5b9jp8v41hmspke04pb1pbn7.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.757585583823-otef189m5b9jp8v41hmspke04pb1pbn7</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>757585583823-78bjtn4tom8qgtgqnqqsid8t7rudb9ub.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAyharBdwKlhczMJEEjKpkOEtAyvCYoNfI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>757585583823</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.vonzuu.vendor</string>
+	<key>PROJECT_ID</key>
+	<string>vonzuu-vendor</string>
+	<key>STORAGE_BUCKET</key>
+	<string>vonzuu-vendor.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:757585583823:ios:090a16c5b1637d5cdb21ba</string>
+</dict>
+</plist>

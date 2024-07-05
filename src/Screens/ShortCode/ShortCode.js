@@ -80,6 +80,12 @@ export default function ShortCode({ route, navigation }) {
               isShortcodePrefilled: true,
             });
             break;
+            case appIds.vonzuu:
+              updateState({
+                shortCode: shortCodes.vonzuu,
+                isShortcodePrefilled: true,
+              });
+              break;
       }
     })();
   }, []);

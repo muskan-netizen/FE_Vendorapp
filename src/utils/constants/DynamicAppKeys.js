@@ -4,6 +4,7 @@ const shortCodes = {
   puntoGo: '47f78e',
   goloba:'40e2c2',
   ventusInternational:'dd125d',
+  vonzuu:'afdb79'
 };
 
 const appIds = {
@@ -18,6 +19,10 @@ const appIds = {
   ventusInternational: Platform.select({
     ios: 'com.ventusInternational.vendor',
     android: 'com.ventusInternational.vendor',
+  }),
+  vonzuu: Platform.select({
+    ios: 'com.vonzuu.vendor',
+    android: 'com.vonzuu.vendor',
   }),
   
 };

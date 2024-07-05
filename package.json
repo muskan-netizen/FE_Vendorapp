@@ -9,6 +9,8 @@
     "ventusInternationalRelease": "cd android && ./gradlew assembleventusInternationalRelease",
     "goloba": "react-native run-android --variant=golobaDebug --appIdSuffix=vendor",
     "golobaRelease": "cd android && ./gradlew assemblegolobaRelease",
+    "vonzuu": "react-native run-android --variant=vonzuuDebug --appIdSuffix=vendor",
+    "vonzuuRelease": "cd android && ./gradlew assemblevonzuuRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

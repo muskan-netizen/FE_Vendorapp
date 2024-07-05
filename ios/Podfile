@@ -33,6 +33,10 @@ end
 target 'VentusInternational' do
 end
 
+#Vonzuu Target
+target 'Vonzuu' do
+end
+
 
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|
