@@ -11,6 +11,8 @@
     "golobaRelease": "cd android && ./gradlew assemblegolobaRelease",
     "vonzuu": "react-native run-android --variant=vonzuuDebug --appIdSuffix=vendor",
     "vonzuuRelease": "cd android && ./gradlew assemblevonzuuRelease",
+    "ezGas": "react-native run-android --variant=ezGasDebug --appIdSuffix=vendor",
+    "ezGasRelease": "cd android && ./gradlew assembleezGasRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

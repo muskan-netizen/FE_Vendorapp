@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "138533202939",
+    "project_id": "ezgasvendor",
+    "storage_bucket": "ezgasvendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138533202939:android:ef6e79db8361694fc8f95e",
+        "android_client_info": {
+          "package_name": "com.ezGas.vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "138533202939-vfg3hvurcok0pkt5nogg44ssa6ljd9si.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXGDp1tGrSDrTheP5s53Rcu3x1ymUxYbA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "138533202939-vfg3hvurcok0pkt5nogg44ssa6ljd9si.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "138533202939-42qqdsimq1a4q1upqvdrlk01vv62ct99.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ezGas.vendor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

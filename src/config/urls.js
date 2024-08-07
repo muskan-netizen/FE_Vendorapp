@@ -1,6 +1,6 @@
 //  export const API_BASE_URL = 'https://api.royoorders.com/api/v1';
 ////  export const API_BASE_URL = 'https://puntogo-order.netsolutionindia.com/api/v1';
-export const API_BASE_URL = 'https://vonzuu.rostaging.com/api/v1';
+export const API_BASE_URL = 'https://ezgas.rostaging.com/api/v1';
 
 //  export const API_BASE_URL='https://goloba.rostaging.com/api/v1'
 

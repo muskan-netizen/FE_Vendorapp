@@ -37,6 +37,11 @@ end
 target 'Vonzuu' do
 end
 
+#EzGas Target
+target 'EzGas' do
+end
+
+
 
 post_install do |installer|
   installer.pods_project.build_configurations.each do |config|

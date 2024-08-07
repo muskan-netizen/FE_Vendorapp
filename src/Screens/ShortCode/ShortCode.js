@@ -86,6 +86,12 @@ export default function ShortCode({ route, navigation }) {
                 isShortcodePrefilled: true,
               });
               break;
+              case appIds.ezGas:
+                updateState({
+                  shortCode: shortCodes.ezGas,
+                  isShortcodePrefilled: true,
+                });
+                break;
       }
     })();
   }, []);
@@ -121,13 +127,14 @@ export default function ShortCode({ route, navigation }) {
     if (!!res?.primary_language?.id) {
       header = {
         // code: 'be22d8',
-        code: 'dd125d',
+        code: 'a5c0ac',
+
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: 'dd125d',
+        code: 'a5c0ac',
       };
     }
 

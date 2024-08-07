@@ -4,7 +4,8 @@ const shortCodes = {
   puntoGo: '47f78e',
   goloba:'40e2c2',
   ventusInternational:'dd125d',
-  vonzuu:'afdb79'
+  vonzuu:'afdb79',
+  ezGas: 'a5c0ac',
 };
 
 const appIds = {
@@ -25,6 +26,11 @@ const appIds = {
     android: 'com.vonzuu.vendor',
   }),
   
+  ezGas: Platform.select({
+    ios: 'com.ezGas.vendorapp',
+    android: 'com.ezGas.vendor',
+  }),
+
 };
 
 export { appIds, shortCodes };
