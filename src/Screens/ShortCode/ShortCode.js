@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { Image, Linking, Text, View } from 'react-native';
-import { getBundleId } from 'react-native-device-info';
-import { MaterialIndicator } from 'react-native-indicators';
+import React, {useEffect, useState} from 'react';
+import {Image, Linking, Text, View} from 'react-native';
+import {getBundleId} from 'react-native-device-info';
+import {MaterialIndicator} from 'react-native-indicators';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 import RNFetchBlob from 'rn-fetch-blob';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
 import WrapperContainer from '../../Components/WrapperContainer';
@@ -19,15 +19,15 @@ import {
   moderateScaleVertical,
   width,
 } from '../../styles/responsiveSize';
-import { appIds, shortCodes } from '../../utils/constants/DynamicAppKeys';
-import { enums } from '../../utils/enums';
-import { getUrlRoutes, showError } from '../../utils/helperFunctions';
-import { getItem, setItem } from '../../utils/utils';
+import {appIds, shortCodes} from '../../utils/constants/DynamicAppKeys';
+import {enums} from '../../utils/enums';
+import {getUrlRoutes, showError} from '../../utils/helperFunctions';
+import {getItem, setItem} from '../../utils/utils';
 import styles from './styles';
 
 const fs = RNFetchBlob.fs;
 
-export default function ShortCode({ route, navigation }) {
+export default function ShortCode({route, navigation}) {
   const shortCodeParam = route?.params?.shortCodeParam;
   // alert(shortCodeParam)
   const [state, setState] = useState({
@@ -40,7 +40,7 @@ export default function ShortCode({ route, navigation }) {
     changeInShortCode: false,
     LoadingScreen: true,
   });
-  const { dispatch } = store;
+  const {dispatch} = store;
 
   const {
     shortCode,
@@ -50,11 +50,11 @@ export default function ShortCode({ route, navigation }) {
     isShortcodePrefilled,
     LoadingScreen,
   } = state;
-  const updateState = (data) => setState((state) => ({ ...state, ...data }));
-  const { appData, appStyle, currencies, languages } = useSelector(
-    (state) => state?.initBoot,
+  const updateState = data => setState(state => ({...state, ...data}));
+  const {appData, appStyle, currencies, languages} = useSelector(
+    state => state?.initBoot,
   );
-  const userData = useSelector((state) => state.auth.userData);
+  const userData = useSelector(state => state.auth.userData);
 
   useEffect(() => {
     console.log(getBundleId(), 'getBundleId()');
@@ -62,36 +62,42 @@ export default function ShortCode({ route, navigation }) {
     (async () => {
       const saveShortCode = await getItem('saveShortCode');
       switch (getBundleId()) {
-          case appIds.puntoGo:
-            updateState({
-              shortCode: shortCodes.puntoGo,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.ventusInternational:
-              updateState({
-                shortCode: shortCodes.ventusInternational,
-                isShortcodePrefilled: true,
-              });
-              break;
-            case appIds.goloba:
-            updateState({
-              shortCode: shortCodes.goloba,
-              isShortcodePrefilled: true,
-            });
-            break;
-            case appIds.vonzuu:
-              updateState({
-                shortCode: shortCodes.vonzuu,
-                isShortcodePrefilled: true,
-              });
-              break;
-              case appIds.ezGas:
-                updateState({
-                  shortCode: shortCodes.ezGas,
-                  isShortcodePrefilled: true,
-                });
-                break;
+        case appIds.puntoGo:
+          updateState({
+            shortCode: shortCodes.puntoGo,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.ventusInternational:
+          updateState({
+            shortCode: shortCodes.ventusInternational,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.goloba:
+          updateState({
+            shortCode: shortCodes.goloba,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.vonzuu:
+          updateState({
+            shortCode: shortCodes.vonzuu,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.ezGas:
+          updateState({
+            shortCode: shortCodes.ezGas,
+            isShortcodePrefilled: true,
+          });
+          break;
+        case appIds.palmasdelivers:
+          updateState({
+            shortCode: shortCodes.palmasdelivers,
+            isShortcodePrefilled: true,
+          });
+          break;
       }
     })();
   }, []);
@@ -104,7 +110,7 @@ export default function ShortCode({ route, navigation }) {
 
   const checkScreen = () => {
     initApiHit();
-    updateState({ isShortcodePrefilled: true });
+    updateState({isShortcodePrefilled: true});
   };
 
   const moveToNewScreen = (screenName, data) => () => {
@@ -113,7 +119,7 @@ export default function ShortCode({ route, navigation }) {
 
   //i did added in this fun signup page replace with tabroutes
   const _onSubmitShortCode = () => {
-    updateState({ isLoading: true });
+    updateState({isLoading: true});
     setTimeout(() => {
       initApiHit();
     }, 1000);
@@ -124,28 +130,30 @@ export default function ShortCode({ route, navigation }) {
 
     let header = {};
 
-    if (!!res?.primary_language?.id) {
+    if (res?.primary_language?.id) {
       header = {
         // code: 'be22d8',
-        code: 'a5c0ac',
+        code: '0d8c83',
 
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: 'a5c0ac',
+        code: '0d8c83',
       };
     }
 
     actions
       .initApp({}, header, false, null, null, true)
-      .then((res) => {
+      .then(res => {
         console.log(res, '<====headerResponse');
-        updateState({ changeInShortCode: false });
-        {!!appIds.doortaq ?  navigateToNextScreen() : homeData(res.data)}
+        updateState({changeInShortCode: false});
+        {
+          appIds.doortaq ? navigateToNextScreen() : homeData(res.data);
+        }
       })
-      .catch((error) => {
+      .catch(error => {
         console.log(error, 'error>>>error>>error');
 
         updateState({
@@ -200,11 +208,11 @@ export default function ShortCode({ route, navigation }) {
     }
   }
 
-  const handleNotiRedirectionForVendorApp = (deepLinkUrl) => {
+  const handleNotiRedirectionForVendorApp = deepLinkUrl => {
     if (deepLinkUrl != null) {
       navigation.navigate(navigationStrings.TABROUTESVENDORNEW, {
         screen: navigationStrings.ROYO_VENDOR_ORDER,
-        params: { index: 1 },
+        params: {index: 1},
       });
     } else {
       navigation.navigate(navigationStrings.TABROUTESVENDORNEW);
@@ -214,19 +222,19 @@ export default function ShortCode({ route, navigation }) {
   const navigateToNextScreen = (res, homeData) => {
     // return;
     if (enums.isVendorStandloneApp) {
-      if (!!userData?.auth_token) {
+      if (userData?.auth_token) {
         Linking.getInitialURL()
-          .then((link) => {
+          .then(link => {
             handleNotiRedirectionForVendorApp(link);
           })
-          .catch((err) => {
+          .catch(err => {
             console.log('checking deep link >>> 3232sdsd', err);
           });
       } else {
         navigation.navigate(navigationStrings.LOGIN);
       }
     } else {
-      getItem('firstTime').then((el) => {
+      getItem('firstTime').then(el => {
         if (!el && res.dynamic_tutorial && res.dynamic_tutorial.length > 0) {
           navigation.push(navigationStrings.APP_INTRO, {
             images: res.dynamic_tutorial,
@@ -234,10 +242,10 @@ export default function ShortCode({ route, navigation }) {
         } else {
           // navigation.push(navigationStrings.TAB_ROUTES);
           Linking.getInitialURL()
-            .then((link) => {
+            .then(link => {
               handleDynamicLink(link);
             })
-            .catch((err) => {
+            .catch(err => {
               console.log('checking deep link >>> 3232sdsd', err);
             });
         }
@@ -245,33 +253,36 @@ export default function ShortCode({ route, navigation }) {
     }
   };
 
-  const homeData = (res) => {
-    console.log( {
-      code: res?.profile?.code,
-      currency: res?.currencies?.find((x) => x.is_primary).currency_id,
-      language: res?.languages?.find((x) => x.is_primary).language_id,
-    },'sjdfjdfsdfsdg>>');
+  const homeData = res => {
+    console.log(
+      {
+        code: res?.profile?.code,
+        currency: res?.currencies?.find(x => x.is_primary).currency_id,
+        language: res?.languages?.find(x => x.is_primary).language_id,
+      },
+      'sjdfjdfsdfsdg>>',
+    );
     actions
       .homeData(
         {},
         {
           code: res?.profile?.code,
-          currency: res?.currencies?.find((x) => x.is_primary).currency_id,
-          language: res?.languages?.find((x) => x.is_primary).language_id,
+          currency: res?.currencies?.find(x => x.is_primary).currency_id,
+          language: res?.languages?.find(x => x.is_primary).language_id,
         },
         true,
       )
-      .then((homeData) => {
-        updateState({ isLoading: false, LoadingScreen: false });
+      .then(homeData => {
+        updateState({isLoading: false, LoadingScreen: false});
         navigateToNextScreen(res, homeData.data);
       })
-      .catch((error) => {
-        updateState({ isLoading: false });
+      .catch(error => {
+        updateState({isLoading: false});
         navigateToNextScreen(res, homeData.data);
       });
   };
 
-  const onOtpInput = (code) => {
+  const onOtpInput = code => {
     (async () => {
       updateState({
         isLoading: true,
@@ -299,9 +310,9 @@ export default function ShortCode({ route, navigation }) {
 
   useEffect(() => {
     if (shortCode?.length === 6) {
-      updateState({ isBtnDisabled: false });
+      updateState({isBtnDisabled: false});
     } else {
-      updateState({ isBtnDisabled: true });
+      updateState({isBtnDisabled: true});
     }
   }, [shortCode, isLoading]);
 
@@ -310,10 +321,10 @@ export default function ShortCode({ route, navigation }) {
       statusBarColor={colors.white}
       bgColor={colors.white}
       isLoadingB={isLoading}
-    // source={loaderOne}
+      // source={loaderOne}
     >
       {isShortcodePrefilled ? (
-        <View style={{ flex: 1 }}>
+        <View style={{flex: 1}}>
           <View
             style={{
               flex: 1,
@@ -325,13 +336,13 @@ export default function ShortCode({ route, navigation }) {
               height: '100%',
               backgroundColor: 'rgba(0,0,0,0.5',
             }}>
-            <View style={{ position: 'absolute', bottom: moderateScale(100) }}>
+            <View style={{position: 'absolute', bottom: moderateScale(100)}}>
               {LoadingScreen && (
                 <MaterialIndicator size={50} color={colors.greyMedium} />
               )}
             </View>
           </View>
-          <Image source={{ uri: 'Splash' }} style={{ flex: 1, zIndex: -1 }} />
+          <Image source={{uri: 'Splash'}} style={{flex: 1, zIndex: -1}} />
         </View>
       ) : (
         <View
@@ -340,18 +351,18 @@ export default function ShortCode({ route, navigation }) {
             flex: 1,
             marginTop: width / 3,
           }}>
-          <Image style={{ alignSelf: 'center' }} source={imagePath.logo} />
-          <View style={{ height: moderateScaleVertical(50) }} />
+          <Image style={{alignSelf: 'center'}} source={imagePath.logo} />
+          <View style={{height: moderateScaleVertical(50)}} />
           <Text style={styles.enterShortCode}>{strings.ENTER_SHORT_CODE}</Text>
-          <View style={{ height: 10 }} />
+          <View style={{height: 10}} />
           <Text style={styles.enterShortCode2}>
             {strings.ENTERSHORTCODEBELOW}
           </Text>
 
-          <View style={{ height: 10 }} />
+          <View style={{height: 10}} />
 
           <SmoothPinCodeInput
-            containerStyle={{ alignSelf: 'center' }}
+            containerStyle={{alignSelf: 'center'}}
             password
             mask={
               <View
@@ -360,7 +371,8 @@ export default function ShortCode({ route, navigation }) {
                   height: 10,
                   borderRadius: 25,
                   backgroundColor: 'blue',
-                }}></View>
+                }}
+              />
             }
             cellSize={width / 10}
             codeLength={6}
@@ -387,13 +399,13 @@ export default function ShortCode({ route, navigation }) {
             value={shortCode}
             autoFocus={false}
             keyboardType={'default'}
-            onTextChange={(shortCode) => updateState({ shortCode })}
-            onFulfill={(code) => onOtpInput(code)}
+            onTextChange={shortCode => updateState({shortCode})}
+            onFulfill={code => onOtpInput(code)}
           />
 
-          <View style={{ height: 20 }} />
+          <View style={{height: 20}} />
 
-          <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <View style={{flex: 1, justifyContent: 'flex-end'}}>
             <ButtonWithLoader
               // isLoading={isLoading}
               color={colors.black}
@@ -414,7 +426,7 @@ export default function ShortCode({ route, navigation }) {
             />
           </View>
 
-          <View style={{ height: 20 }} />
+          <View style={{height: 20}} />
         </View>
         // </KeyboardAwareScrollView>
       )}

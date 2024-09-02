@@ -1,11 +1,12 @@
-import { Platform } from 'react-native';
+import {Platform} from 'react-native';
 
 const shortCodes = {
   puntoGo: '47f78e',
-  goloba:'40e2c2',
-  ventusInternational:'dd125d',
-  vonzuu:'afdb79',
+  goloba: '40e2c2',
+  ventusInternational: 'dd125d',
+  vonzuu: 'afdb79',
   ezGas: 'a5c0ac',
+  palmasdelivers: '0d8c83',
 };
 
 const appIds = {
@@ -25,13 +26,14 @@ const appIds = {
     ios: 'com.vonzuu.vendor',
     android: 'com.vonzuu.vendor',
   }),
-  
   ezGas: Platform.select({
     ios: 'com.ezGas.vendorapp',
     android: 'com.ezGas.vendor',
   }),
-
+  palmasdelivers: Platform.select({
+    ios: 'com.palmasdelivers.vendor',
+    android: 'com.palmasdelivers.vendor',
+  }),
 };
 
-export { appIds, shortCodes };
-
+export {appIds, shortCodes};

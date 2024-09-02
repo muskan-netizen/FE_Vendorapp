@@ -268,7 +268,16 @@ android {
             resValue "string", "app_name", "EZGas Vendor"
             resValue "string", "host_name", ""
         }
-
+        palmasdelivers{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.palmasdelivers.vendor'
+            resValue "string", "app_name", "Palmas Delivers Vendor"
+            resValue "string", "host_name", ""
+        }
     }
    
 }
