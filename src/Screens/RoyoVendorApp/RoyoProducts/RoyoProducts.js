@@ -1,5 +1,5 @@
-import { cloneDeep, debounce, isEmpty, update } from 'lodash';
-import React, { useEffect, useRef, useState } from 'react';
+import {cloneDeep, debounce, isEmpty, update} from 'lodash';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   FlatList,
   Image,
@@ -12,8 +12,8 @@ import {
   Platform,
 } from 'react-native';
 import HTMLView from 'react-native-htmlview';
-import { SwipeListView } from 'react-native-swipe-list-view';
-import { useSelector } from 'react-redux';
+import {SwipeListView} from 'react-native-swipe-list-view';
+import {useSelector} from 'react-redux';
 import ButtonWithLoader from '../../../Components/ButtonWithLoader';
 import Header from '../../../Components/Header';
 import MultiScreen from '../../../Components/MultiScreen';
@@ -39,30 +39,26 @@ import ModalView from '../../../Components/Modal';
 import TextInputWithUnderlineAndLabel from '../../../Components/TextInputWithUnderlineAndLabel';
 import GradientButton from '../../../Components/GradientButton';
 import strings from '../../../constants/lang';
-import { loaderOne } from '../../../Components/Loaders/AnimatedLoaderFiles';
+import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import Modal from 'react-native-modal';
 import SelectVendorListModal from '../../../Components/SelectVendorListModal';
 import FastImage from 'react-native-fast-image';
 
+let dataLimit = 20;
+let vendorLimit = 50;
 
+const RoyoProducts = props => {
+  const {navigation} = props;
 
-let dataLimit = 20
-let vendorLimit = 50
-
-const RoyoProducts = (props) => {
-  const { navigation } = props;
-
-  const { storeSelectedVendor } = useSelector((state) => state?.order);
-  const { appData, themeColors, currencies, languages } = useSelector(
-    (state) => state?.initBoot,
+  const {storeSelectedVendor} = useSelector(state => state?.order);
+  const {appData, themeColors, currencies, languages} = useSelector(
+    state => state?.initBoot,
   );
 
-  
-
-  const [availVendor, setAvailVendor] = useState([])
-  const [categories, setCategories] = useState([])
-  const [data, setData] = useState([])
-  const [availCategory, setAvailCategory] = useState({})
+  const [availVendor, setAvailVendor] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [data, setData] = useState([]);
+  const [availCategory, setAvailCategory] = useState({});
 
   const [state, setState] = useState({
     activeIndex: 0,
@@ -105,164 +101,168 @@ const RoyoProducts = (props) => {
     isVendorSelectModal,
   } = state;
 
-
-  const updateState = (data) => setState((state) => ({ ...state, ...data }));
-  console.log("store selected vendor", skuDefault)
+  const updateState = data => setState(state => ({...state, ...data}));
+  console.log('store selected vendor', skuDefault);
   //all these ref.. using for pagination
 
   //using in getAllVendorData method
-  const dataPage = useRef(1)
-  const dataLoadMore = useRef(true)
+  const dataPage = useRef(1);
+  const dataLoadMore = useRef(true);
   //using in fetchAllVendors method
-  const vendorPage = useRef(1)
-  const vendorLoadMore = useRef(true)
+  const vendorPage = useRef(1);
+  const vendorLoadMore = useRef(true);
 
   //all ref.. value reset
   useEffect(() => {
     const focus = navigation.addListener('focus', () => {
-      dataPage.current = 1
-      vendorPage.current = 1
-      vendorLoadMore.current = true
-      dataLoadMore.current = true
+      dataPage.current = 1;
+      vendorPage.current = 1;
+      vendorLoadMore.current = true;
+      dataLoadMore.current = true;
     });
     const blur = navigation.addListener('blur', () => {
-      dataPage.current = 1
-      vendorPage.current = 1
-      vendorLoadMore.current = true
-      dataLoadMore.current = true
+      dataPage.current = 1;
+      vendorPage.current = 1;
+      vendorLoadMore.current = true;
+      dataLoadMore.current = true;
     });
     return focus, blur;
   }, []);
 
-
   useEffect(() => {
-    fetchAllVendors() //fetch all vendors bydefault
-    getAllVendorData(storeSelectedVendor) //fetch only selected vendor products
-    getAllvendorCategories()
-  }, [])
+    fetchAllVendors(); //fetch all vendors bydefault
+    getAllVendorData(storeSelectedVendor); //fetch only selected vendor products
+    getAllvendorCategories();
+  }, []);
 
   const fetchAllVendors = async () => {
-    console.log("api hit fetchAllVendors")
-    let query = `?limit=${vendorLimit}&page=${vendorPage.current}`
+    console.log('api hit fetchAllVendors');
+    let query = `?limit=${vendorLimit}&page=${vendorPage.current}`;
     let headers = {
       code: appData?.profile?.code,
       currency: currencies?.primary_currency?.id,
       language: languages?.primary_language?.id,
-    }
-    console.log("fetchAllVendors query", query)
+    };
+    console.log('fetchAllVendors query', query);
     try {
-      const res = await actions.storeVendors(query, headers)
-      console.log("available vendors res", res)
-      if (res.data.data.length == 0) { //if data empty then we stop pagination
-        vendorLoadMore.current = false
+      const res = await actions.storeVendors(query, headers);
+      console.log('available vendors res', res);
+      if (res.data.data.length == 0) {
+        //if data empty then we stop pagination
+        vendorLoadMore.current = false;
       }
       if (!!res?.data && res.data.data.length > 0) {
-        let meregeData = vendorPage.current == 1 ? res?.data?.data : [...availVendor, ...res?.data?.data]
-        setAvailVendor(meregeData)
+        let meregeData =
+          vendorPage.current == 1
+            ? res?.data?.data
+            : [...availVendor, ...res?.data?.data];
+        setAvailVendor(meregeData);
       }
     } catch (error) {
-      console.log('error riased', error)
-      showError(error?.message)
+      console.log('error riased', error);
+      showError(error?.message);
     }
-  }
+  };
 
-
-  const getAllVendorData = async (vendor) => {
-    console.log("api hit getAllVendorData")
+  const getAllVendorData = async vendor => {
+    console.log('api hit getAllVendorData');
     try {
-      let query = `/${vendor?.id}?limit=${dataLimit}&page=${dataPage.current}`
+      let query = `/${vendor?.id}?limit=${dataLimit}&page=${dataPage.current}`;
       let header = {
         code: appData?.profile?.code,
         currency: currencies?.primary_currency?.id,
         language: languages?.primary_language?.id,
+      };
+      console.log('sending query get allvendor data', query);
+      const res = await actions.allVendorData(query, header);
+      console.log('res data+++++', res);
+      if (res.data.data.length == 0) {
+        // if data empty then we stop pagination
+        dataLoadMore.current = false;
       }
-      console.log("sending query get allvendor data", query)
-      const res = await actions.allVendorData(query, header)
-      console.log("res data+++++", res)
-      if (res.data.data.length == 0) { // if data empty then we stop pagination
-        dataLoadMore.current = false
-      }
-      let meregeData = dataPage.current == 1 ? res.data.data : [...data, ...res.data.data]
-      setData(meregeData)
-      updateState({ isLoading: false, isRefreshing: false })
+      let meregeData =
+        dataPage.current == 1 ? res.data.data : [...data, ...res.data.data];
+      setData(meregeData);
+      updateState({isLoading: false, isRefreshing: false});
     } catch (error) {
-      console.log("error riased", error)
-      updateState({ isLoading: false, isRefreshing: false })
+      console.log('error riased', error);
+      updateState({isLoading: false, isRefreshing: false});
     }
-  }
-
-
+  };
 
   const getAllvendorCategories = async () => {
-    console.log("api hit getAllvendorCategories")
+    console.log('api hit getAllvendorCategories');
     try {
-      let query = `/${storeSelectedVendor?.id}?limit=1000&page=1`
+      let query = `/${storeSelectedVendor?.id}?limit=1000&page=1`;
       let header = {
         code: appData?.profile?.code,
         currency: currencies?.primary_currency?.id,
         language: languages?.primary_language?.id,
-      }
-      const res = await actions.allVendorCategories(query, header)
-      console.log("res categories+++++", res)
-      setCategories(res.data.data)
+      };
+      const res = await actions.allVendorCategories(query, header);
+      console.log('res categories+++++', res);
+      setCategories(res.data.data);
     } catch (error) {
-      console.log("error riased", error)
+      console.log('error riased', error);
     }
-  }
+  };
 
-  const selectedCategory = async (item) => {
-    dataPage.current = 1
-    vendorPage.current = 1
-    vendorLoadMore.current = true
-    dataLoadMore.current = true
-    setAvailCategory(item)
-    updateState({ isLoading: true })
-    await getCategoryProducts(storeSelectedVendor, item)
-    updateState({ activeIndex: 0, headerText: 'Products' })
-    updateState({ isLoading: false })
+  const selectedCategory = async item => {
+    dataPage.current = 1;
+    vendorPage.current = 1;
+    vendorLoadMore.current = true;
+    dataLoadMore.current = true;
+    setAvailCategory(item);
+    updateState({isLoading: true});
+    await getCategoryProducts(storeSelectedVendor, item);
+    updateState({activeIndex: 0, headerText: 'Products'});
+    updateState({isLoading: false});
   };
 
   const getCategoryProducts = async (vendor, category) => {
     try {
-      let query = `/${vendor?.id}?limit=${dataLimit}&page=${dataPage.current}&selected_category_id=${category.id}`
+      let query = `/${vendor?.id}?limit=${dataLimit}&page=${dataPage.current}&selected_category_id=${category.id}`;
       let header = {
         code: appData?.profile?.code,
         currency: currencies?.primary_currency?.id,
         language: languages?.primary_language?.id,
+      };
+      console.log('sending query get allvendor data', query);
+      const res = await actions.allVendorData(query, header);
+      console.log('res data+++++', res);
+      updateState({isLoading: false, isRefreshing: false});
+      if (res.data.data.length == 0) {
+        // if data empty then we stop pagination
+        dataLoadMore.current = false;
       }
-      console.log("sending query get allvendor data", query)
-      const res = await actions.allVendorData(query, header)
-      console.log("res data+++++", res)
-      updateState({ isLoading: false, isRefreshing: false })
-      if (res.data.data.length == 0) { // if data empty then we stop pagination
-        dataLoadMore.current = false
-      }
-      let meregeData = dataPage.current == 1 ? res.data.data : [...data, ...res.data.data]
-      setData(meregeData)
-      updateState({ isLoading: false, isRefreshing: false })
+      let meregeData =
+        dataPage.current == 1 ? res.data.data : [...data, ...res.data.data];
+      setData(meregeData);
+      updateState({isLoading: false, isRefreshing: false});
     } catch (error) {
-      console.log("error riased", error)
-      updateState({ isLoading: false, isRefreshing: false })
+      console.log('error riased', error);
+      updateState({isLoading: false, isRefreshing: false});
     }
-  }
+  };
 
   const updateIsLiveStatus = (id, status) => {
     console.log('statusstatus', status);
     console.log('statusstatus', status == 1 ? 0 : 1);
-    actions.postVendorProductStatusUpdate(
-      {
-        is_live: status == 1 ? 0 : 1,
-        product_id: id,
-      },
-      {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      },
-    )
-      .then((res) => {
+    actions
+      .postVendorProductStatusUpdate(
+        {
+          is_live: status == 1 ? 0 : 1,
+          product_id: id,
+        },
+        {
+          code: appData?.profile?.code,
+          currency: currencies?.primary_currency?.id,
+          language: languages?.primary_language?.id,
+        },
+      )
+      .then(res => {
         let temp = cloneDeep(data);
-        temp = temp.map((el) => {
+        temp = temp.map(el => {
           if (el.id == id) {
             el.is_live = status == 1 ? 0 : 1;
             return el;
@@ -270,13 +270,13 @@ const RoyoProducts = (props) => {
             return el;
           }
         });
-        setData(temp)
+        setData(temp);
       })
       .catch(errorMethod);
   };
 
   const renderItem = (data, rowMap) => {
-    const { item } = data;
+    const {item} = data;
     return (
       <View style={styles.itemBox}>
         <TouchableOpacity
@@ -286,7 +286,7 @@ const RoyoProducts = (props) => {
               isVendor: true,
             })
           }
-          style={{ alignSelf: 'center' }}>
+          style={{alignSelf: 'center'}}>
           {!isEmpty(item?.media) && (
             <FastImage
               style={styles.imageStyle}
@@ -297,22 +297,22 @@ const RoyoProducts = (props) => {
                   '500/500',
                 ),
                 priority: FastImage.priority.high,
-                cache: FastImage.cacheControl.immutable
+                cache: FastImage.cacheControl.immutable,
               }}
             />
           )}
         </TouchableOpacity>
-        <View style={{ flex: 1 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{flex: 1}}>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             {/* <View style={{flex: 1, }}> */}
             <Text
               numberOfLines={1}
-              style={[styles.font16medium, { textTransform: 'capitalize' }]}>
+              style={[styles.font16medium, {textTransform: 'capitalize'}]}>
               {item.translation[0]?.title}
             </Text>
 
             {/* </View> */}
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Text style={styles.font16Semibold}>{strings.IN_STOCK}</Text>
               <TouchableOpacity
                 onPress={() => updateIsLiveStatus(item.id, item.is_live)}>
@@ -333,7 +333,7 @@ const RoyoProducts = (props) => {
             </Text>
           ) : null}
 
-          <View style={{ marginTop: 10 }}>
+          <View style={{marginTop: 10}}>
             <HTMLView
               value={
                 item?.translation[0]?.body_html
@@ -352,8 +352,8 @@ const RoyoProducts = (props) => {
             }}>
             {item.variant[0]?.price
               ? `${currencies?.primary_currency?.symbol} ${Number(
-                item.variant[0]?.price,
-              ).toFixed(2)}`
+                  item.variant[0]?.price,
+                ).toFixed(2)}`
               : ''}
           </Text>
         </View>
@@ -361,17 +361,16 @@ const RoyoProducts = (props) => {
     );
   };
 
-  const selectedOrder = (index) => {
+  const selectedOrder = index => {
     if (index == 0) {
-      updateState({ activeIndex: index, headerText: 'Products' })
-    }
-    else {
-      updateState({ activeIndex: index, headerText: 'Categories' })
-      getAllvendorCategories()
+      updateState({activeIndex: index, headerText: 'Products'});
+    } else {
+      updateState({activeIndex: index, headerText: 'Categories'});
+      getAllvendorCategories();
     }
   };
 
-  const errorMethod = (error) => {
+  const errorMethod = error => {
     updateState({
       isLoading: false,
       isRefreshing: false,
@@ -383,23 +382,21 @@ const RoyoProducts = (props) => {
 
   //Pull to refresh
   const handleRefresh = () => {
-    dataPage.current = 1
-    vendorPage.current = 1
-    vendorLoadMore.current = true
-    dataLoadMore.current = true
-    getAllVendorData(storeSelectedVendor)
-    updateState({ isRefreshing: true });
+    dataPage.current = 1;
+    vendorPage.current = 1;
+    vendorLoadMore.current = true;
+    dataLoadMore.current = true;
+    getAllVendorData(storeSelectedVendor);
+    updateState({isRefreshing: true});
   };
 
   //pagination of data
-  const onEndReached = ({ distanceFromEnd }) => {
-   
+  const onEndReached = ({distanceFromEnd}) => {
     if (dataLoadMore.current) {
-      console.log('heriyreyhfi')
-      updateState({isLoading:true})
-      dataPage.current = dataPage.current + 1
-      getAllVendorData(storeSelectedVendor)
-      
+      console.log('heriyreyhfi');
+      updateState({isLoading: true});
+      dataPage.current = dataPage.current + 1;
+      getAllVendorData(storeSelectedVendor);
     }
   };
 
@@ -408,80 +405,79 @@ const RoyoProducts = (props) => {
     trailing: false,
   });
 
-
-
-  const renderCatogry = ({ item, index }) => {
-
+  const renderCatogry = ({item, index}) => {
     // let imageUri = getImageUrl(item.cat_image.proxy_url, '2000/')
-    const imageUrl = !!item?.cat_image?.proxy_url
-    ? getImageUrl(
-      item?.cat_image?.image_fit,
-      item?.cat_image?.image_path,
-      '200/200',
-    )
-    : getImageUrl(item.image.image_fit, item.image.image_path, '200/200');
-    console.log(imageUrl,'jsabdfkjbdsfk');
-    
-   return <View
-      key={index}
-      style={{
-        marginBottom: moderateScaleVertical(16),
-        marginLeft:
-          width > 600
-            ? index % 5
-              ? moderateScale(10)
-              : 0
-            : index % 3
+    const imageUrl = item?.cat_image?.proxy_url
+      ? getImageUrl(
+          item?.cat_image?.image_fit,
+          item?.cat_image?.image_path,
+          '200/200',
+        )
+      : getImageUrl(item.image.image_fit, item.image.image_path, '200/200');
+    console.log(imageUrl, 'jsabdfkjbdsfk');
+
+    return (
+      <View
+        key={index}
+        style={{
+          marginBottom: moderateScaleVertical(16),
+          marginLeft:
+            width > 600
+              ? index % 5
+                ? moderateScale(10)
+                : 0
+              : index % 3
               ? moderateScale(10)
               : 0,
-      }}>
-      {/* {console.log(item ,'mshdbfjdhsfbjdh',`${item.cat_image.proxy_url}200/200${item.cat_image.image_path}` )} */}
+        }}>
+        {/* {console.log(item ,'mshdbfjdhsfbjdh',`${item.cat_image.proxy_url}200/200${item.cat_image.image_path}` )} */}
 
-      <TouchableOpacity
-        // disabled
-        onPress={() => selectedCategory(item)}
-        style={styles.categoryItem}>
-        <FastImage
+        <TouchableOpacity
+          // disabled
+          onPress={() => selectedCategory(item)}
+          style={styles.categoryItem}>
+          <FastImage
+            style={{
+              resizeMode: 'center',
+              width:
+                width > 600
+                  ? (width - moderateScale(173)) / 5
+                  : (width - moderateScale(112)) / 3,
+              height:
+                width > 600
+                  ? (width - moderateScale(203)) / 5
+                  : (width - moderateScale(152)) / 3,
+              borderRadius: moderateScale(7),
+            }}
+            source={
+              item.cat_image && item.cat_image.proxy_url
+                ? {
+                    uri: `${item.cat_image.proxy_url}200/200${item.cat_image.image_path}`,
+                    cache: FastImage.cacheControl.immutable,
+                    priority: FastImage.priority.high,
+                  }
+                : imagePath.testingImageRoyo
+            }
+          />
+        </TouchableOpacity>
+        <Text
           style={{
-            resizeMode: 'center',
+            textAlign: 'center',
             width:
               width > 600
                 ? (width - moderateScale(173)) / 5
                 : (width - moderateScale(112)) / 3,
-            height:
-              width > 600
-                ? (width - moderateScale(203)) / 5
-                : (width - moderateScale(152)) / 3,
-            borderRadius: moderateScale(7),
-          }}
-          source={
-            item.cat_image && item.cat_image.proxy_url
-              ? {
-                uri: `${item.cat_image.proxy_url}200/200${item.cat_image.image_path}`,
-                cache: FastImage.cacheControl.immutable,
-                priority: FastImage.priority.high
-              }
-              : imagePath.testingImageRoyo
-          }
-        />
-      </TouchableOpacity>
-      <Text
-        style={{
-          textAlign: 'center',
-          width:
-            width > 600
-              ? (width - moderateScale(173)) / 5
-              : (width - moderateScale(112)) / 3,
-          textTransform: 'capitalize',
-        }}>
-        {item.name}
-      </Text>
-    </View>
-};
+            textTransform: 'capitalize',
+          }}>
+          {item.name}
+        </Text>
+      </View>
+    );
+  };
 
   const _reDirectToVendorList = () => {
-    vendorPage.current = 1
-    updateState({ isVendorSelectModal: true });
+    vendorPage.current = 1;
+    updateState({isVendorSelectModal: true});
   };
 
   const onCloseModal = () => {
@@ -507,7 +503,9 @@ const RoyoProducts = (props) => {
     } else if (productSlug == '') {
       alert('Please enter url slug');
       return false;
-    } else return true;
+    } else {
+      return true;
+    }
   };
 
   const onAddProduct = () => {
@@ -521,19 +519,20 @@ const RoyoProducts = (props) => {
     });
 
     const data = {};
-    data['product_name'] = productName;
-    data['category_id'] = selectedVendorCategory?.id;
-    data['sku'] = productSKU;
-    data['url_slug'] = productSlug;
-    data['vendor_id'] = storeSelectedVendor?.id;
+    data.product_name = productName;
+    data.category_id = selectedVendorCategory?.id;
+    data.sku = productSKU;
+    data.url_slug = productSlug;
+    data.vendor_id = storeSelectedVendor?.id;
 
     console.log('check add product api data >>', data);
-    actions.addVendorProduct(data, {
-      code: appData?.profile?.code,
-      currency: currencies?.primary_currency?.id,
-      language: languages?.primary_language?.id,
-    })
-      .then((res) => {
+    actions
+      .addVendorProduct(data, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+      })
+      .then(res => {
         updateState({
           isAddProductLoading: false,
           isAddProductModal: false,
@@ -548,7 +547,7 @@ const RoyoProducts = (props) => {
           });
         }, 500);
       })
-      .catch((err) => {
+      .catch(err => {
         console.log(err);
         errorMethod(err);
       });
@@ -574,21 +573,21 @@ const RoyoProducts = (props) => {
             labelStyle={styles.labelStyle}
             placeholder={''}
             value={productName}
-            onChangeText={(text) => {
+            onChangeText={text => {
               updateState({
                 productName: text,
-                productSKU: !!skuDefault
+                productSKU: skuDefault
                   ? skuDefault.concat(text).replace(/ /g, '')
                   : '',
                 productSlug: text.replace(/ /g, ''),
               });
             }}
-            mainStyle={{ flex: 0.4 }}
+            mainStyle={{flex: 0.4}}
             placeholderTextColor={colors.textGreyB}
             txtInputStyle={styles.textInputStyle}
             autoFocus
           />
-          <View style={{ flex: 0.56 }}>
+          <View style={{flex: 0.56}}>
             <Text style={styles.labelStyle}>{strings.CATEGORY}</Text>
             <TouchableOpacity
               activeOpacity={0.7}
@@ -621,13 +620,13 @@ const RoyoProducts = (props) => {
                           }
                           style={styles.categoryItm}
                           key={String(indx)}>
-                          <Text style={{ flex: 0.95 }} numberOfLines={1}>
+                          <Text style={{flex: 0.95}} numberOfLines={1}>
                             {itm?.name}
                           </Text>
                           {selectedVendorCategory.id == itm.id && (
                             <Image
                               source={imagePath.tick2}
-                              style={{ tintColor: themeColors.primary_color }}
+                              style={{tintColor: themeColors.primary_color}}
                             />
                           )}
                         </TouchableOpacity>
@@ -658,28 +657,28 @@ const RoyoProducts = (props) => {
           labelStyle={styles.labelStyle}
           placeholder={'LocalMarket.Tshirt'}
           value={productSKU}
-          onChangeText={(text) => {
+          onChangeText={text => {
             updateState({
               productSKU: text,
             });
           }}
           placeholderTextColor={colors.textGreyB}
           txtInputStyle={styles.textInputStyle}
-          mainStyle={{ marginTop: moderateScale(5) }}
+          mainStyle={{marginTop: moderateScale(5)}}
         />
         <TextInputWithUnderlineAndLabel
           label={strings.URL_SLUG}
           labelStyle={styles.labelStyle}
           placeholder={strings.SLUG}
           value={productSlug}
-          onChangeText={(text) => {
+          onChangeText={text => {
             updateState({
               productSlug: text,
             });
           }}
           placeholderTextColor={colors.textGreyB}
           txtInputStyle={styles.textInputStyle}
-          mainStyle={{ marginTop: moderateScale(5) }}
+          mainStyle={{marginTop: moderateScale(5)}}
         />
         <ButtonWithLoader
           isLoading={isAddProductLoading}
@@ -698,44 +697,45 @@ const RoyoProducts = (props) => {
     );
   };
 
-  const onProductDelete = ({ item }) => {
+  const onProductDelete = ({item}) => {
     updateState({
       isLoading: true,
     });
 
-    actions.deleteVendorProduct(
-      { product_id: item?.id },
-      {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      },
-    )
-      .then((res) => {
+    actions
+      .deleteVendorProduct(
+        {product_id: item?.id},
+        {
+          code: appData?.profile?.code,
+          currency: currencies?.primary_currency?.id,
+          language: languages?.primary_language?.id,
+        },
+      )
+      .then(res => {
         showSuccess(res?.message);
         let temp = cloneDeep(data);
-        temp = temp.filter((el) => el.id != item?.id);
+        temp = temp.filter(el => el.id != item?.id);
         updateState({
           isLoadingB: true,
           isLoading: false,
         });
-        setData(temp)
+        setData(temp);
       })
       .catch(errorMethod);
   };
 
-  const onVendorSelect = (item) => {
+  const onVendorSelect = item => {
     //reset all pageNo and load more values
-    dataPage.current = 1
-    dataLoadMore.current = true
+    dataPage.current = 1;
+    dataLoadMore.current = true;
     // vendorPage.current = 1
     // vendorLoadMore.current = true
 
-    updateState({ isVendorSelectModal: false });
+    updateState({isVendorSelectModal: false});
     if (activeIndex == 0) {
-      getAllVendorData(item)
+      getAllVendorData(item);
     } else {
-      getAllvendorCategories()
+      getAllvendorCategories();
     }
     setTimeout(() => {
       actions.savedSelectedVendor(item);
@@ -744,17 +744,18 @@ const RoyoProducts = (props) => {
 
   const onEndReachedVendor = () => {
     if (vendorLoadMore.current) {
-      vendorPage.current = vendorPage.current + 1
-      fetchAllVendors()
+      vendorPage.current = vendorPage.current + 1;
+      fetchAllVendors();
     }
-    console.log("end reached")
-  }
+    console.log('end reached');
+  };
 
   return (
     <WrapperContainer isLoadingB={isLoading} source={loaderOne}>
       <Header
-        centerTitle={`${headerText} ${!isEmpty(storeSelectedVendor) ? `| ${storeSelectedVendor?.name}` : ''
-          } `}
+        centerTitle={`${headerText} ${
+          !isEmpty(storeSelectedVendor) ? `| ${storeSelectedVendor?.name}` : ''
+        } `}
         noLeftIcon
         onPressCenterTitle={() => _reDirectToVendorList()}
         onPressImageAlongwithTitle={() => _reDirectToVendorList()}
@@ -764,9 +765,9 @@ const RoyoProducts = (props) => {
 
       <View style={styles.container}>
         <MultiScreen
-          tabTextStyle={{ marginTop: moderateScaleVertical(0) }}
+          tabTextStyle={{marginTop: moderateScaleVertical(0)}}
           screenName={topTabs}
-          selectedScreen={(index) => selectedOrder(index)}
+          selectedScreen={index => selectedOrder(index)}
           selectedScreenIndex={activeIndex}
           scrollEnabled={topTabs.length > 4 ? true : false}
           mainViewStyle={{
@@ -821,7 +822,8 @@ const RoyoProducts = (props) => {
                         navigationStrings.ROYO_VENDOR_ADD_PRODUCT,
                         {
                           productDetail: data.item,
-                          onCallBack: () => getAllVendorData(storeSelectedVendor),
+                          onCallBack: () =>
+                            getAllVendorData(storeSelectedVendor),
                         },
                       );
                     }}
@@ -840,11 +842,13 @@ const RoyoProducts = (props) => {
               onPress={() =>
                 updateState({
                   isAddProductModal: true,
-                  skuDefault:storeSelectedVendor?.name ?`${storeSelectedVendor?.name.replace(/ /g, '')}.`:'',
+                  skuDefault: storeSelectedVendor?.name
+                    ? `${storeSelectedVendor?.name.replace(/ /g, '')}.`
+                    : '',
                 })
               }
               btnStyle={styles.productBtn}
-              btnTextStyle={{ color: colors.black }}
+              btnTextStyle={{color: colors.black}}
               btnText={`+ ${strings.PRODUCT}`}
             />
           </View>
@@ -885,7 +889,7 @@ const RoyoProducts = (props) => {
         topCustomComponent={false}
         leftIcon={false}
         rightIcon={imagePath.ic_cross}
-        rightIconStyle={{ tintColor: colors.black }}
+        rightIconStyle={{tintColor: colors.black}}
       />
 
       <Modal
@@ -893,11 +897,11 @@ const RoyoProducts = (props) => {
         style={{
           margin: 0,
         }}>
-        <View style={{ flex: 1, backgroundColor: colors.white }}>
+        <View style={{flex: 1, backgroundColor: colors.white}}>
           <SelectVendorListModal
             vendorList={availVendor}
-            onCloseModal={() => updateState({ isVendorSelectModal: false })}
-            onVendorSelect={(item) => onVendorSelect(item)}
+            onCloseModal={() => updateState({isVendorSelectModal: false})}
+            onVendorSelect={item => onVendorSelect(item)}
             selectedVendor={storeSelectedVendor}
             onEndReachedVendor={onEndReachedVendor}
           />

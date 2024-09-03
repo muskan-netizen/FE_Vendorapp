@@ -21,7 +21,7 @@ import {isEmpty} from 'lodash';
 import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import strings from '../../../constants/lang';
 
-const RoyoTransactions = (props) => {
+const RoyoTransactions = props => {
   const {navigation} = props;
 
   const [state, setState] = useState({
@@ -48,11 +48,11 @@ const RoyoTransactions = (props) => {
     totalAmtRecieved,
   } = state;
   const {appData, currencies, languages} = useSelector(
-    (state) => state?.initBoot,
+    state => state?.initBoot,
   );
-  const updateState = (data) => setState((state) => ({...state, ...data}));
+  const updateState = data => setState(state => ({...state, ...data}));
 
-  const {storeSelectedVendor} = useSelector((state) => state?.order);
+  const {storeSelectedVendor} = useSelector(state => state?.order);
   useEffect(() => {
     updateState({
       // selectedTab: null,
@@ -75,7 +75,7 @@ const RoyoTransactions = (props) => {
     });
   };
   const _getListOfVendor = () => {
-    let vendordId = !!storeSelectedVendor?.id
+    let vendordId = storeSelectedVendor?.id
       ? storeSelectedVendor?.id
       : selectedVendor?.id
       ? selectedVendor?.id
@@ -90,13 +90,13 @@ const RoyoTransactions = (props) => {
           language: languages?.primary_language?.id,
         },
       )
-      .then((res) => {
+      .then(res => {
         console.log('vendor orders res', res);
         updateState({
           vendor_list: res.data.vendor_list,
-          selectedVendor: !!storeSelectedVendor?.id
+          selectedVendor: storeSelectedVendor?.id
             ? storeSelectedVendor
-            : res.data.vendor_list.find((x) => x.is_selected),
+            : res.data.vendor_list.find(x => x.is_selected),
           isLoading: false,
           isRefreshing: false,
         });
@@ -104,7 +104,7 @@ const RoyoTransactions = (props) => {
       .catch(errorMethod);
   };
 
-  const _getVendorTransactions = (index) => {
+  const _getVendorTransactions = index => {
     updateState({isLoading: true});
     let vendordId = !isEmpty(storeSelectedVendor)
       ? storeSelectedVendor?.id
@@ -118,10 +118,10 @@ const RoyoTransactions = (props) => {
     }
     const data = {};
 
-    data['vendor_id'] = vendordId;
+    data.vendor_id = vendordId;
 
     /** Type : complete, pending, refund */
-    data['type'] = index == 2 ? 'refund' : index == 1 ? 'pending' : 'complete';
+    data.type = index == 2 ? 'refund' : index == 1 ? 'pending' : 'complete';
     console.log('check vendor params in transactions >>', data);
     actions
       .getVendorTransactions(data, {
@@ -129,7 +129,7 @@ const RoyoTransactions = (props) => {
         currency: currencies?.primary_currency?.id,
         language: languages?.primary_language?.id,
       })
-      .then((res) => {
+      .then(res => {
         console.log('vendor transactions result >> ', res);
         console.log('vendor transactions active index', index);
         updateState({
@@ -156,7 +156,7 @@ const RoyoTransactions = (props) => {
       .catch(errorMethod);
   };
 
-  const errorMethod = (error) => {
+  const errorMethod = error => {
     updateState({isLoading: false, isRefreshing: false});
     showError(error?.message || error?.error);
   };
@@ -168,7 +168,7 @@ const RoyoTransactions = (props) => {
     // imagePath.icoTimeOrder,
   ];
 
-  const selectedOrder = (index) => {
+  const selectedOrder = index => {
     updateState({activeIndex: index});
     _getVendorTransactions(index);
   };
@@ -251,7 +251,7 @@ const RoyoTransactions = (props) => {
             marginTop: moderateScaleVertical(0),
           }}
           screenName={['Completed', 'Pending', 'Refunds', '', '']}
-          selectedScreen={(index) => selectedOrder(index)}
+          selectedScreen={index => selectedOrder(index)}
           selectedScreenIndex={activeIndex}
         />
 
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   transactionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: moderateScaleVertical(10),
+    marginVertical: moderateScaleVertical(16),
   },
   transactionBody: {
     paddingTop: moderateScaleVertical(24),

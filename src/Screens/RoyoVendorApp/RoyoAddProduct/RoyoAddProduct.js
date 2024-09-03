@@ -1,5 +1,5 @@
-import { cloneDeep, isEmpty, update } from 'lodash';
-import React, { useEffect, useRef, useState } from 'react';
+import {cloneDeep, isEmpty, update} from 'lodash';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   Image,
   ImageBackground,
@@ -12,17 +12,17 @@ import {
 } from 'react-native';
 import ActionSheet from 'react-native-actionsheet';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { useSelector } from 'react-redux';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {useSelector} from 'react-redux';
 import ToggleSwitch from 'toggle-switch-react-native';
 import CustomDropDownWIthLabel from '../../../Components/CustomDropDownWIthLabel';
 import GradientButton from '../../../Components/GradientButton';
 import Header from '../../../Components/Header';
-import { loaderOne } from '../../../Components/Loaders/AnimatedLoaderFiles';
+import {loaderOne} from '../../../Components/Loaders/AnimatedLoaderFiles';
 import TextInputWithUnderlineAndLabel from '../../../Components/TextInputWithUnderlineAndLabel';
 import WrapperContainer from '../../../Components/WrapperContainer';
 import imagePath from '../../../constants/imagePath';
-import strings, { changeLaguage } from '../../../constants/lang';
+import strings, {changeLaguage} from '../../../constants/lang';
 import actions from '../../../redux/actions';
 import colors from '../../../styles/colors';
 import fontFamily from '../../../styles/fontFamily';
@@ -31,26 +31,29 @@ import {
   moderateScale,
   moderateScaleVertical,
   textScale,
+  verticalScale,
   width,
 } from '../../../styles/responsiveSize';
-import { cameraHandler } from '../../../utils/commonFunction';
+import {cameraHandler} from '../../../utils/commonFunction';
 import {
   getImageUrl,
   showError,
   showSuccess,
 } from '../../../utils/helperFunctions';
 import ModalDropdown from 'react-native-modal-dropdown';
-import { FlatList, TouchableHighlight } from 'react-native-gesture-handler';
-import { hitSlopProp } from '../../../styles/commonStyles';
+import {FlatList, TouchableHighlight} from 'react-native-gesture-handler';
+import {hitSlopProp} from '../../../styles/commonStyles';
 import ModalDropDownComp from '../../../Components/ModalDropDown';
 import ModalView from '../../../Components/Modal';
+import {getBundleId} from 'react-native-device-info';
+import {appIds} from '../../../utils/constants/DynamicAppKeys';
 
-const RoyoAddProduct = ({ route, navigation }) => {
+const RoyoAddProduct = ({route, navigation}) => {
   const paramData = route.params;
   const productDetailParam = paramData?.productDetail;
   console.log(productDetailParam, 'productDetailParamproductDetailParam');
-  const { appData, themeColors, currencies, languages } = useSelector(
-    (state) => state?.initBoot,
+  const {appData, themeColors, currencies, languages} = useSelector(
+    state => state?.initBoot,
   );
   const [state, setState] = useState({
     isLoading: true,
@@ -211,21 +214,22 @@ const RoyoAddProduct = ({ route, navigation }) => {
   }, [isLoading, isVarientImageDeleted]);
 
   const getVendorProductDetailByID = () => {
-    console.log("productDetailParamproductDetailParam", productDetailParam)
-    actions.getVendorProductDetail(
-      {
-        // product_id: '233',
-        product_id: productDetailParam?.id || '',
-      },
-      {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      },
-    )
-      .then((res) => {
+    console.log('productDetailParamproductDetailParam', productDetailParam);
+    actions
+      .getVendorProductDetail(
+        {
+          // product_id: '233',
+          product_id: productDetailParam?.id || '',
+        },
+        {
+          code: appData?.profile?.code,
+          currency: currencies?.primary_currency?.id,
+          language: languages?.primary_language?.id,
+        },
+      )
+      .then(res => {
         const productInfo = res?.data?.product_detail;
-        console.log(productInfo, 'productDetails<<<<<');
+        console.log(productInfo, res, 'productDetails<<<<<');
         console.log(productDetailParam, 'productDetails<<<<<');
         updateState({
           isLoading: false,
@@ -244,12 +248,12 @@ const RoyoAddProduct = ({ route, navigation }) => {
             productInfo?.primary.body_html != null
               ? productInfo?.primary.body_html
               : productDetailParam?.translation
-                ? productDetailParam?.translation[0]?.body_html
-                : '',
+              ? productDetailParam?.translation[0]?.body_html
+              : '',
           price:
             productInfo?.variant &&
-              productInfo?.variant.length > 0 &&
-              productInfo?.variant[0].price
+            productInfo?.variant.length > 0 &&
+            productInfo?.variant[0].price
               ? Number(productInfo?.variant[0].price).toFixed(2).toString()
               : '',
           // compareAtPrice: productInfo?.variant[0].cost_price
@@ -257,11 +261,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
           //   : '',
           compareAtPrice:
             productInfo?.variant &&
-              productInfo?.variant.length > 0 &&
-              productInfo?.variant[0].compare_at_price
+            productInfo?.variant.length > 0 &&
+            productInfo?.variant[0].compare_at_price
               ? Number(productInfo?.variant[0].compare_at_price)
-                .toFixed(2)
-                .toString()
+                  .toFixed(2)
+                  .toString()
               : '',
           batchCount:
             productInfo?.batch_count > 0
@@ -299,7 +303,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
       .catch(errorMethod);
   };
 
-  const errorMethod = (error) => {
+  const errorMethod = error => {
     console.log(error, 'error>>>Server');
     updateState({
       isLoading: false,
@@ -308,16 +312,18 @@ const RoyoAddProduct = ({ route, navigation }) => {
     showError(error?.message || error?.error);
   };
 
-  const updateState = (data) => {
-    setState((state) => {
-      return { ...state, ...data };
+  const updateState = data => {
+    setState(state => {
+      return {...state, ...data};
     });
   };
 
   const onUpdateProduct = () => {
-    console.log('paramDataparamData', productDetailParam);
-    console.log('paramDataparamData', productDetailParam);
-    updateState({ isLoadingB: true });
+    if (getBundleId() == appIds.ezGas && price == 0) {
+      alert('Please mention the price..');
+      return;
+    }
+    updateState({isLoadingB: true});
     let formData = new FormData();
     formData.append('product_id', productDetailParam?.id || '');
     formData.append('sku', productDetailParam?.sku);
@@ -332,37 +338,37 @@ const RoyoAddProduct = ({ route, navigation }) => {
     formData.append('compare_at_price', compareAtPrice);
     formData.append('has_inventory', isTrackInventory ? 1 : 0);
     formData.append('quantity', quantity);
-    formData.append('sell_stock_out', isSellWhenOutOfStock?1:0);
+    formData.append('sell_stock_out', isSellWhenOutOfStock ? 1 : 0);
     formData.append('minimum_order_count', minimumOrderCount);
     formData.append('batch_count', batchCount);
-    variantIds.map((item) => {
+    variantIds.map(item => {
       formData.append('variant_ids[]', item);
     });
-    variantName.map((item) => {
+    variantName.map(item => {
       formData.append('variant_titles[]', item);
     });
-    variantQuantity.map((item) => {
+    variantQuantity.map(item => {
       formData.append('variant_quantity[]', item);
     });
-    variantPrice.map((item) => {
+    variantPrice.map(item => {
       formData.append('variant_price[]', item);
     });
-    variantCostPrice.map((item) => {
+    variantCostPrice.map(item => {
       formData.append('variant_cost_price[]', item);
     });
-    variantCompareAtPrice.map((item) => {
+    variantCompareAtPrice.map(item => {
       formData.append('variant_compare_price[]', item);
     });
-    selectedAddons.map((item) => {
+    selectedAddons.map(item => {
       formData.append('addon_sets[]', item?.id);
     });
-    selectedUpSellProducts.map((item) => {
+    selectedUpSellProducts.map(item => {
       formData.append('up_cell[]', item?.id);
     });
-    selectedCrossSellProducts.map((item) => {
+    selectedCrossSellProducts.map(item => {
       formData.append('cross_cell[]', item?.id);
     });
-    selectedRelatedProducts.map((item) => {
+    selectedRelatedProducts.map(item => {
       formData.append('releted_product[]', item?.id);
     });
     formData.append('is_new', isNew ? 1 : 0);
@@ -394,18 +400,19 @@ const RoyoAddProduct = ({ route, navigation }) => {
 
     console.log(formData, 'formData>>>Sending');
 
-    actions.updateVendorProduct(formData, {
-      code: appData?.profile?.code,
-      currency: currencies?.primary_currency?.id,
-      language: languages?.primary_language?.id,
-    })
-      .then(async (res) => {
+    actions
+      .updateVendorProduct(formData, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+      })
+      .then(async res => {
         showSuccess(res?.message);
         updateState({
           isLoadingB: false,
         });
         console.log('asdasdsd', productDetailParam);
-        console.log(res,"resresresresresresres")
+        console.log(res, 'resresresresresresres');
         await paramData?.onCallBack();
         setTimeout(() => {
           navigation.goBack();
@@ -426,8 +433,8 @@ const RoyoAddProduct = ({ route, navigation }) => {
         marginBottom={moderateScaleVertical(20)}
         btnText={strings.SAVE}
         onPress={onUpdateProduct}
-        containerStyle={{ height: moderateScale(30), width: moderateScale(60) }}
-        btnStyle={{ borderRadius: 5 }}
+        containerStyle={{height: moderateScale(30), width: moderateScale(60)}}
+        btnStyle={{borderRadius: 5}}
       />
     );
   };
@@ -442,7 +449,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
     return (
       <TouchableOpacity
         onPress={() => onStepChange(item, index)}
-        style={{ marginRight: moderateScale(12) }}>
+        style={{marginRight: moderateScale(12)}}>
         <Text
           style={{
             color:
@@ -466,7 +473,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
 
   console.log(variantImages, 'variantImagesvariantImages>>>');
 
-  const cameraHandle = (index) => {
+  const cameraHandle = index => {
     if (index == 0 || index == 1) {
       cameraHandler(index, {
         width: 300,
@@ -476,7 +483,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
         compressImageQuality: 0.5,
         mediaType: 'photo',
       })
-        .then((res) => {
+        .then(res => {
           if (res && (res?.sourceURL || res?.path)) {
             let file = {
               image_id: Math.random(),
@@ -501,12 +508,12 @@ const RoyoAddProduct = ({ route, navigation }) => {
             addProductImages(formData);
           }
         })
-        .catch((err) => { });
+        .catch(err => {});
     }
   };
 
   /***********Remove product images */
-  const _removeImageFromList = (selectdImage) => {
+  const _removeImageFromList = selectdImage => {
     updateState({
       isLoadingB: true,
     });
@@ -514,12 +521,13 @@ const RoyoAddProduct = ({ route, navigation }) => {
     formData.append('product_id', productDetailParam?.id || '');
     formData.append('media_id', selectdImage?.media_id);
     console.log(formData, 'formData>>>removeImage');
-    actions.deleteProductImage(formData, {
-      code: appData?.profile?.code,
-      currency: currencies?.primary_currency?.id,
-      language: languages?.primary_language?.id,
-    })
-      .then((res) => {
+    actions
+      .deleteProductImage(formData, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+      })
+      .then(res => {
         showSuccess(res?.message);
         updateState({
           isLoadingB: false,
@@ -540,7 +548,8 @@ const RoyoAddProduct = ({ route, navigation }) => {
       <TouchableHighlight
         style={{
           height: moderateScale(35),
-        }}></TouchableHighlight>
+        }}
+      />
     );
   };
 
@@ -556,10 +565,10 @@ const RoyoAddProduct = ({ route, navigation }) => {
       optionsSetAry.includes(optionsSetString)
     ) {
       const filteredChildVariant = childVariantAry.filter(
-        (item) => item.id !== child_variant?.id,
+        item => item.id !== child_variant?.id,
       );
       const filteredOptionsSet = optionsSetAry.filter(
-        (item) => item !== optionsSetString,
+        item => item !== optionsSetString,
       );
 
       let idx = variantSetAry.indexOf(variantSetString);
@@ -583,14 +592,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
 
   const isChecked = (itm, aryToCheck) => {
     const newAryToCheck = [...aryToCheck];
-    return newAryToCheck.some((item) => item.id === itm.id);
+    return newAryToCheck.some(item => item.id === itm.id);
   };
 
   const renderProductVariants = (item, index) => {
     return (
-      <View style={{ marginBottom: moderateScale(15) }}>
+      <View style={{marginBottom: moderateScale(15)}}>
         <Text style={styles.variantName}>{item?.title}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
           {item?.option.map((itm, indx) => {
             return (
               <TouchableOpacity
@@ -617,8 +626,6 @@ const RoyoAddProduct = ({ route, navigation }) => {
     );
   };
 
-  console.log(selectedAddons, 'selectedAddons>>>>');
-
   const onMakeVariantSet = () => {
     updateState({
       isLoadingB: true,
@@ -626,44 +633,46 @@ const RoyoAddProduct = ({ route, navigation }) => {
     let formData = new FormData();
     formData.append('product_id', productDetailParam?.id || '');
     formData.append('sku', productDetailParam?.sku || '');
-    variantSet.map((itm) => {
+    variantSet.map(itm => {
       formData.append('variantIds[]', itm);
     });
-    optionsSet.map((itm) => {
+    optionsSet.map(itm => {
       formData.append('optionIds[]', itm);
     });
     console.log(variantSet, 'variantSet>>>>');
     console.log(optionsSet, 'optionsSet>>>>');
     console.log(formData, 'formData>>>');
 
-    actions.createProductVariant(formData, {
-      code: appData?.profile?.code,
-      currency: currencies?.primary_currency?.id,
-      language: languages?.primary_language?.id,
-    })
-      .then((res) => {
+    actions
+      .createProductVariant(formData, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+      })
+      .then(res => {
         console.log(res, '>>>>>responseFromServer');
-        updateState({ isLoadingB: false, createdVariantSets: res?.data });
+        updateState({isLoadingB: false, createdVariantSets: res?.data});
       })
       .catch(errorMethod);
   };
 
-  const onDeleteProductVariant = (item) => {
+  const onDeleteProductVariant = item => {
     updateState({
       isLoadingB: true,
     });
-    actions.deleteProductVariant(
-      {
-        product_id: item?.product_id,
-        variant_id: item?.id,
-      },
-      {
-        code: appData?.profile?.code,
-        currency: currencies?.primary_currency?.id,
-        language: languages?.primary_language?.id,
-      },
-    )
-      .then((res) => {
+    actions
+      .deleteProductVariant(
+        {
+          product_id: item?.product_id,
+          variant_id: item?.id,
+        },
+        {
+          code: appData?.profile?.code,
+          currency: currencies?.primary_currency?.id,
+          language: languages?.primary_language?.id,
+        },
+      )
+      .then(res => {
         showSuccess(res?.message);
         setTimeout(() => {
           updateState({
@@ -679,19 +688,19 @@ const RoyoAddProduct = ({ route, navigation }) => {
   const onMultipleItemSelect = (item, ary, key) => {
     const availableAry = state[key];
     if (availableAry.includes(item)) {
-      const filteredAddons = availableAry.filter((itm) => itm?.id !== item?.id);
+      const filteredAddons = availableAry.filter(itm => itm?.id !== item?.id);
       updateState({
         [key]: filteredAddons,
       });
     } else {
-      updateState({ [key]: [...ary, item] });
+      updateState({[key]: [...ary, item]});
     }
   };
 
   const onVariantFieldChange = (value, item, key) => {
     let stateOfKey = state[key];
     if (variantIds.includes(item?.id)) {
-      let indx = variantIds.findIndex((itm) => itm == item?.id);
+      let indx = variantIds.findIndex(itm => itm == item?.id);
       stateOfKey[indx] = value;
       updateState({
         [key]: [...stateOfKey],
@@ -704,7 +713,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
     }
   };
 
-  const renderCreatedVariants = ({ item, indx }) => {
+  const renderCreatedVariants = ({item, indx}) => {
     return (
       <View
         style={{
@@ -721,7 +730,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
 
           <TouchableOpacity
             activeOpacity={0.7}
-            style={{ alignItems: 'center' }}
+            style={{alignItems: 'center'}}
             onPress={() =>
               updateState({
                 isImagePickerModal: true,
@@ -729,7 +738,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
               })
             }>
             <Text style={styles.labelStyle}>{strings.IMAGE}</Text>
-            {!!item?.vimage ? (
+            {item?.vimage ? (
               <Image
                 style={{
                   height: moderateScale(35),
@@ -751,10 +760,10 @@ const RoyoAddProduct = ({ route, navigation }) => {
           <TextInputWithUnderlineAndLabel
             label={strings.NAME}
             labelStyle={styles.labelStyle}
-            onChangeText={(value) =>
+            onChangeText={value =>
               onVariantFieldChange(value, item, 'variantName')
             }
-            mainStyle={{ flex: 0.55 }}
+            mainStyle={{flex: 0.55}}
             placeholderTextColor={colors.textGreyB}
             txtInputStyle={styles.textInputStyle}
             defaultValue={item?.title || item?.sku}
@@ -762,8 +771,8 @@ const RoyoAddProduct = ({ route, navigation }) => {
           <TextInputWithUnderlineAndLabel
             label={strings.QUANTITY}
             placeholder={'0'}
-            mainStyle={{ flex: 0.25 }}
-            onChangeText={(value) =>
+            mainStyle={{flex: 0.25}}
+            onChangeText={value =>
               onVariantFieldChange(value, item, 'variantQuantity')
             }
             labelStyle={styles.labelStyle}
@@ -784,10 +793,10 @@ const RoyoAddProduct = ({ route, navigation }) => {
             label={strings.PRICE}
             labelStyle={styles.labelStyle}
             placeholder={'0'}
-            onChangeText={(value) =>
+            onChangeText={value =>
               onVariantFieldChange(value, item, 'variantPrice')
             }
-            mainStyle={{ flex: 0.2 }}
+            mainStyle={{flex: 0.2}}
             placeholderTextColor={colors.textGreyB}
             txtInputStyle={styles.textInputStyle}
             value={item.price ? Number(item.price).toFixed(2).toString() : ''}
@@ -796,8 +805,8 @@ const RoyoAddProduct = ({ route, navigation }) => {
             label={strings.COST_PRICE}
             labelStyle={styles.labelStyle}
             placeholder={'0'}
-            mainStyle={{ flex: 0.25 }}
-            onChangeText={(value) =>
+            mainStyle={{flex: 0.25}}
+            onChangeText={value =>
               onVariantFieldChange(value, item, 'variantCostPrice')
             }
             placeholderTextColor={colors.textGreyB}
@@ -807,9 +816,9 @@ const RoyoAddProduct = ({ route, navigation }) => {
           <TextInputWithUnderlineAndLabel
             label={strings.COMPARE_AT_PRICE}
             placeholder={'0'}
-            mainStyle={{ flex: 0.45 }}
+            mainStyle={{flex: 0.45}}
             labelStyle={styles.labelStyle}
-            onChangeText={(value) =>
+            onChangeText={value =>
               onVariantFieldChange(value, item, 'variantCompareAtPrice')
             }
             placeholderTextColor={colors.textGreyB}
@@ -847,7 +856,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
           paddingHorizontal: moderateScale(20),
           paddingBottom: moderateScale(10),
         }}>
-        <Text style={{ fontFamily: fontFamily.bold, fontSize: textScale(13) }}>
+        <Text style={{fontFamily: fontFamily.bold, fontSize: textScale(13)}}>
           {strings.ADD_PRODUCT_IMAGE}
         </Text>
         <TouchableOpacity activeOpacity={0.7} onPress={onCloseModal}>
@@ -864,28 +873,29 @@ const RoyoAddProduct = ({ route, navigation }) => {
     let formData = new FormData();
     formData.append('product_id', productDetailParam?.id || '');
     formData.append('variant_id', selectedVariant?.id);
-    variantImages.map((item) => {
+    variantImages.map(item => {
       formData.append('file[]', item);
     });
 
-    updateState({ tempImg: tempImg.uri });
+    updateState({tempImg: tempImg.uri});
 
     setTimeout(() => {
       addProductImages(formData);
     }, 500);
   };
 
-  const addProductImages = (formData) => {
+  const addProductImages = formData => {
     console.log(formData, 'formData>>>>');
 
-    updateState({ isLoadingB: true });
-    actions.addProductImage(formData, {
-      code: appData?.profile?.code,
-      currency: currencies?.primary_currency?.id,
-      language: languages?.primary_language?.id,
-      'Content-Type': 'multipart/form-data',
-    })
-      .then((res) => {
+    updateState({isLoadingB: true});
+    actions
+      .addProductImage(formData, {
+        code: appData?.profile?.code,
+        currency: currencies?.primary_currency?.id,
+        language: languages?.primary_language?.id,
+        'Content-Type': 'multipart/form-data',
+      })
+      .then(res => {
         showSuccess(res?.message);
         updateState({
           isLoadingB: false,
@@ -896,11 +906,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
       .catch(errorMethod);
   };
 
-  const _removeImageFromLocalList = (localImage) => {
+  const _removeImageFromLocalList = localImage => {
     console.log(localImage, 'localImage>>');
     const variantImagesAry = [...variantImages];
     const filteredVariantImages = variantImagesAry.filter(
-      (itm) => itm?.image_id != localImage?.image_id,
+      itm => itm?.image_id != localImage?.image_id,
     );
     updateState({
       variantImages: filteredVariantImages,
@@ -938,17 +948,17 @@ const RoyoAddProduct = ({ route, navigation }) => {
               <TouchableOpacity
                 hitSlop={hitSlopProp}
                 onPress={() => {
-                  updateState({ isImagePickerModal: false });
+                  updateState({isImagePickerModal: false});
                   setTimeout(() => {
                     _removeImageFromList(selectedVariant.vimage?.pimage);
                   }, 500);
                 }}
-                style={{ position: 'absolute', right: -5, top: -5 }}>
+                style={{position: 'absolute', right: -5, top: -5}}>
                 <Image source={imagePath.icRemoveIcon} />
               </TouchableOpacity>
             </ImageBackground>
           )}
-          {variantImages.map((item) => (
+          {variantImages.map(item => (
             <ImageBackground
               style={{
                 height: moderateScaleVertical(70),
@@ -956,11 +966,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
                 marginRight: moderateScale(10),
                 marginBottom: moderateScale(10),
               }}
-              source={{ uri: item?.uri }}>
+              source={{uri: item?.uri}}>
               <TouchableOpacity
                 hitSlop={hitSlopProp}
                 onPress={() => _removeImageFromLocalList(item)}
-                style={{ position: 'absolute', right: -5, top: -5 }}>
+                style={{position: 'absolute', right: -5, top: -5}}>
                 <Image source={imagePath.icRemoveIcon} />
               </TouchableOpacity>
             </ImageBackground>
@@ -988,7 +998,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
             borderRadius: moderateScale(5),
             marginTop: moderateScaleVertical(20),
           }}>
-          <Text style={{ fontFamily: fontFamily.bold, color: colors.white }}>
+          <Text style={{fontFamily: fontFamily.bold, color: colors.white}}>
             {strings.SELECT}
           </Text>
         </TouchableOpacity>
@@ -1002,7 +1012,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
         centerTitle={productDetailParam?.title || ''}
         customRight={customRight}
       />
-      <View style={{ ...styles.stepBarView, marginTop: moderateScale(10) }}>
+      <View style={{...styles.stepBarView, marginTop: moderateScale(10)}}>
         {stepPoints.map(renderStepIndicator)}
       </View>
 
@@ -1025,14 +1035,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   labelStyle={styles.labelStyle}
                   placeholder={'xyz.LocalMarket.Tshirt'}
                   value={productSKU}
-                  mainStyle={{ flex: 0.6 }}
+                  mainStyle={{flex: 0.6}}
                   placeholderTextColor={colors.textGreyB}
                   txtInputStyle={styles.textInputStyle}
                 />
                 <TextInputWithUnderlineAndLabel
                   label={strings.URL_SLUG}
                   placeholder={'tshirt'}
-                  mainStyle={{ flex: 0.35 }}
+                  mainStyle={{flex: 0.35}}
                   value={productSlug}
                   labelStyle={styles.labelStyle}
                   placeholderTextColor={colors.textGreyB}
@@ -1068,14 +1078,12 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     metaDescription: '',
                   });
                 }}
-                _renderButtonText={(rowData) => (
-                  <Text>{rowData?.langTitle}</Text>
-                )}
-                _renderRow={(rowData) => (
+                _renderButtonText={rowData => <Text>{rowData?.langTitle}</Text>}
+                _renderRow={rowData => (
                   <TouchableHighlight
                     activeOpacity={0.6}
                     underlayColor="cornflowerblue"
-                    style={{ backgroundColor: colors.white }}>
+                    style={{backgroundColor: colors.white}}>
                     <Text
                       style={{
                         paddingVertical: 10,
@@ -1105,7 +1113,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                 placeholder={strings.TSHIRT}
                 labelStyle={styles.labelStyle}
                 value={productName}
-                onChangeText={(value) => updateState({ productName: value })}
+                onChangeText={value => updateState({productName: value})}
                 placeholderTextColor={colors.textGreyB}
                 txtInputStyle={styles.textInputStyle}
                 mainStyle={{
@@ -1115,9 +1123,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
               <TextInputWithUnderlineAndLabel
                 label={strings.PRODUCT_DESC}
                 placeholder={strings.PRODUCT_DESC}
-                onChangeText={(value) =>
-                  updateState({ productDescription: value })
-                }
+                onChangeText={value => updateState({productDescription: value})}
                 value={productDescription}
                 labelStyle={styles.labelStyle}
                 placeholderTextColor={colors.textGreyB}
@@ -1142,17 +1148,17 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     labelStyle={styles.labelStyle}
                     placeholder={strings.META_TITLE}
                     value={metaTitle}
-                    onChangeText={(value) => updateState({ metaTitle: value })}
-                    mainStyle={{ flex: 0.48 }}
+                    onChangeText={value => updateState({metaTitle: value})}
+                    mainStyle={{flex: 0.48}}
                     placeholderTextColor={colors.textGreyB}
                     txtInputStyle={styles.textInputStyle}
                   />
                   <TextInputWithUnderlineAndLabel
                     label={strings.META_KEYWORD}
                     placeholder={strings.META_KEYWORD}
-                    onChangeText={(value) => updateState({ metaKeyword: value })}
+                    onChangeText={value => updateState({metaKeyword: value})}
                     value={metaKeyword}
-                    mainStyle={{ flex: 0.48 }}
+                    mainStyle={{flex: 0.48}}
                     labelStyle={styles.labelStyle}
                     placeholderTextColor={colors.textGreyB}
                     txtInputStyle={styles.textInputStyle}
@@ -1161,9 +1167,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                 <TextInputWithUnderlineAndLabel
                   label={strings.META_DESC}
                   placeholder={strings.META_DESC}
-                  onChangeText={(value) =>
-                    updateState({ metaDescription: value })
-                  }
+                  onChangeText={value => updateState({metaDescription: value})}
                   value={metaDescription}
                   labelStyle={styles.labelStyle}
                   placeholderTextColor={colors.textGreyB}
@@ -1194,36 +1198,40 @@ const RoyoAddProduct = ({ route, navigation }) => {
                 paddingHorizontal: moderateScale(15),
                 paddingVertical: moderateScale(10),
                 alignItems: 'center',
+                marginBottom:
+                  Platform.OS == 'ios' && getBundleId() == appIds.ezGas
+                    ? verticalScale(70)
+                    : 0,
               }}>
-              {!!(productImages && productImages.length)
+              {productImages && productImages.length
                 ? productImages.map((i, inx) => {
-                  return (
-                    <ImageBackground
-                      source={{
-                        uri: getImageUrl(
-                          i.image?.path?.image_fit,
-                          i.image?.path?.image_path,
-                          '1000/1000',
-                        ),
-                      }}
-                      style={styles.imageOrderStyle}
-                      imageStyle={styles.imageOrderStyle}>
-                      <View style={styles.viewOverImage}>
-                        <View
-                          style={{
-                            position: 'absolute',
-                            top: -10,
-                            right: -10,
-                          }}>
-                          <TouchableOpacity
-                            onPress={() => _removeImageFromList(i)}>
-                            <Image source={imagePath.icRemoveIcon} />
-                          </TouchableOpacity>
+                    return (
+                      <ImageBackground
+                        source={{
+                          uri: getImageUrl(
+                            i.image?.path?.image_fit,
+                            i.image?.path?.image_path,
+                            '1000/1000',
+                          ),
+                        }}
+                        style={styles.imageOrderStyle}
+                        imageStyle={styles.imageOrderStyle}>
+                        <View style={styles.viewOverImage}>
+                          <View
+                            style={{
+                              position: 'absolute',
+                              top: -10,
+                              right: -10,
+                            }}>
+                            <TouchableOpacity
+                              onPress={() => _removeImageFromList(i)}>
+                              <Image source={imagePath.icRemoveIcon} />
+                            </TouchableOpacity>
+                          </View>
                         </View>
-                      </View>
-                    </ImageBackground>
-                  );
-                })
+                      </ImageBackground>
+                    );
+                  })
                 : null}
               <TouchableOpacity onPress={showActionSheet} activeOpacity={0.7}>
                 <Image source={imagePath.icPlaceholder} />
@@ -1245,38 +1253,38 @@ const RoyoAddProduct = ({ route, navigation }) => {
                 label={strings.PRICE}
                 labelStyle={styles.labelStyle}
                 placeholder={'200'}
-                onChangeText={(value) =>
+                onChangeText={value =>
                   updateState({
                     price: value,
                   })
                 }
                 value={price}
-                mainStyle={{ flex: 0.2 }}
+                mainStyle={{flex: 0.2}}
                 placeholderTextColor={colors.textGreyB}
                 txtInputStyle={styles.textInputStyle}
               />
               <TextInputWithUnderlineAndLabel
                 label={strings.COMPARE_AT_PRICE}
                 placeholder={'200'}
-                onChangeText={(value) =>
+                onChangeText={value =>
                   updateState({
                     compareAtPrice: value,
                   })
                 }
                 value={compareAtPrice}
-                mainStyle={{ flex: 0.4 }}
+                mainStyle={{flex: 0.4}}
                 labelStyle={styles.labelStyle}
                 placeholderTextColor={colors.textGreyB}
                 txtInputStyle={styles.textInputStyle}
               />
-              <View style={{ flex: 0.31 }}>
+              <View style={{flex: 0.31}}>
                 <Text style={styles.labelStyle}>{strings.TRACK_INVENTORY}</Text>
                 <ToggleSwitch
                   isOn={isTrackInventory}
                   onColor={themeColors.primary_color}
                   offColor={colors.textGreyB}
                   size="medium"
-                  onToggle={(isOn) =>
+                  onToggle={isOn =>
                     updateState({
                       isTrackInventory: isOn ? true : false,
                     })
@@ -1296,19 +1304,19 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   <TextInputWithUnderlineAndLabel
                     label={strings.QUANTITY}
                     placeholder={'0'}
-                    onChangeText={(value) =>
+                    onChangeText={value =>
                       updateState({
                         quantity: value,
                       })
                     }
                     keyboardType="number-pad"
                     value={quantity}
-                    mainStyle={{ flex: 0.3 }}
+                    mainStyle={{flex: 0.3}}
                     labelStyle={styles.labelStyle}
                     placeholderTextColor={colors.textGreyB}
                     txtInputStyle={styles.textInputStyle}
                   />
-                  <View style={{ flex: 0.48 }}>
+                  <View style={{flex: 0.48}}>
                     <Text numberOfLines={1} style={styles.labelStyle}>
                       {strings.SELL_WHEN_OUT_STOCK}
                     </Text>
@@ -1317,7 +1325,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                       onColor={themeColors.primary_color}
                       offColor={colors.textGreyB}
                       size="medium"
-                      onToggle={(isOn) =>
+                      onToggle={isOn =>
                         updateState({
                           isSellWhenOutOfStock: isOn ? true : false,
                         })
@@ -1338,13 +1346,13 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     label={strings.MINIMUM_ORDER_COUNT}
                     placeholder={'1'}
                     keyboardType="number-pad"
-                    onChangeText={(value) =>
+                    onChangeText={value =>
                       updateState({
                         minimumOrderCount: value,
                       })
                     }
                     value={minimumOrderCount}
-                    mainStyle={{ flex: 0.48 }}
+                    mainStyle={{flex: 0.48}}
                     labelStyle={styles.labelStyle}
                     placeholderTextColor={colors.textGreyB}
                     txtInputStyle={styles.textInputStyle}
@@ -1352,14 +1360,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   <TextInputWithUnderlineAndLabel
                     label={strings.BATCH_COUNT}
                     placeholder={'1'}
-                    onChangeText={(value) =>
+                    onChangeText={value =>
                       updateState({
                         batchCount: value,
                       })
                     }
                     keyboardType="number-pad"
                     value={batchCount}
-                    mainStyle={{ flex: 0.28 }}
+                    mainStyle={{flex: 0.28}}
                     labelStyle={styles.labelStyle}
                     placeholderTextColor={colors.textGreyB}
                     txtInputStyle={styles.textInputStyle}
@@ -1389,11 +1397,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   height: moderateScale(30),
                   width: moderateScale(130),
                 }}
-                btnStyle={{ borderRadius: 5 }}
+                btnStyle={{borderRadius: 5}}
               />
             </View>
             {productVariants.map(renderProductVariants)}
-            <View style={{ height: 1, backgroundColor: colors.blackOpacity10 }} />
+            <View style={{height: 1, backgroundColor: colors.blackOpacity10}} />
             {!isEmpty(exisitingVariants) && (
               <View>
                 <Text
@@ -1445,7 +1453,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   borderBottomColor: colors.textGreyB,
                   paddingBottom: 5,
                 }}>
-                <Text style={{ ...styles.labelStyle }}>
+                <Text style={{...styles.labelStyle}}>
                   {strings.SELECT_ADDON_SET}
                 </Text>
                 <ModalDropdown
@@ -1463,11 +1471,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
                       'selectedAddons',
                     )
                   }
-                  renderRow={(rowData) => (
+                  renderRow={rowData => (
                     <TouchableHighlight
                       activeOpacity={0.6}
                       underlayColor="cornflowerblue"
-                      style={{ backgroundColor: colors.white }}>
+                      style={{backgroundColor: colors.white}}>
                       {isEmpty(addons) ? (
                         <View
                           style={{
@@ -1484,7 +1492,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         </View>
                       ) : (
                         <View
-                          style={{ flexDirection: 'row', alignItems: 'center' }}>
+                          style={{flexDirection: 'row', alignItems: 'center'}}>
                           <Text
                             style={{
                               paddingVertical: 10,
@@ -1508,7 +1516,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     fontSize: textScale(12),
                     fontFamily: fontFamily.regular,
                   }}>
-                  <View style={{ flexDirection: 'row' }}>
+                  <View style={{flexDirection: 'row'}}>
                     {isEmpty(selectedAddons) ? (
                       <View
                         style={{
@@ -1519,7 +1527,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         <Text>{strings.SELECT}</Text>
                         <Image
                           source={imagePath.icDropdown}
-                          style={{ marginLeft: moderateScale(65) }}
+                          style={{marginLeft: moderateScale(65)}}
                         />
                       </View>
                     ) : (
@@ -1538,7 +1546,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   borderBottomColor: colors.textGreyB,
                   overflow: 'hidden',
                 }}>
-                <Text style={{ ...styles.labelStyle }}>
+                <Text style={{...styles.labelStyle}}>
                   {strings.UP_SELL_PRODUCTS}
                 </Text>
                 <ModalDropdown
@@ -1560,11 +1568,11 @@ const RoyoAddProduct = ({ route, navigation }) => {
                       'selectedUpSellProducts',
                     )
                   }
-                  renderRow={(rowData) => (
+                  renderRow={rowData => (
                     <TouchableHighlight
                       activeOpacity={0.6}
                       underlayColor="cornflowerblue"
-                      style={{ backgroundColor: colors.white }}>
+                      style={{backgroundColor: colors.white}}>
                       <View
                         style={{
                           flexDirection: 'row',
@@ -1593,7 +1601,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     fontSize: textScale(12),
                     fontFamily: fontFamily.regular,
                   }}>
-                  <View style={{ flexDirection: 'row' }}>
+                  <View style={{flexDirection: 'row'}}>
                     {isEmpty(selectedUpSellProducts) ? (
                       <View
                         style={{
@@ -1604,7 +1612,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         <Text>{strings.SELECT}</Text>
                         <Image
                           source={imagePath.icDropdown}
-                          style={{ marginLeft: moderateScale(65) }}
+                          style={{marginLeft: moderateScale(65)}}
                         />
                       </View>
                     ) : (
@@ -1628,7 +1636,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   borderBottomColor: colors.textGreyB,
                   overflow: 'hidden',
                 }}>
-                <Text style={{ ...styles.labelStyle }}>
+                <Text style={{...styles.labelStyle}}>
                   {strings.CROSS_SELL_PRODUCTS}
                 </Text>
                 <ModalDropdown
@@ -1650,13 +1658,13 @@ const RoyoAddProduct = ({ route, navigation }) => {
                       'selectedCrossSellProducts',
                     )
                   }
-                  renderRow={(rowData) => (
+                  renderRow={rowData => (
                     <TouchableHighlight
                       activeOpacity={0.6}
                       underlayColor="cornflowerblue"
-                      style={{ backgroundColor: colors.white }}>
+                      style={{backgroundColor: colors.white}}>
                       <View
-                        style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        style={{flexDirection: 'row', alignItems: 'center'}}>
                         <Text
                           style={{
                             paddingVertical: 10,
@@ -1679,7 +1687,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     fontSize: textScale(12),
                     fontFamily: fontFamily.regular,
                   }}>
-                  <View style={{ flexDirection: 'row' }}>
+                  <View style={{flexDirection: 'row'}}>
                     {isEmpty(selectedCrossSellProducts) ? (
                       <View
                         style={{
@@ -1690,7 +1698,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         <Text>{strings.SELECT}</Text>
                         <Image
                           source={imagePath.icDropdown}
-                          style={{ marginLeft: moderateScale(65) }}
+                          style={{marginLeft: moderateScale(65)}}
                         />
                       </View>
                     ) : (
@@ -1710,7 +1718,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   overflow: 'hidden',
                   paddingBottom: 5,
                 }}>
-                <Text style={{ ...styles.labelStyle }}>
+                <Text style={{...styles.labelStyle}}>
                   {strings.RELATED_PRODUCTS}
                 </Text>
                 <ModalDropdown
@@ -1732,13 +1740,13 @@ const RoyoAddProduct = ({ route, navigation }) => {
                       'selectedRelatedProducts',
                     )
                   }
-                  renderRow={(rowData) => (
+                  renderRow={rowData => (
                     <TouchableHighlight
                       activeOpacity={0.6}
                       underlayColor="cornflowerblue"
-                      style={{ backgroundColor: colors.white }}>
+                      style={{backgroundColor: colors.white}}>
                       <View
-                        style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        style={{flexDirection: 'row', alignItems: 'center'}}>
                         <Text
                           style={{
                             paddingVertical: 10,
@@ -1761,7 +1769,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     fontSize: textScale(12),
                     fontFamily: fontFamily.regular,
                   }}>
-                  <View style={{ flexDirection: 'row' }}>
+                  <View style={{flexDirection: 'row'}}>
                     {isEmpty(selectedRelatedProducts) ? (
                       <View
                         style={{
@@ -1772,7 +1780,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         <Text>{strings.SELECT}</Text>
                         <Image
                           source={imagePath.icDropdown}
-                          style={{ marginLeft: moderateScale(65) }}
+                          style={{marginLeft: moderateScale(65)}}
                         />
                       </View>
                     ) : (
@@ -1797,14 +1805,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   alignItems: 'center',
                   marginTop: moderateScale(20),
                 }}>
-                <View style={{ width: '32.50%' }}>
+                <View style={{width: '32.50%'}}>
                   <Text style={styles.labelStyle}>{strings.NEW}</Text>
                   <ToggleSwitch
                     isOn={isNew}
                     onColor={themeColors.primary_color}
                     offColor={colors.textGreyB}
                     size="medium"
-                    onToggle={(isOn) =>
+                    onToggle={isOn =>
                       updateState({
                         isNew: isOn ? true : false,
                       })
@@ -1812,14 +1820,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     animationSpeed={400}
                   />
                 </View>
-                <View style={{ width: '32.50%' }}>
+                <View style={{width: '32.50%'}}>
                   <Text style={styles.labelStyle}>{strings.FEATURED}</Text>
                   <ToggleSwitch
                     isOn={isFeatured}
                     onColor={themeColors.primary_color}
                     offColor={colors.textGreyB}
                     size="medium"
-                    onToggle={(isOn) =>
+                    onToggle={isOn =>
                       updateState({
                         isFeatured: isOn ? true : false,
                       })
@@ -1827,14 +1835,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     animationSpeed={400}
                   />
                 </View>
-                <View style={{ width: '32.50%' }}>
+                <View style={{width: '32.50%'}}>
                   <Text style={styles.labelStyle}>{strings.INQUIRY_ONLY}</Text>
                   <ToggleSwitch
                     isOn={isInquiryOnly}
                     onColor={themeColors.primary_color}
                     offColor={colors.textGreyB}
                     size="medium"
-                    onToggle={(isOn) =>
+                    onToggle={isOn =>
                       updateState({
                         isInquiryOnly: isOn ? true : false,
                       })
@@ -1851,7 +1859,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   marginBottom: moderateScale(35),
                   flexDirection: 'row',
                 }}>
-                <View style={{ width: '32.50%' }}>
+                <View style={{width: '32.50%'}}>
                   <Text style={styles.labelStyle}>
                     {strings.REQUIRES_PRESCRIPTION}
                   </Text>
@@ -1860,7 +1868,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     onColor={themeColors.primary_color}
                     offColor={colors.textGreyB}
                     size="medium"
-                    onToggle={(isOn) =>
+                    onToggle={isOn =>
                       updateState({
                         isRequiresPrescription: isOn ? true : false,
                       })
@@ -1868,7 +1876,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     animationSpeed={400}
                   />
                 </View>
-                <View style={{ width: '32.50%' }}>
+                <View style={{width: '32.50%'}}>
                   <Text style={styles.labelStyle}>
                     {strings.REQUIRES_LAST_MILE}
                   </Text>
@@ -1877,7 +1885,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     onColor={themeColors.primary_color}
                     offColor={colors.textGreyB}
                     size="medium"
-                    onToggle={(isOn) =>
+                    onToggle={isOn =>
                       updateState({
                         isRequiresLastMileDelivery: isOn ? true : false,
                       })
@@ -1899,7 +1907,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     borderBottomColor: colors.textGreyB,
                     paddingBottom: moderateScale(10),
                   }}>
-                  <Text style={{ ...styles.labelStyle }}>{strings.LIVE}</Text>
+                  <Text style={{...styles.labelStyle}}>{strings.LIVE}</Text>
                   <ModalDropDownComp
                     options={productStatus}
                     defaultValue={
@@ -1908,16 +1916,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                         : selectedProductStatus.title
                     }
                     _onSelect={(idx, value) =>
-                      updateState({ selectedProductStatus: value })
+                      updateState({selectedProductStatus: value})
                     }
-                    _renderButtonText={(rowData) => (
-                      <Text>{rowData?.title}</Text>
-                    )}
-                    _renderRow={(rowData) => (
+                    _renderButtonText={rowData => <Text>{rowData?.title}</Text>}
+                    _renderRow={rowData => (
                       <TouchableHighlight
                         activeOpacity={0.6}
                         underlayColor="cornflowerblue"
-                        style={{ backgroundColor: colors.white }}>
+                        style={{backgroundColor: colors.white}}>
                         <Text
                           style={{
                             paddingVertical: 10,
@@ -1948,23 +1954,21 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     borderBottomWidth: StyleSheet.hairlineWidth,
                     borderBottomColor: colors.textGreyB,
                   }}>
-                  <Text style={{ ...styles.labelStyle }}>{strings.BRANDS}</Text>
+                  <Text style={{...styles.labelStyle}}>{strings.BRANDS}</Text>
                   <ModalDropDownComp
                     options={brands}
                     defaultValue={
                       isEmpty(selectedBrand) ? 'Select' : selectedBrand.title
                     }
                     _onSelect={(idx, value) =>
-                      updateState({ selectedBrand: value })
+                      updateState({selectedBrand: value})
                     }
-                    _renderButtonText={(rowData) => (
-                      <Text>{rowData?.title}</Text>
-                    )}
-                    _renderRow={(rowData) => (
+                    _renderButtonText={rowData => <Text>{rowData?.title}</Text>}
+                    _renderRow={rowData => (
                       <TouchableHighlight
                         activeOpacity={0.6}
                         underlayColor="cornflowerblue"
-                        style={{ backgroundColor: colors.white }}>
+                        style={{backgroundColor: colors.white}}>
                         <Text
                           style={{
                             paddingVertical: 10,
@@ -1995,7 +1999,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     borderBottomWidth: StyleSheet.hairlineWidth,
                     borderBottomColor: colors.textGreyB,
                   }}>
-                  <Text style={{ ...styles.labelStyle }}>
+                  <Text style={{...styles.labelStyle}}>
                     {strings.TAX_CATEGORY}
                   </Text>
                   <ModalDropdown
@@ -2006,16 +2010,14 @@ const RoyoAddProduct = ({ route, navigation }) => {
                     }}
                     defaultValue={'Select'}
                     onSelect={(idx, value) =>
-                      updateState({ selectedTaxCategory: value })
+                      updateState({selectedTaxCategory: value})
                     }
-                    renderButtonText={(rowData) => (
-                      <Text>{rowData?.title}</Text>
-                    )}
-                    renderRow={(rowData) => (
+                    renderButtonText={rowData => <Text>{rowData?.title}</Text>}
+                    renderRow={rowData => (
                       <TouchableHighlight
                         activeOpacity={0.6}
                         underlayColor="cornflowerblue"
-                        style={{ backgroundColor: colors.white }}>
+                        style={{backgroundColor: colors.white}}>
                         <Text
                           style={{
                             paddingVertical: 10,
@@ -2052,18 +2054,18 @@ const RoyoAddProduct = ({ route, navigation }) => {
                   label={strings.DELAY_HOURS}
                   labelStyle={styles.labelStyle}
                   placeholder={strings.HRS}
-                  onChangeText={(value) => updateState({ delayHrs: value })}
+                  onChangeText={value => updateState({delayHrs: value})}
                   value={delayHrs}
-                  mainStyle={{ flex: 0.45 }}
+                  mainStyle={{flex: 0.45}}
                   placeholderTextColor={colors.textGreyB}
                   txtInputStyle={styles.textInputStyle}
                 />
                 <TextInputWithUnderlineAndLabel
                   label={strings.DELAY_MINUTES}
                   placeholder={strings.MINUTES}
-                  onChangeText={(value) => updateState({ delayMinutes: value })}
+                  onChangeText={value => updateState({delayMinutes: value})}
                   value={delayMinutes}
-                  mainStyle={{ flex: 0.45 }}
+                  mainStyle={{flex: 0.45}}
                   labelStyle={styles.labelStyle}
                   placeholderTextColor={colors.textGreyB}
                   txtInputStyle={styles.textInputStyle}
@@ -2085,7 +2087,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
         topCustomComponent={topCustomComponent}
         leftIcon={false}
         rightIcon={imagePath.ic_cross}
-        rightIconStyle={{ tintColor: colors.black }}
+        rightIconStyle={{tintColor: colors.black}}
       />
       <ActionSheet
         ref={actionSheet}
@@ -2093,7 +2095,7 @@ const RoyoAddProduct = ({ route, navigation }) => {
         options={[strings.CAMERA, strings.GALLERY, strings.CANCEL]}
         cancelButtonIndex={2}
         destructiveButtonIndex={2}
-        onPress={(index) => cameraHandle(index)}
+        onPress={index => cameraHandle(index)}
       />
     </WrapperContainer>
   );

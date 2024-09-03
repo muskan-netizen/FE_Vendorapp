@@ -133,14 +133,14 @@ export default function ShortCode({route, navigation}) {
     if (res?.primary_language?.id) {
       header = {
         // code: 'be22d8',
-        code: '0d8c83',
+        code: 'a5c0ac',
 
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: '0d8c83',
+        code: 'a5c0ac',
       };
     }
 
