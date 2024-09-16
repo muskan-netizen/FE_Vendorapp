@@ -1,11 +1,8 @@
 
 export default {
   dropdownTriangle: require('../assets/images/ic_dropdown.png'),
-
-
-
   back: require('../assets/images/ic_back.png'),
-  backWithSquare: require('../assets/images/backWithSquare.png'),
+  // backWithSquare: require('../assets/images/backWithSquare.png'),
   tabAInActive: require('../assets/images/ic_home.png'),
   tabAActive: require('../assets/images/ic_homeactive.png'),
   tabBInActive: require('../assets/images/ic_offer.png'),

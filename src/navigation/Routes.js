@@ -24,7 +24,7 @@ export default function Routes() {
         ref={navigationRef}>
         <Stack.Navigator>
           <Stack.Screen
-            name={navigationStrings.SHORT_CODE}
+            name={navigationStrings?.SHORT_CODE}
             component={ShortCode}
             // component={LoginLayoutFour}
             options={{ headerShown: false }}

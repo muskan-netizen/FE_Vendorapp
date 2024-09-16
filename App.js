@@ -46,6 +46,9 @@ import { clearLastBidData } from './src/redux/actions/home';
 
 let CodePushOptions = { checkFrequency: codePush.CheckFrequency.MANUAL };
 
+if (__DEV__) {
+  require("./ReactotronConfig");
+}
 const App = () => {
   const isDarkMode = useDarkMode();
   const [internetConnection, setInternet] = useState(true);

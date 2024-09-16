@@ -161,11 +161,14 @@ export default function Login({navigation}) {
 
   const _onLoginVendor = async () => {
     let fcmToken = await AsyncStorage.getItem('fcmToken');
+    console.log(fcmToken,"fcmtoken");
+    
 
     if (!fcmToken) {
+    
       // requestUserPermission(); 
       if (Platform.OS === 'ios') {
-        await messaging().registerDeviceForRemoteMessages();
+        await messaging()?.registerDeviceForRemoteMessages();
       }
       try {
         const fcmToken = await messaging().getToken();
@@ -186,17 +189,20 @@ export default function Login({navigation}) {
     }
 
     let data = {
-      email: email.focus ? email.value : mobilNo.phoneNo,
+      email: email?.focus ? email?.value : mobilNo?.phoneNo,
       password: password,
       device_type: Platform.OS,
-      device_token: DeviceInfo.getUniqueId(),
-      fcm_token: !!fcmToken ? fcmToken : DeviceInfo.getUniqueId(),
-      dialCode: mobilNo.focus ? mobilNo.callingCode : '',
-      countryData: mobilNo.focus ? mobilNo.cca2 : '',
+      device_token: DeviceInfo?.getUniqueId(),
+      fcm_token: !!fcmToken ? fcmToken : DeviceInfo?.getUniqueId(),
+      dialCode: mobilNo?.focus ? mobilNo?.callingCode : '',
+      countryData: mobilNo?.focus ? mobilNo?.cca2 : '',
       is_vendor_app: 1,
     };
+    console.log(data,"147");
+    
     updateState({isLoading: true});
     console.log('chck login data >>>', data);
+ 
     actions
       .VendorLoginUsername(data, {
         code: appData?.profile?.code,
@@ -206,20 +212,22 @@ export default function Login({navigation}) {
       })
       .then((res) => {
         console.log(res,"resLoginnnnnnn")
-        if (!!res.data) {
+        if (!!res?.data) {
+      
           if (!!res?.data?.is_phone) {
             navigation.navigate(navigationStrings.OTP_VERIFICATION, {
               username: mobilNo?.phoneNo,
               dialCode: mobilNo?.callingCode,
               countryData: mobilNo?.cca2,
-              data: res.data,
+              data: res?.data,
             });
           }
           else {
-            resetStackAndNavigate(
-              navigation_,
-              navigationStrings.TABROUTESVENDORNEW,
-            );
+            // resetStackAndNavigate(
+            //   navigation_,
+            //   navigationStrings.TABROUTESVENDORNEW,
+            // );
+            navigation.navigate(navigationStrings.TABROUTESVENDORNEW)
           }
           // checkIsAdmin(navigation_, navigation, res.data);
           

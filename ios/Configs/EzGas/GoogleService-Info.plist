@@ -2,22 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>138533202939-bkfgnit0jk7qrggeos4h3129crvrire1.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.138533202939-bkfgnit0jk7qrggeos4h3129crvrire1</string>
 	<key>API_KEY</key>
-	<string>AIzaSyD00i5eu6OOJGDOrZYWTi3aqrUKKu-lyBc</string>
+	<string>AIzaSyDZGtBiiBcEcd1LIRFBl5jSCQ-jvBvm9I0</string>
 	<key>GCM_SENDER_ID</key>
-	<string>138533202939</string>
+	<string>198655941320</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.ezGas.vendorapp</string>
 	<key>PROJECT_ID</key>
-	<string>ezgasvendor</string>
+	<string>ezgasvendor-75b8f</string>
 	<key>STORAGE_BUCKET</key>
-	<string>ezgasvendor.appspot.com</string>
+	<string>ezgasvendor-75b8f.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:138533202939:ios:1b7f557f61d98633c8f95e</string>
+	<string>1:198655941320:ios:f8a4488ae6afe47d89a3fd</string>
 </dict>
 </plist>
