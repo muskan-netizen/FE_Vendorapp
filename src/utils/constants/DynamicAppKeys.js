@@ -7,6 +7,7 @@ const shortCodes = {
   vonzuu: 'afdb79',
   ezGas: 'a5c0ac',
   palmasdelivers: '0d8c83',
+  mohammed:'696993'
 };
 
 const appIds = {
@@ -33,6 +34,10 @@ const appIds = {
   palmasdelivers: Platform.select({
     ios: 'com.palmasdelivers.vendor',
     android: 'com.palmasdelivers.vendor',
+  }),
+  mohammed: Platform.select({
+    ios: 'com.mohammed.vendor',
+    android: 'com.mohammed.vendor',
   }),
 };
 

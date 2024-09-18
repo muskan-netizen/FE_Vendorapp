@@ -15,6 +15,8 @@
     "ezGasRelease": "cd android && ./gradlew assembleezGasRelease",
     "palmasdelivers": "react-native run-android --mode=palmasdeliversDebug --appIdSuffix=vendor",
     "palmasdeliversRelease": "cd android && ./gradlew assemblepalmasdeliversRelease",
+    "mohammed": "react-native run-android --mode=mohammedDebug --appIdSuffix=vendor",
+    "mohammedRelease": "cd android && ./gradlew assemblemohammedRelease",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",

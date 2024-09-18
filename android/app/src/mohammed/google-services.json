@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "101695229478",
+    "project_id": "mohammed-vendor",
+    "storage_bucket": "mohammed-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:101695229478:android:310859868e9928e4bda0e7",
+        "android_client_info": {
+          "package_name": "com.mohammed.vendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCydJHzRY43fH4l2iNoVIwmt579KCBW-hg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
