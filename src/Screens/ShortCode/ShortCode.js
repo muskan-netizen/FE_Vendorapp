@@ -55,6 +55,7 @@ export default function ShortCode({route, navigation}) {
     state => state?.initBoot,
   );
   const userData = useSelector(state => state.auth.userData);
+  
 
   useEffect(() => {
     console.log(getBundleId(), 'getBundleId()');
@@ -138,15 +139,15 @@ export default function ShortCode({route, navigation}) {
 
     if (res?.primary_language?.id) {
       header = {
-        // code: 'be22d8',
-        code: '696993',
+        // code: 'afdb79be22d8',
+        code: 'afdb79',
 
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: '696993',
+        code: 'afdb79',
       };
     }
 
