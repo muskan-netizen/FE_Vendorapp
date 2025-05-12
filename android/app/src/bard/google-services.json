@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1086398082142",
+    "project_id": "bard-vendor",
+    "storage_bucket": "bard-vendor.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1086398082142:android:0d002d491328d5c96658cf",
+        "android_client_info": {
+          "package_name": "com.bard.royoVendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzHH-WtPIRsEk2ufOXyRwyWIx3aPSGxBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

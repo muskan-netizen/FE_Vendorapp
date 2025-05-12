@@ -3,13 +3,57 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		034A5167F2B89EA08D916F75 /* libPods-available_pods-PuntoGo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8427060B8E22FF06B66CC3E1 /* libPods-available_pods-PuntoGo.a */; };
 		1D4FDDE030E6FF103BCA098A /* libPods-available_pods-Goloba.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DD4F2C371B16C32A6F72C8CE /* libPods-available_pods-Goloba.a */; };
-		3527FCEFA4C426883CA96A2F /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
+		3527FCEFA4C426883CA96A2F /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		3DBD0BB12DC24A6C004D6ED2 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = A03641012C930B79009445CF /* AppDelegate.mm */; };
+		3DBD0BB22DC24A6C004D6ED2 /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
+		3DBD0BB32DC24A6C004D6ED2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		3DBD0BB72DC24A6C004D6ED2 /* Eina02-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3826DFBC2200C27F72 /* Eina02-Regular.ttf */; };
+		3DBD0BB82DC24A6C004D6ED2 /* SFProDisplay-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78C2681E47000CC5BA2 /* SFProDisplay-Regular.ttf */; };
+		3DBD0BB92DC24A6C004D6ED2 /* Futura-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7902681E47100CC5BA2 /* Futura-Medium.ttf */; };
+		3DBD0BBB2DC24A6C004D6ED2 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		3DBD0BBC2DC24A6C004D6ED2 /* CircularStd-Book.otf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1E2673989300C16835 /* CircularStd-Book.otf */; };
+		3DBD0BBE2DC24A6C004D6ED2 /* Metropolis-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0726F1B862001AAB4C /* Metropolis-Bold.otf */; };
+		3DBD0BBF2DC24A6C004D6ED2 /* Futura Hv BT.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78E2681E47100CC5BA2 /* Futura Hv BT.ttf */; };
+		3DBD0BC02DC24A6C004D6ED2 /* SFProText-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78D2681E47000CC5BA2 /* SFProText-Regular.ttf */; };
+		3DBD0BC12DC24A6C004D6ED2 /* SFProText-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78F2681E47100CC5BA2 /* SFProText-SemiBold.ttf */; };
+		3DBD0BC32DC24A6C004D6ED2 /* SFProText-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7942681E47100CC5BA2 /* SFProText-Medium.ttf */; };
+		3DBD0BC42DC24A6C004D6ED2 /* notification.wav in Resources */ = {isa = PBXBuildFile; fileRef = 84D1CDDD2703529C00C05E36 /* notification.wav */; };
+		3DBD0BC52DC24A6C004D6ED2 /* Plists in Resources */ = {isa = PBXBuildFile; fileRef = 84DD36D82653D9EF00E2097D /* Plists */; };
+		3DBD0BC62DC24A6C004D6ED2 /* Futura-Normal.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7922681E47100CC5BA2 /* Futura-Normal.ttf */; };
+		3DBD0BC72DC24A6C004D6ED2 /* Eina02-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3626DFBC2200C27F72 /* Eina02-Bold.ttf */; };
+		3DBD0BC82DC24A6C004D6ED2 /* Futura-Book.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7932681E47100CC5BA2 /* Futura-Book.ttf */; };
+		3DBD0BC92DC24A6C004D6ED2 /* CircularStd-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1D2673989300C16835 /* CircularStd-Medium.otf */; };
+		3DBD0BCA2DC24A6C004D6ED2 /* Metropolis-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0626F1B861001AAB4C /* Metropolis-SemiBold.otf */; };
+		3DBD0BCB2DC24A6C004D6ED2 /* FuturaBT-Heavy.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA78B2681E47000CC5BA2 /* FuturaBT-Heavy.ttf */; };
+		3DBD0BCC2DC24A6C004D6ED2 /* CircularStd-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 844FDD1C2673989300C16835 /* CircularStd-Bold.ttf */; };
+		3DBD0BCD2DC24A6C004D6ED2 /* PuntoGoVendor.mobileprovision in Resources */ = {isa = PBXBuildFile; fileRef = D307BD4B2BC01A9C00081E2D /* PuntoGoVendor.mobileprovision */; };
+		3DBD0BCF2DC24A6C004D6ED2 /* Metropolis-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8496BC0526F1B860001AAB4C /* Metropolis-Regular.otf */; };
+		3DBD0BD02DC24A6C004D6ED2 /* SFProText-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 846DA7912681E47100CC5BA2 /* SFProText-Bold.ttf */; };
+		3DBD0BD12DC24A6C004D6ED2 /* Eina02-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8455CA3726DFBC2200C27F72 /* Eina02-SemiBold.ttf */; };
+		3DBD0BDF2DC24AA2004D6ED2 /* Bard(Dev).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 3DBD0BDD2DC24AA2004D6ED2 /* Bard(Dev).xcconfig */; };
+		3DBD0BE12DC24AB2004D6ED2 /* Bard(Prod).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 3DBD0BE02DC24AB2004D6ED2 /* Bard(Prod).xcconfig */; };
+		3DBD0BE52DC24ABF004D6ED2 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DBD0BE32DC24ABF004D6ED2 /* Images.xcassets */; };
+		3DBD0BE72DC24AE4004D6ED2 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3DBD0BE62DC24AE4004D6ED2 /* GoogleService-Info.plist */; };
+		3DBD0BEF2DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BE82DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework */; };
+		3DBD0BF02DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BE82DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BF12DC24FEC004D6ED2 /* ChatSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BE92DC24FEC004D6ED2 /* ChatSDK.xcframework */; };
+		3DBD0BF22DC24FEC004D6ED2 /* ChatSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BE92DC24FEC004D6ED2 /* ChatSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BF32DC24FEC004D6ED2 /* CommonUISDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEA2DC24FEC004D6ED2 /* CommonUISDK.xcframework */; };
+		3DBD0BF42DC24FEC004D6ED2 /* CommonUISDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEA2DC24FEC004D6ED2 /* CommonUISDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BF52DC24FEC004D6ED2 /* MessagingAPI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEB2DC24FEC004D6ED2 /* MessagingAPI.xcframework */; };
+		3DBD0BF62DC24FEC004D6ED2 /* MessagingAPI.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEB2DC24FEC004D6ED2 /* MessagingAPI.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BF72DC24FEC004D6ED2 /* MessagingSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEC2DC24FEC004D6ED2 /* MessagingSDK.xcframework */; };
+		3DBD0BF82DC24FEC004D6ED2 /* MessagingSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEC2DC24FEC004D6ED2 /* MessagingSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BF92DC24FEC004D6ED2 /* Razorpay.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BED2DC24FEC004D6ED2 /* Razorpay.xcframework */; };
+		3DBD0BFA2DC24FEC004D6ED2 /* Razorpay.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BED2DC24FEC004D6ED2 /* Razorpay.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3DBD0BFB2DC24FEC004D6ED2 /* SDKConfigurations.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEE2DC24FEC004D6ED2 /* SDKConfigurations.xcframework */; };
+		3DBD0BFC2DC24FEC004D6ED2 /* SDKConfigurations.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3DBD0BEE2DC24FEC004D6ED2 /* SDKConfigurations.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4C1762382BCEA0EC0088093F /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		4C1762392BCEA0EC0088093F /* Royo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F4679626A7F27500D378D5 /* Royo.swift */; };
 		4C17623A2BCEA0EC0088093F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -186,15 +230,37 @@
 		84AD44CC2BCFE466009345F6 /* Goloba(Development).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 84AD44C12BCFE3D2009345F6 /* Goloba(Development).xcconfig */; };
 		9F28D3A5D6B7197F214D3D5B /* libPods-available_pods-Vonzuu.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F633C4A7DDA03DCEF84D381F /* libPods-available_pods-Vonzuu.a */; };
 		A03641022C930B79009445CF /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = A03641012C930B79009445CF /* AppDelegate.mm */; };
+		ACA660C941BB0F49C5247C4B /* libPods-available_pods-Mohammed.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E325EE1D6F4E7B097F02394A /* libPods-available_pods-Mohammed.a */; };
 		CBAC6124193916B6BAF4F2F5 /* libPods-available_pods-EzGas.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 76DCF876150DD130FBD0E4BF /* libPods-available_pods-EzGas.a */; };
 		D307BD482BC0181200081E2D /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 848BFB6E2767599900DAA1EB /* Images.xcassets */; };
 		D307BD492BC018B100081E2D /* PuntoGo(Development).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 848BF9542767596200DAA1EB /* PuntoGo(Development).xcconfig */; };
 		D307BD4A2BC018B900081E2D /* PuntoGo(Production).xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 848BFABA2767597E00DAA1EB /* PuntoGo(Production).xcconfig */; };
 		D307BD4C2BC01A9C00081E2D /* PuntoGoVendor.mobileprovision in Resources */ = {isa = PBXBuildFile; fileRef = D307BD4B2BC01A9C00081E2D /* PuntoGoVendor.mobileprovision */; };
 		D307BD4D2BC01E8F00081E2D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 848BFC2227675B0900DAA1EB /* GoogleService-Info.plist */; };
-		F0010AF03A24EF5705995397 /* libPods-available_pods-Mohammed.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 35EBA168D076F83FB972DFE0 /* libPods-available_pods-Mohammed.a */; };
+		D70904AE5FD636F8D5B01BAC /* libPods-available_pods-Bard.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 56071DA065E1F0D7A048B325 /* libPods-available_pods-Bard.a */; };
+		F0010AF03A24EF5705995397 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		F1E6674C57E0D153B64C6A5E /* libPods-available_pods-VentusInternational.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 39ADDB1944764B2C55DF16CA /* libPods-available_pods-VentusInternational.a */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3DBD0BFD2DC24FEC004D6ED2 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				3DBD0BF82DC24FEC004D6ED2 /* MessagingSDK.xcframework in Embed Frameworks */,
+				3DBD0BFA2DC24FEC004D6ED2 /* Razorpay.xcframework in Embed Frameworks */,
+				3DBD0BF22DC24FEC004D6ED2 /* ChatSDK.xcframework in Embed Frameworks */,
+				3DBD0BF42DC24FEC004D6ED2 /* CommonUISDK.xcframework in Embed Frameworks */,
+				3DBD0BF02DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework in Embed Frameworks */,
+				3DBD0BFC2DC24FEC004D6ED2 /* SDKConfigurations.xcframework in Embed Frameworks */,
+				3DBD0BF62DC24FEC004D6ED2 /* MessagingAPI.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		008F07F21AC5B25A0029DE68 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
@@ -205,9 +271,21 @@
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = Runrun/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Runrun/main.m; sourceTree = "<group>"; };
 		341C35A2DC973F232297EF23 /* Pods-available_pods-Goloba.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Goloba.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Goloba/Pods-available_pods-Goloba.debug.xcconfig"; sourceTree = "<group>"; };
-		35EBA168D076F83FB972DFE0 /* libPods-available_pods-Mohammed.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Mohammed.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		39ADDB1944764B2C55DF16CA /* libPods-available_pods-VentusInternational.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-VentusInternational.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DBD0BDA2DC24A6C004D6ED2 /* Bard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DBD0BDD2DC24AA2004D6ED2 /* Bard(Dev).xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Bard(Dev).xcconfig"; sourceTree = "<group>"; };
+		3DBD0BE02DC24AB2004D6ED2 /* Bard(Prod).xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Bard(Prod).xcconfig"; sourceTree = "<group>"; };
+		3DBD0BE32DC24ABF004D6ED2 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		3DBD0BE62DC24AE4004D6ED2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		3DBD0BE82DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ChatProvidersSDK.xcframework; path = Pods/ZendeskChatProvidersSDK/ChatProvidersSDK.xcframework; sourceTree = "<group>"; };
+		3DBD0BE92DC24FEC004D6ED2 /* ChatSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ChatSDK.xcframework; path = Pods/ZendeskChatSDK/ChatSDK.xcframework; sourceTree = "<group>"; };
+		3DBD0BEA2DC24FEC004D6ED2 /* CommonUISDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = CommonUISDK.xcframework; path = Pods/ZendeskCommonUISDK/CommonUISDK.xcframework; sourceTree = "<group>"; };
+		3DBD0BEB2DC24FEC004D6ED2 /* MessagingAPI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MessagingAPI.xcframework; path = Pods/ZendeskMessagingAPISDK/MessagingAPI.xcframework; sourceTree = "<group>"; };
+		3DBD0BEC2DC24FEC004D6ED2 /* MessagingSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MessagingSDK.xcframework; path = Pods/ZendeskMessagingSDK/MessagingSDK.xcframework; sourceTree = "<group>"; };
+		3DBD0BED2DC24FEC004D6ED2 /* Razorpay.xcframework */ = {isa = PBXFileReference; expectedSignature = "AppleDeveloperProgram:3J5MJT3GNL:Razorpay Software Private Limited"; lastKnownFileType = wrapper.xcframework; name = Razorpay.xcframework; path = "Pods/razorpay-pod/Pod/Razorpay.xcframework"; sourceTree = "<group>"; };
+		3DBD0BEE2DC24FEC004D6ED2 /* SDKConfigurations.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDKConfigurations.xcframework; path = Pods/ZendeskSDKConfigurationsSDK/SDKConfigurations.xcframework; sourceTree = "<group>"; };
 		4065ED55C5F1D22154080459 /* Pods-available_pods-Mohammed.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Mohammed.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Mohammed/Pods-available_pods-Mohammed.debug.xcconfig"; sourceTree = "<group>"; };
+		4A077BC139738EF0D6D8A84B /* Pods-available_pods-Bard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Bard.release.xcconfig"; path = "Target Support Files/Pods-available_pods-Bard/Pods-available_pods-Bard.release.xcconfig"; sourceTree = "<group>"; };
 		4C1762612BCEA0EC0088093F /* VentusInternational.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusInternational.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C1762642BCEA1610088093F /* VentusInternational(Development).xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "VentusInternational(Development).xcconfig"; sourceTree = "<group>"; };
 		4C1762662BCEA1730088093F /* VentusInternational(Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "VentusInternational(Production.xcconfig"; sourceTree = "<group>"; };
@@ -231,6 +309,7 @@
 		4ED018482C3822470020D82E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		4ED0184A2C3822FC0020D82E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4ED0184C2C3828750020D82E /* VonzuuRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VonzuuRelease.entitlements; sourceTree = "<group>"; };
+		56071DA065E1F0D7A048B325 /* libPods-available_pods-Bard.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Bard.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		58B7D08A2B70E88B0001A5A8 /* PuntoGo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuntoGo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DDA495406BB348450198E68 /* Pods-available_pods-Vonzuu.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Vonzuu.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Vonzuu/Pods-available_pods-Vonzuu.debug.xcconfig"; sourceTree = "<group>"; };
 		76804BEC269C14AB007926EE /* Runrun.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Runrun.entitlements; path = Runrun/Runrun.entitlements; sourceTree = "<group>"; };
@@ -287,13 +366,30 @@
 		D54BF2997E1007CD40743945 /* Pods-available_pods-EzGas.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-EzGas.release.xcconfig"; path = "Target Support Files/Pods-available_pods-EzGas/Pods-available_pods-EzGas.release.xcconfig"; sourceTree = "<group>"; };
 		D704980057FC35A77C5DC1C8 /* Pods-available_pods-PuntoGo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-PuntoGo.release.xcconfig"; path = "Target Support Files/Pods-available_pods-PuntoGo/Pods-available_pods-PuntoGo.release.xcconfig"; sourceTree = "<group>"; };
 		DD4F2C371B16C32A6F72C8CE /* libPods-available_pods-Goloba.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Goloba.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E325EE1D6F4E7B097F02394A /* libPods-available_pods-Mohammed.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Mohammed.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E711FA688C23851E8B04CD54 /* Pods-available_pods-PuntoGo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-PuntoGo.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-PuntoGo/Pods-available_pods-PuntoGo.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
 		F633C4A7DDA03DCEF84D381F /* libPods-available_pods-Vonzuu.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-available_pods-Vonzuu.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FCE4BA5262EF57F41333F116 /* Pods-available_pods-Bard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-available_pods-Bard.debug.xcconfig"; path = "Target Support Files/Pods-available_pods-Bard/Pods-available_pods-Bard.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3DBD0BB42DC24A6C004D6ED2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DBD0BF12DC24FEC004D6ED2 /* ChatSDK.xcframework in Frameworks */,
+				3DBD0BFB2DC24FEC004D6ED2 /* SDKConfigurations.xcframework in Frameworks */,
+				3DBD0BF72DC24FEC004D6ED2 /* MessagingSDK.xcframework in Frameworks */,
+				3DBD0BF52DC24FEC004D6ED2 /* MessagingAPI.xcframework in Frameworks */,
+				D70904AE5FD636F8D5B01BAC /* libPods-available_pods-Bard.a in Frameworks */,
+				3DBD0BF92DC24FEC004D6ED2 /* Razorpay.xcframework in Frameworks */,
+				3DBD0BEF2DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework in Frameworks */,
+				3DBD0BF32DC24FEC004D6ED2 /* CommonUISDK.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C17623B2BCEA0EC0088093F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -314,7 +410,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F0010AF03A24EF5705995397 /* libPods-available_pods-Mohammed.a in Frameworks */,
+				F0010AF03A24EF5705995397 /* (null) in Frameworks */,
+				ACA660C941BB0F49C5247C4B /* libPods-available_pods-Mohammed.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -322,7 +419,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3527FCEFA4C426883CA96A2F /* BuildFile in Frameworks */,
+				3527FCEFA4C426883CA96A2F /* (null) in Frameworks */,
 				9F28D3A5D6B7197F214D3D5B /* libPods-available_pods-Vonzuu.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -396,6 +493,8 @@
 				97F392FDAEC2408FA6E792DF /* Pods-available_pods-Vonzuu.release.xcconfig */,
 				4065ED55C5F1D22154080459 /* Pods-available_pods-Mohammed.debug.xcconfig */,
 				8AFE2310485A6E3147A75460 /* Pods-available_pods-Mohammed.release.xcconfig */,
+				FCE4BA5262EF57F41333F116 /* Pods-available_pods-Bard.debug.xcconfig */,
+				4A077BC139738EF0D6D8A84B /* Pods-available_pods-Bard.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -403,6 +502,13 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				3DBD0BE82DC24FEC004D6ED2 /* ChatProvidersSDK.xcframework */,
+				3DBD0BE92DC24FEC004D6ED2 /* ChatSDK.xcframework */,
+				3DBD0BEA2DC24FEC004D6ED2 /* CommonUISDK.xcframework */,
+				3DBD0BEB2DC24FEC004D6ED2 /* MessagingAPI.xcframework */,
+				3DBD0BEC2DC24FEC004D6ED2 /* MessagingSDK.xcframework */,
+				3DBD0BED2DC24FEC004D6ED2 /* Razorpay.xcframework */,
+				3DBD0BEE2DC24FEC004D6ED2 /* SDKConfigurations.xcframework */,
 				84EA41D426393EE20078E919 /* libz.tbd */,
 				84EA41D226393EC40078E919 /* SystemConfiguration.framework */,
 				84EA41D026393EB30078E919 /* SafariServices.framework */,
@@ -415,9 +521,21 @@
 				8427060B8E22FF06B66CC3E1 /* libPods-available_pods-PuntoGo.a */,
 				39ADDB1944764B2C55DF16CA /* libPods-available_pods-VentusInternational.a */,
 				F633C4A7DDA03DCEF84D381F /* libPods-available_pods-Vonzuu.a */,
-				35EBA168D076F83FB972DFE0 /* libPods-available_pods-Mohammed.a */,
+				56071DA065E1F0D7A048B325 /* libPods-available_pods-Bard.a */,
+				E325EE1D6F4E7B097F02394A /* libPods-available_pods-Mohammed.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3DBD0BDC2DC24A90004D6ED2 /* Bard */ = {
+			isa = PBXGroup;
+			children = (
+				3DBD0BE62DC24AE4004D6ED2 /* GoogleService-Info.plist */,
+				3DBD0BDD2DC24AA2004D6ED2 /* Bard(Dev).xcconfig */,
+				3DBD0BE02DC24AB2004D6ED2 /* Bard(Prod).xcconfig */,
+				3DBD0BE32DC24ABF004D6ED2 /* Images.xcassets */,
+			);
+			path = Bard;
 			sourceTree = "<group>";
 		};
 		4C1762632BCEA1440088093F /* VentusInternational */ = {
@@ -514,6 +632,7 @@
 				4ED018412C3821FB0020D82E /* Vonzuu.app */,
 				4E7DF76D2C62505B009A1642 /* EzGas.app */,
 				4EB0F1082C99AA0900971F1C /* Mohammed.app */,
+				3DBD0BDA2DC24A6C004D6ED2 /* Bard.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -528,6 +647,7 @@
 		844804B42653CF490050AA67 /* Configs */ = {
 			isa = PBXGroup;
 			children = (
+				3DBD0BDC2DC24A90004D6ED2 /* Bard */,
 				4EB0F10A2C99AA2900971F1C /* Mohammed */,
 				4E7DF76F2C62508D009A1642 /* EzGas */,
 				4ED018432C38221F0020D82E /* Vonzuu */,
@@ -596,6 +716,30 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		3DBD0BAE2DC24A6C004D6ED2 /* Bard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3DBD0BD72DC24A6C004D6ED2 /* Build configuration list for PBXNativeTarget "Bard" */;
+			buildPhases = (
+				3DBD0BAF2DC24A6C004D6ED2 /* [CP] Check Pods Manifest.lock */,
+				3DBD0BB02DC24A6C004D6ED2 /* Sources */,
+				3DBD0BB42DC24A6C004D6ED2 /* Frameworks */,
+				3DBD0BB62DC24A6C004D6ED2 /* Resources */,
+				3DBD0BD22DC24A6C004D6ED2 /* Bundle React Native code and images */,
+				3DBD0BD32DC24A6C004D6ED2 /* Start Packager */,
+				3DBD0BD42DC24A6C004D6ED2 /* Run Script */,
+				3DBD0BD52DC24A6C004D6ED2 /* [CP] Embed Pods Frameworks */,
+				3DBD0BD62DC24A6C004D6ED2 /* [CP] Copy Pods Resources */,
+				3DBD0BFD2DC24FEC004D6ED2 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Bard;
+			productName = Runrun;
+			productReference = 3DBD0BDA2DC24A6C004D6ED2 /* Bard.app */;
+			productType = "com.apple.product-type.application";
+		};
 		4C1762352BCEA0EC0088093F /* VentusInternational */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4C17625E2BCEA0EC0088093F /* Build configuration list for PBXNativeTarget "VentusInternational" */;
@@ -742,6 +886,9 @@
 			attributes = {
 				LastUpgradeCheck = 1130;
 				TargetAttributes = {
+					3DBD0BAE2DC24A6C004D6ED2 = {
+						ProvisioningStyle = Automatic;
+					};
 					4C1762352BCEA0EC0088093F = {
 						DevelopmentTeam = 6FXUMT5X23;
 						ProvisioningStyle = Automatic;
@@ -787,11 +934,46 @@
 				4ED018192C3821FB0020D82E /* Vonzuu */,
 				4E7DF7412C62505B009A1642 /* EzGas */,
 				4EB0F0E02C99AA0900971F1C /* Mohammed */,
+				3DBD0BAE2DC24A6C004D6ED2 /* Bard */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		3DBD0BB62DC24A6C004D6ED2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DBD0BB72DC24A6C004D6ED2 /* Eina02-Regular.ttf in Resources */,
+				3DBD0BB82DC24A6C004D6ED2 /* SFProDisplay-Regular.ttf in Resources */,
+				3DBD0BB92DC24A6C004D6ED2 /* Futura-Medium.ttf in Resources */,
+				3DBD0BE52DC24ABF004D6ED2 /* Images.xcassets in Resources */,
+				3DBD0BBB2DC24A6C004D6ED2 /* LaunchScreen.storyboard in Resources */,
+				3DBD0BBC2DC24A6C004D6ED2 /* CircularStd-Book.otf in Resources */,
+				3DBD0BBE2DC24A6C004D6ED2 /* Metropolis-Bold.otf in Resources */,
+				3DBD0BBF2DC24A6C004D6ED2 /* Futura Hv BT.ttf in Resources */,
+				3DBD0BC02DC24A6C004D6ED2 /* SFProText-Regular.ttf in Resources */,
+				3DBD0BC12DC24A6C004D6ED2 /* SFProText-SemiBold.ttf in Resources */,
+				3DBD0BC32DC24A6C004D6ED2 /* SFProText-Medium.ttf in Resources */,
+				3DBD0BE72DC24AE4004D6ED2 /* GoogleService-Info.plist in Resources */,
+				3DBD0BDF2DC24AA2004D6ED2 /* Bard(Dev).xcconfig in Resources */,
+				3DBD0BC42DC24A6C004D6ED2 /* notification.wav in Resources */,
+				3DBD0BE12DC24AB2004D6ED2 /* Bard(Prod).xcconfig in Resources */,
+				3DBD0BC52DC24A6C004D6ED2 /* Plists in Resources */,
+				3DBD0BC62DC24A6C004D6ED2 /* Futura-Normal.ttf in Resources */,
+				3DBD0BC72DC24A6C004D6ED2 /* Eina02-Bold.ttf in Resources */,
+				3DBD0BC82DC24A6C004D6ED2 /* Futura-Book.ttf in Resources */,
+				3DBD0BC92DC24A6C004D6ED2 /* CircularStd-Medium.otf in Resources */,
+				3DBD0BCA2DC24A6C004D6ED2 /* Metropolis-SemiBold.otf in Resources */,
+				3DBD0BCB2DC24A6C004D6ED2 /* FuturaBT-Heavy.ttf in Resources */,
+				3DBD0BCC2DC24A6C004D6ED2 /* CircularStd-Bold.ttf in Resources */,
+				3DBD0BCD2DC24A6C004D6ED2 /* PuntoGoVendor.mobileprovision in Resources */,
+				3DBD0BCF2DC24A6C004D6ED2 /* Metropolis-Regular.otf in Resources */,
+				3DBD0BD02DC24A6C004D6ED2 /* SFProText-Bold.ttf in Resources */,
+				3DBD0BD12DC24A6C004D6ED2 /* Eina02-SemiBold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C17623D2BCEA0EC0088093F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1031,6 +1213,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -1047,6 +1230,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -1185,6 +1369,110 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-VentusInternational/Pods-available_pods-VentusInternational-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3DBD0BAF2DC24A6C004D6ED2 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-available_pods-Bard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3DBD0BD22DC24A6C004D6ED2 /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n \nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n \n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+		};
+		3DBD0BD32DC24A6C004D6ED2 /* Start Packager */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Start Packager";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export RCT_METRO_PORT=\"${RCT_METRO_PORT:=8081}\"\necho \"export RCT_METRO_PORT=${RCT_METRO_PORT}\" > \"${SRCROOT}/../node_modules/react-native/scripts/.packager.env\"\nif [ -z \"${RCT_NO_LAUNCH_PACKAGER+xxx}\" ] ; then\n  if nc -w 5 -z localhost ${RCT_METRO_PORT} ; then\n    if ! curl -s \"http://localhost:${RCT_METRO_PORT}/status\" | grep -q \"packager-status:running\" ; then\n      echo \"Port ${RCT_METRO_PORT} already in use, packager is either not running or not running correctly\"\n      exit 2\n    fi\n  else\n    open \"$SRCROOT/../node_modules/react-native/scripts/launchPackager.command\" || echo \"Can't start packager automatically\"\n  fi\nfi\n";
+		};
+		3DBD0BD42DC24A6C004D6ED2 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-Bard/Pods-available_pods-Bard-frameworks.sh\"\n";
+		};
+		3DBD0BD52DC24A6C004D6ED2 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-Bard/Pods-available_pods-Bard-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3DBD0BD62DC24A6C004D6ED2 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-available_pods-Bard/Pods-available_pods-Bard-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		4C1762592BCEA0EC0088093F /* Bundle React Native code and images */ = {
@@ -1559,6 +1847,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -1575,6 +1864,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -1703,6 +1993,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -1719,6 +2010,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -1745,6 +2037,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -1761,6 +2054,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -2043,6 +2337,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -2059,6 +2354,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -2231,6 +2527,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskChatProvidersSDK/ChatProvidersSDK.framework/ChatProvidersSDK",
@@ -2247,6 +2544,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ChatProvidersSDK.framework",
@@ -2310,6 +2608,16 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		3DBD0BB02DC24A6C004D6ED2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DBD0BB12DC24A6C004D6ED2 /* AppDelegate.mm in Sources */,
+				3DBD0BB22DC24A6C004D6ED2 /* Royo.swift in Sources */,
+				3DBD0BB32DC24A6C004D6ED2 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C1762372BCEA0EC0088093F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2373,6 +2681,81 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		3DBD0BD82DC24A6C004D6ED2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3DBD0BDD2DC24AA2004D6ED2 /* Bard(Dev).xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Mohammed.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(PROJECT_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 6FXUMT5X23;
+				ENABLE_BITCODE = NO;
+				EXCLUDED_ARCHS = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				INFOPLIST_FILE = Runrun/Plists/MohammedInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bard.royoVendor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROJECT_DEEPLINK = "${PROJECT_DEEPLINK}";
+				PROJECT_ENTITLEMENT = "";
+				PROJECT_PLIST = "$(PROJECT_PLIST)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		3DBD0BD92DC24A6C004D6ED2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3DBD0BE02DC24AB2004D6ED2 /* Bard(Prod).xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = VonzuuRelease.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(PROJECT_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 6FXUMT5X23;
+				EXCLUDED_ARCHS = "";
+				INFOPLIST_FILE = Runrun/Plists/MohammedInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bard.royoVendor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROJECT_DEEPLINK = "${PROJECT_DEEPLINK}";
+				PROJECT_ENTITLEMENT = "";
+				PROJECT_PLIST = "$(PROJECT_PLIST)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "RoyoOrder-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
 		4C17625F2BCEA0EC0088093F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4C1762642BCEA1610088093F /* VentusInternational(Development).xcconfig */;
@@ -2389,7 +2772,10 @@
 				"EXCLUDED_ARCHS[sdk=*]" = arm64;
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2423,7 +2809,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2457,7 +2846,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = "Vonzuu copy-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2493,7 +2885,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = "Vonzuu copy-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2531,7 +2926,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = Runrun/Plists/MohammedInfo.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2568,7 +2966,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = Runrun/Plists/MohammedInfo.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2604,7 +3005,10 @@
 				"EXCLUDED_ARCHS[sdk=*]" = arm64;
 				INFOPLIST_FILE = Runrun/Plists/VonzuuInfo.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2640,7 +3044,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = Runrun/Plists/VonzuuInfo.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2677,7 +3084,10 @@
 				"EXCLUDED_ARCHS[sdk=*]" = arm64;
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2713,7 +3123,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2785,14 +3198,14 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD = "";
 				LDPLUSPLUS = "";
-				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
 				LIBRARY_SEARCH_PATHS = "$(SDKROOT)/usr/lib/swift\"$(inherited)\"";
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				OTHER_SWIFT_FLAGS = "";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -2845,13 +3258,13 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD = "";
 				LDPLUSPLUS = "";
-				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
 				LIBRARY_SEARCH_PATHS = "$(SDKROOT)/usr/lib/swift\"$(inherited)\"";
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				OTHER_SWIFT_FLAGS = "";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -2878,7 +3291,10 @@
 				"EXCLUDED_ARCHS[sdk=*]" = arm64;
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2915,7 +3331,10 @@
 				EXCLUDED_ARCHS = "";
 				INFOPLIST_FILE = "Runrun/Plists/$(PROJECT_PLIST).plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = "$(PROJECT_APP_VERSION)";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -2938,6 +3357,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3DBD0BD72DC24A6C004D6ED2 /* Build configuration list for PBXNativeTarget "Bard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3DBD0BD82DC24A6C004D6ED2 /* Debug */,
+				3DBD0BD92DC24A6C004D6ED2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		4C17625E2BCEA0EC0088093F /* Build configuration list for PBXNativeTarget "VentusInternational" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
