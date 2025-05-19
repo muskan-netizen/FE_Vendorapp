@@ -62,6 +62,11 @@ export default function ShortCode({route, navigation}) {
 
     (async () => {
       const saveShortCode = await getItem('saveShortCode');
+      updateState({
+        shortCode: '82528b',
+        isShortcodePrefilled: true,
+      });
+      return
       switch (getBundleId()) {
         case appIds.puntoGo:
           updateState({
@@ -146,14 +151,14 @@ export default function ShortCode({route, navigation}) {
     if (res?.primary_language?.id) {
       header = {
         // code: 'afdb79be22d8',
-        code: 'afdb79',
+        code: '82528b',
 
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: 'afdb79',
+        code: '82528b',
       };
     }
 

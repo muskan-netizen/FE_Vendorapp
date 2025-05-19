@@ -96,7 +96,7 @@ export async function apiReq(
   headers,
   requestOptions = {},
 ) {
-  console.log(endPoint, 'endPoint');
+
   return new Promise(async (res, rej) => {
     const getTokenHeader = await getHeaders();
 
@@ -112,8 +112,9 @@ export async function apiReq(
         headers,
       };
     }
-    console.log('check data in api generator>>>', headers);
-    //
+    console.log(endPoint, 'endPoint');
+    console.log('check header in api generator>>>', headers);
+    console.log('check data in api generator>>>', data);
     axios[method](endPoint, data, {headers})
       .then((result) => {
         console.log(result, 'result>result');

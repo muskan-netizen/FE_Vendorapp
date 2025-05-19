@@ -8,7 +8,8 @@ const shortCodes = {
   ezGas: 'a5c0ac',
   palmasdelivers: '0d8c83',
   mohammed:'696993',
-  bard:'0e9147'
+  bard:'0e9147',
+  zoomi:'82528b'
 };
 
 const appIds = {

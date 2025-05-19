@@ -179,6 +179,16 @@ android {
             resValue "string", "app_name", "Vonzuu Vendor"
             resValue "string", "host_name", ""
         }
+        zoomi{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion         
+            applicationId 'com.zoomi.vendor'
+            resValue "string", "app_name", "Zoomi Vendor"
+            resValue "string", "host_name", ""
+        }
 
 
  ezGas{
