@@ -151,14 +151,14 @@ export default function ShortCode({route, navigation}) {
     if (res?.primary_language?.id) {
       header = {
         // code: 'afdb79be22d8',
-        code: '82528b',
+        code: '2d98b5',
 
         language: res?.primary_language?.id,
       };
     } else {
       header = {
         // code: 'be22d8',
-        code: '82528b',
+        code: '2d98b5',
       };
     }
 
