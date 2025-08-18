@@ -116,6 +116,12 @@ export default function ShortCode({route, navigation}) {
                 isShortcodePrefilled: true,
               });
               break;
+              case appIds.zoomi:
+                updateState({
+                  shortCode: shortCodes.zoomi,
+                  isShortcodePrefilled: true,
+                });
+                break;
       }
     })();
   }, []);

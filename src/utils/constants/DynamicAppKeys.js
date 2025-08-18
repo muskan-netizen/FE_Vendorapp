@@ -45,6 +45,10 @@ const appIds = {
     ios: 'com.bard.royoVendor',
     android: 'com.bard.royoVendor',
   }),
+  zoomi: Platform.select({
+    ios: 'com.orders.Zoomi',
+    android: 'com.orders.Zoomi',
+  }),
 };
 
 export {appIds, shortCodes};

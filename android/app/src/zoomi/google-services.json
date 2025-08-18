@@ -1,185 +1,34 @@
 {
   "project_info": {
-    "project_number": "31714983004",
-    "project_id": "zoomi-1dd60",
-    "storage_bucket": "zoomi-1dd60.firebasestorage.app"
+    "project_number": "575136839873",
+    "project_id": "zoomi-vendor",
+    "storage_bucket": "zoomi-vendor.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:31714983004:android:c19ed593e216b9f5cdba99",
+        "mobilesdk_app_id": "1:575136839873:android:fa16c28aba01995059bc40",
         "android_client_info": {
-          "package_name": "com.customer.Zoomi"
+          "package_name": "com.orders.Zoomi"
         }
       },
       "oauth_client": [
         {
-          "client_id": "31714983004-e2tmnckhmt93kg9php5eu71kdifn7prf.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.customer.Zoomi",
-            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
-          }
-        },
-        {
-          "client_id": "31714983004-t65lu5beefht4q0lh4hk8568s54tg5pf.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.customer.Zoomi",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "31714983004-vf5vrbjedncsj1dtlhv11rbd5fobaa3a.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.customer.Zoomi",
-            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
-          }
-        },
-        {
-          "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
+          "client_id": "575136839873-rl4qtb5g5ko44479c63vbs7kge3e92bv.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDFF6_AM-Sev8E_PGaB_t87cQKIA9eRlp0"
+          "current_key": "AIzaSyCR321qhblutP1d7cmS9SUc8K6UOcINdtU"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
+              "client_id": "575136839873-rl4qtb5g5ko44479c63vbs7kge3e92bv.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "31714983004-961s6kuf875trjnv2p3cr299sb634jem.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.customer.Zoomi"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:31714983004:android:f30acdac5fb1686ecdba99",
-        "android_client_info": {
-          "package_name": "com.zoomi.royodispatchers"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "31714983004-2ro3oktumma5jbpqhalnaohjt2mja812.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.royodispatchers",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "31714983004-e15504cuicl1ab4h0jf67go9o1kq41tu.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.royodispatchers",
-            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
-          }
-        },
-        {
-          "client_id": "31714983004-h8oketbnn6ua6dkubvueoutho346f2ec.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.royodispatchers",
-            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
-          }
-        },
-        {
-          "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDFF6_AM-Sev8E_PGaB_t87cQKIA9eRlp0"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31714983004-961s6kuf875trjnv2p3cr299sb634jem.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.customer.Zoomi"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:31714983004:android:68598addd80e222ecdba99",
-        "android_client_info": {
-          "package_name": "com.zoomi.vendor"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "31714983004-eok89ohig3h0fhmn6vuste089dd62lru.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.vendor",
-            "certificate_hash": "a88b766ebe08c535516406fab3741781973c03ad"
-          }
-        },
-        {
-          "client_id": "31714983004-ot39tdofnkort7jggig8n8cennjif8vp.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.vendor",
-            "certificate_hash": "6e35fcb20bda370ed0025e8c1df6109a03d09b6e"
-          }
-        },
-        {
-          "client_id": "31714983004-ru3c4i87tr3hipeg0n3dh3483aotluj7.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.zoomi.vendor",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDFF6_AM-Sev8E_PGaB_t87cQKIA9eRlp0"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31714983004-iu6rg5hbootscqiad0l6sc8dlc3u0nbl.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31714983004-961s6kuf875trjnv2p3cr299sb634jem.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.customer.Zoomi"
-              }
             }
           ]
         }
