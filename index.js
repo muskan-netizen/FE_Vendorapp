@@ -9,6 +9,10 @@ import actions from './src/redux/actions';
 import { getBundleId } from 'react-native-device-info';
 import { appIds } from './src/utils/constants/DynamicAppKeys';
 
+if (__DEV__) {
+  require("./ReactotronConfig");
+}
+
 // Register background handler
 messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   const {data, notification} = remoteMessage;
