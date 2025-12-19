@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, I18nManager } from 'react-native';
 import {
   View,
   Text,
@@ -15,7 +15,7 @@ import Header from '../../../Components/Header';
 import { loaderOne } from '../../../Components/Loaders/AnimatedLoaderFiles';
 import WrapperContainer from '../../../Components/WrapperContainer';
 import imagePath from '../../../constants/imagePath';
-import strings from '../../../constants/lang';
+import strings, { changeLaguage } from '../../../constants/lang';
 import { resetStackAndNavigate } from '../../../navigation/NavigationService';
 import navigationStrings from '../../../navigation/navigationStrings';
 import actions from '../../../redux/actions';
@@ -33,6 +33,9 @@ import { RNCamera } from 'react-native-camera';
 import FastImage from 'react-native-fast-image';
 import { appIds } from '../../../utils/constants/DynamicAppKeys';
 import { getBundleId } from 'react-native-device-info';
+import LanguageModal from '../../../Components/LanguageModal';
+import RNRestart from 'react-native-restart';
+import { setItem } from '../../../utils/utils';
 
 const RoyoAccounts = (props) => {
   const { navigation } = props;
@@ -43,9 +46,11 @@ const RoyoAccounts = (props) => {
     isLoading: false,
     isRefreshing: false,
     vendorDetail: {},
+    isSelectLanguageModal: false,
+    allLangs: [],
   });
 
-  const { selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail } =
+  const { selectedVendor, vendor_list, isLoading, isRefreshing, vendorDetail, isSelectLanguageModal, allLangs } =
     state;
   const { appData, currencies, languages } = useSelector(
     (state) => state?.initBoot,
@@ -66,6 +71,23 @@ const RoyoAccounts = (props) => {
     _getListOfVendor();
     // _getVendorProfile(selectedVendor);
   }, []);
+
+  // Initialize languages for language modal
+  useEffect(() => {
+    if (languages?.all_languages) {
+      const all_languages = [...languages.all_languages];
+      all_languages.forEach((itm, indx) => {
+        if (languages?.primary_language?.id === itm?.id) {
+          all_languages[indx].isActive = true;
+        } else {
+          all_languages[indx].isActive = false;
+        }
+      });
+      updateState({
+        allLangs: [...all_languages],
+      });
+    }
+  }, [languages]);
 
   useEffect(() => {
     console.log('check selectedVendor', selectedVendor);
@@ -168,6 +190,77 @@ const RoyoAccounts = (props) => {
     updateState({ isLoading: false, isRefreshing: false });
     showError(error?.message || error?.error);
   };
+  // Language modal functions
+  const _selectLang = () => {
+    updateState({isSelectLanguageModal: true});
+  };
+
+  const _onBackdropPress = () => {
+    updateState({isSelectLanguageModal: false});
+  };
+
+  const _onLangSelect = (item, indx) => {
+    const langs = [...allLangs];
+    langs.forEach((item, index) => {
+      if (index === indx) {
+        langs[index].isActive = true;
+      } else {
+        langs[index].isActive = false;
+      }
+    });
+    updateState({
+      allLangs: [...langs],
+    });
+  };
+
+  //Update language
+  const updateLanguage = (item) => {
+    const data = languages.all_languages.filter((x) => x.id == item.id)[0];
+
+    if (data.sort_code !== languages.primary_language.sort_code) {
+      let languagesData = {
+        ...languages,
+        primary_language: data,
+      };
+
+      setItem('setPrimaryLanguage', languagesData);
+      setTimeout(() => {
+        actions.updateLanguage(data);
+        onSubmitLang(data.sort_code, languagesData);
+      }, 1000);
+    } else {
+      updateState({isSelectLanguageModal: false});
+    }
+  };
+
+  //update language all over the app
+  const onSubmitLang = async (lang, languagesData) => {
+    if (lang == '') {
+      showError(strings.SELECT || 'Please select a language');
+      return;
+    } else {
+      if (lang === 'ar') {
+        I18nManager.forceRTL(true);
+        setItem('language', lang);
+        changeLaguage(lang);
+        RNRestart.Restart();
+      } else {
+        I18nManager.forceRTL(false);
+        setItem('language', lang);
+        changeLaguage(lang);
+        RNRestart.Restart();
+      }
+    }
+  };
+
+  const _updateLang = (selectedLangTitle) => {
+    if (selectedLangTitle) {
+      updateLanguage(selectedLangTitle);
+    } else {
+      updateState({isSelectLanguageModal: false});
+    }
+  };
+
   const data = [
     {
       text: 'Transactions',
@@ -184,11 +277,16 @@ const RoyoAccounts = (props) => {
       },
     },
     {
+      text: strings.CHANGE_LANG || 'Change Language',
+      image: imagePath.settings,
+      onPress: _selectLang,
+    },
+    {
       text: 'Signout',
       image: imagePath.signoutRoyo,
       onPress: userlogout,
     },
-  ];
+  ].filter(Boolean);
 
 
   const updateVendorProfile = () => {
@@ -302,22 +400,38 @@ const RoyoAccounts = (props) => {
         </View>
         <View style={{ marginTop: moderateScaleVertical(22) }}>
           {data.map((val, index) => {
+            if (!val) return null;
             return (
               <TouchableOpacity
                 onPress={val.onPress}
                 key={index}
+                activeOpacity={0.7}
                 style={{
                   flexDirection: 'row',
-                  marginTop: moderateScaleVertical(5),
+                  marginTop: index === 0 ? 0 : moderateScaleVertical(12),
                   alignItems: 'center',
                 }}>
-                <Image source={val.image} />
+                <Image 
+                  source={val.image} 
+                  style={{
+                    width: moderateScale(20),
+                    height: moderateScale(20),
+                    resizeMode: 'contain',
+                  }}
+                />
                 <Text style={styles.font15Semibold}>{val.text}</Text>
               </TouchableOpacity>
             );
           })}
         </View>
       </View>
+      <LanguageModal
+        isSelectLanguageModal={isSelectLanguageModal}
+        onBackdropPress={_onBackdropPress}
+        _onLangSelect={_onLangSelect}
+        allLangs={allLangs}
+        _updateLang={_updateLang}
+      />
     </WrapperContainer>
   );
 };

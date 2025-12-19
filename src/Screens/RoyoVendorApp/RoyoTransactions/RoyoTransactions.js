@@ -207,8 +207,9 @@ const RoyoTransactions = props => {
             styles.font16Semibold,
             {color: activeIndex == 2 ? colors.redColor : colors.themeColor2},
           ]}>
-          {activeIndex == 0 ? '+' : activeIndex == 1 ? '' : '-'} $
+          {activeIndex == 0 ? '+' : activeIndex == 1 ? '' : '-'} 
           {Number(item.payable_amount).toFixed(2)}
+          {' '}{currencies?.primary_currency?.symbol}
         </Text>
       </View>
     );
@@ -231,8 +232,9 @@ const RoyoTransactions = props => {
       />
       <View style={styles.headerBox}>
         <Text style={styles.font28Semibold}>
-          {currencies?.primary_currency?.symbol}{' '}
+          
           {Number(totalAmtRecieved).toFixed(2)}
+          {''} {currencies?.primary_currency?.symbol}
         </Text>
         <Text style={styles.font14Semibold}>{strings.AMOUNT_RECIEVED}</Text>
       </View>

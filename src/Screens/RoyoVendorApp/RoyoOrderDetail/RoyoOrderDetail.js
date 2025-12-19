@@ -1,6 +1,6 @@
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
-import * as MyShare from 'react-native-share';
+import Share from 'react-native-share';
 import {
   View,
   Text,
@@ -8,9 +8,10 @@ import {
   StyleSheet,
   Image,
   TouchableOpacity,
-  Share,
+  Share as RNShare,
   FlatList,
   Linking,
+  Alert,
 } from 'react-native';
 import { useSelector } from 'react-redux';
 import ButtonWithLoader from '../../../Components/ButtonWithLoader';
@@ -75,15 +76,42 @@ const RoyoOrderDetail = (props) => {
   };
 
   const fun = async () => {
-    MyShare.Share.shareSingle(shareOptions)
-      .then((res) => {
-        console.log(res, 'share response');
-        alert('successfully shared');
-      })
-      .catch((err) => {
-        err && console.log(err, 'share response');
-        alert('sorry for inconvenience , we are unable to share');
-      });
+    try {
+      // Check if WhatsApp is installed using Linking
+      const whatsappUrl = 'whatsapp://send';
+      const canOpen = await Linking.canOpenURL(whatsappUrl);
+      
+      if (!canOpen) {
+        Alert.alert(
+          'WhatsApp Not Installed',
+          'Please make sure WhatsApp is installed on your device.',
+          [{ text: 'OK' }]
+        );
+        return;
+      }
+
+      // If WhatsApp is installed, proceed with sharing
+      Share.shareSingle(shareOptions)
+        .then((res) => {
+          console.log(res, 'share response');
+          alert('successfully shared');
+        })
+        .catch((err) => {
+          err && console.log(err, 'share response');
+          Alert.alert(
+            'Error',
+            'Sorry for inconvenience, we are unable to share. Please make sure WhatsApp is installed.',
+            [{ text: 'OK' }]
+          );
+        });
+    } catch (error) {
+      console.log(error, 'error checking WhatsApp');
+      Alert.alert(
+        'Error',
+        'Please make sure WhatsApp is installed on your device.',
+        [{ text: 'OK' }]
+      );
+    }
   };
 
   useEffect(() => {
@@ -187,6 +215,8 @@ const RoyoOrderDetail = (props) => {
       showUpcomingStatus: !showUpcomingStatus,
     });
   };
+
+  console.log(appData, 'data>>>>data');
 
   const renderUserDetails = (item, index) => {
     return (
@@ -420,7 +450,7 @@ const RoyoOrderDetail = (props) => {
               {strings.DELIEVERY_ADDRESS}
             </Text>
             <View style={{ flexDirection: 'row' }}>
-              <TouchableOpacity onPress={() => dialCall(1234567890)}>
+              <TouchableOpacity onPress={() => dialCall(appData?.profile?.phone_number)}>
                 <Image source={imagePath.callRoyo} />
               </TouchableOpacity>
               <TouchableOpacity onPress={fun}>
@@ -434,7 +464,7 @@ const RoyoOrderDetail = (props) => {
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() =>
-                  Share.share({
+                  RNShare.share({
                     // message: 'https://www.google.com',
                     title: 'this is my title',
                     url: 'https://www.google.com',

@@ -507,6 +507,64 @@ const getTabBarVisibility = (route, navigation, screen) => {
   }
 };
 
+export const redirectFromNotification = (clickActionUrl) => {
+  if (!clickActionUrl) {
+    console.log('No click action URL provided');
+    return;
+  }
+
+  try {
+    console.log('Redirecting from notification with URL:', clickActionUrl);
+    
+    // Parse the URL to extract route information (React Native compatible)
+    const urlWithoutProtocol = clickActionUrl.replace(/.*?:\/\//g, '');
+    const pathAndQuery = urlWithoutProtocol.split('/').slice(1).join('/');
+    const pathParts = pathAndQuery.split('?')[0].split('/').filter(part => part);
+    
+    // Extract query parameters
+    const queryString = clickActionUrl.includes('?') 
+      ? clickActionUrl.split('?')[1].split('#')[0] 
+      : '';
+    const queryParams = {};
+    if (queryString) {
+      queryString.split('&').forEach(param => {
+        const [key, value] = param.split('=');
+        if (key && value) {
+          queryParams[decodeURIComponent(key)] = decodeURIComponent(value);
+        }
+      });
+    }
+    
+    // Handle common routes
+    if (pathParts.length > 0) {
+      const route = pathParts[pathParts.length - 1];
+      
+      // Map common URL paths to navigation routes
+      if (route === 'orders' || clickActionUrl.includes('/orders')) {
+        NavigationService.navigate(navigationStrings.TAB_ROUTES, {
+          screen: navigationStrings.MY_ORDERS,
+        });
+      } else if (route === 'order' && queryParams.id) {
+        NavigationService.navigate(navigationStrings.ORDER_DETAIL, {
+          orderId: queryParams.id,
+          fromNotification: true,
+        });
+      } else {
+        // Default: navigate to home if URL doesn't match known routes
+        console.log('Unknown route, navigating to home');
+        NavigationService.navigate(navigationStrings.TAB_ROUTES);
+      }
+    } else {
+      // If no route segments, navigate to home
+      NavigationService.navigate(navigationStrings.TAB_ROUTES);
+    }
+  } catch (error) {
+    console.error('Error parsing notification URL:', error);
+    // Fallback: navigate to home on error
+    NavigationService.navigate(navigationStrings.TAB_ROUTES);
+  }
+};
+
 export {
   showError,
   showSuccess,

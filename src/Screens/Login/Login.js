@@ -23,7 +23,7 @@ import {loaderOne} from '../../Components/Loaders/AnimatedLoaderFiles';
 import PhoneNumberInput from '../../Components/PhoneNumberInput';
 import WrapperContainer from '../../Components/WrapperContainer';
 import imagePath from '../../constants/imagePath';
-import strings from '../../constants/lang';
+import strings, {changeLaguage} from '../../constants/lang';
 import {resetStackAndNavigate} from '../../navigation/NavigationService';
 import navigationStrings from '../../navigation/navigationStrings';
 import actions from '../../redux/actions';
@@ -41,10 +41,12 @@ import {
   handleAppleLogin,
   _twitterSignIn,
 } from '../../utils/socialLogin';
-import {checkIsAdmin} from '../../utils/utils';
+import {checkIsAdmin, setItem} from '../../utils/utils';
 import validator from '../../utils/validations';
 import stylesFunc from './styles';
 import messaging from '@react-native-firebase/messaging';
+import LanguageModal from '../../Components/LanguageModal';
+import RNRestart from 'react-native-restart';
 
 export default function Login({navigation}) {
   const navigation_ = useNavigation();
@@ -83,6 +85,8 @@ export default function Login({navigation}) {
       countryName: '',
       isShowPassword: false,
     },
+    isSelectLanguageModal: false,
+    allLangs: [],
   });
 
   const fontFamily = appStyle?.fontSizeData;
@@ -90,6 +94,23 @@ export default function Login({navigation}) {
   useEffect(() => {
     clonedState = cloneDeep(state);
   }, []);
+
+  // Initialize languages for language modal
+  useEffect(() => {
+    if (languages?.all_languages) {
+      const all_languages = [...languages.all_languages];
+      all_languages.forEach((itm, indx) => {
+        if (languages?.primary_language?.id === itm?.id) {
+          all_languages[indx].isActive = true;
+        } else {
+          all_languages[indx].isActive = false;
+        }
+      });
+      updateState({
+        allLangs: [...all_languages],
+      });
+    }
+  }, [languages]);
 
   //Update states
   const updateState = (data) => setState((state) => ({...state, ...data}));
@@ -500,6 +521,77 @@ export default function Login({navigation}) {
     updateState({isShowPassword: !isShowPassword});
   };
 
+  // Language modal functions
+  const _selectLang = () => {
+    updateState({isSelectLanguageModal: true});
+  };
+
+  const _onBackdropPress = () => {
+    updateState({isSelectLanguageModal: false});
+  };
+
+  const _onLangSelect = (item, indx) => {
+    const langs = [...state.allLangs];
+    langs.forEach((item, index) => {
+      if (index === indx) {
+        langs[index].isActive = true;
+      } else {
+        langs[index].isActive = false;
+      }
+    });
+    updateState({
+      allLangs: [...langs],
+    });
+  };
+
+  //Update language
+  const updateLanguage = (item) => {
+    const data = languages.all_languages.filter((x) => x.id == item.id)[0];
+
+    if (data.sort_code !== languages.primary_language.sort_code) {
+      let languagesData = {
+        ...languages,
+        primary_language: data,
+      };
+
+      setItem('setPrimaryLanguage', languagesData);
+      setTimeout(() => {
+        actions.updateLanguage(data);
+        onSubmitLang(data.sort_code, languagesData);
+      }, 1000);
+    } else {
+      updateState({isSelectLanguageModal: false});
+    }
+  };
+
+  //update language all over the app
+  const onSubmitLang = async (lang, languagesData) => {
+    if (lang == '') {
+      showError(strings.SELECT || 'Please select a language');
+      return;
+    } else {
+      if (lang === 'ar') {
+        I18nManager.forceRTL(true);
+        setItem('language', lang);
+        changeLaguage(lang);
+        RNRestart.Restart();
+      } else {
+        I18nManager.forceRTL(false);
+        setItem('language', lang);
+        changeLaguage(lang);
+        RNRestart.Restart();
+      }
+    }
+  };
+
+  const _updateLang = (selectedLangTitle) => {
+    if (selectedLangTitle) {
+      updateLanguage(selectedLangTitle);
+    } else {
+      updateState({isSelectLanguageModal: false});
+    }
+  };
+
   return (
     <WrapperContainer
       isLoadingB={isLoading}
@@ -536,14 +628,36 @@ export default function Login({navigation}) {
           marginHorizontal: moderateScale(24),
         }}>
         <View style={{height: moderateScaleVertical(28)}} />
-        <Text
-          style={
-            isDarkMode
-              ? [styles.header, {color: MyDarkTheme.colors.text}]
-              : styles.header
-          }>
-          {strings.LOGIN_YOUR_ACCOUNT}
-        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <Text
+            style={
+              isDarkMode
+                ? [styles.header, {color: MyDarkTheme.colors.text}]
+                : styles.header
+            }>
+            {strings.LOGIN_YOUR_ACCOUNT}
+          </Text>
+          <TouchableOpacity
+            onPress={_selectLang}
+            style={{
+              padding: moderateScale(8),
+            }}>
+            <Text
+              style={{
+                fontSize: 14,
+                color: themeColors.primary_color,
+                textTransform: 'uppercase',
+                fontFamily: fontFamily?.medium,
+              }}>
+              {languages?.primary_language?.sort_code || 'EN'}
+            </Text>
+          </TouchableOpacity>
+        </View>
 
         <Text
           style={
@@ -747,6 +861,13 @@ export default function Login({navigation}) {
           </View>
         )} */}
       </KeyboardAwareScrollView>
+      <LanguageModal
+        isSelectLanguageModal={state.isSelectLanguageModal}
+        onBackdropPress={_onBackdropPress}
+        _onLangSelect={_onLangSelect}
+        allLangs={state.allLangs}
+        _updateLang={_updateLang}
+      />
     </WrapperContainer>
   );
 }

@@ -1,33 +1,33 @@
 {
   "project_info": {
-    "project_number": "575136839873",
-    "project_id": "zoomi-vendor",
-    "storage_bucket": "zoomi-vendor.firebasestorage.app"
+    "project_number": "347463296914",
+    "project_id": "zoomi-vendor-3d9f0",
+    "storage_bucket": "zoomi-vendor-3d9f0.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:575136839873:android:fa16c28aba01995059bc40",
+        "mobilesdk_app_id": "1:347463296914:android:af99971b80200ab16ec34b",
         "android_client_info": {
-          "package_name": "com.orders.Zoomi"
+          "package_name": "com.royovendor.zoomi"
         }
       },
       "oauth_client": [
         {
-          "client_id": "575136839873-rl4qtb5g5ko44479c63vbs7kge3e92bv.apps.googleusercontent.com",
+          "client_id": "347463296914-13timlvhv1023tdd2sg9hdd4gj46r6kp.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCR321qhblutP1d7cmS9SUc8K6UOcINdtU"
+          "current_key": "AIzaSyAquywC2sgnDOIR7kXZUKSmIvZNKUAcs7A"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "575136839873-rl4qtb5g5ko44479c63vbs7kge3e92bv.apps.googleusercontent.com",
+              "client_id": "347463296914-13timlvhv1023tdd2sg9hdd4gj46r6kp.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

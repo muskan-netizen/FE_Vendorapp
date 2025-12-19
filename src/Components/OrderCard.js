@@ -135,8 +135,8 @@ const OrderCard = (props) => {
         <View>
           <Text style={styles.orderText}>{strings.ORDER_TOTAL}</Text>
           <Text style={styles.totalPrice}>
-            {currencies?.primary_currency?.symbol}
-            {Number(item?.payable_amount).toFixed(2)}
+          
+            {Number(item?.payable_amount).toFixed(2)}{' '}{currencies?.primary_currency?.symbol}
           </Text>
         </View>
 

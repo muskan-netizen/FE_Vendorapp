@@ -645,8 +645,9 @@ const RoyoHome = (props) => {
                     {strings.TOTAL_REVENUE}
                   </Text>
                   <Text style={styles.font16Bold}>
-                    {currencies?.primary_currency?.symbol}
-                    {!!totalRevenue ? Number(totalRevenue).toFixed(2) : 0}
+                    
+                    {!!totalRevenue ? Number(totalRevenue).toFixed(2) : 0}{' '}{currencies?.primary_currency?.symbol}
+                  
                   </Text>
                 </View>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>

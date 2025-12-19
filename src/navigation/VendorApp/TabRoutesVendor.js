@@ -46,7 +46,7 @@ const TabRoutesVendor = ({barColor = colors.themeColor2}) => {
             <BottomTabBar
               {...props}
               style={{
-                height: moderateScaleVertical(70) + insets.bottom,
+                height: moderateScaleVertical(90) + insets.bottom,
                 paddingHorizontal: width > 500 ? 100 : 0,
               }}
               //   tabStyle={{backgroundColor: barColor,height: moderateScaleVertical(80) + insets.bottom,}}
@@ -66,7 +66,7 @@ const TabRoutesVendor = ({barColor = colors.themeColor2}) => {
         ) : (
           <BottomTabBar
             {...props}
-            style={{height: moderateScaleVertical(75)}}
+            style={{height: moderateScaleVertical(95)}}
           />
         );
       }}
@@ -77,7 +77,7 @@ const TabRoutesVendor = ({barColor = colors.themeColor2}) => {
           borderTopWidth: 0,
           backgroundColor: 'transparent',
           elevation: moderateScale(30),
-          height: insets.bottom + moderateScale(60),
+          height: insets.bottom + moderateScale(80),
           position: 'absolute',
           bottom: 0,
         },
@@ -86,6 +86,7 @@ const TabRoutesVendor = ({barColor = colors.themeColor2}) => {
           justifyContent: 'center',
           alignItems: 'center',
           paddingTop: moderateScale(8),
+          paddingBottom: moderateScale(8),
         },
         labelStyle: {
           fontSize: 14,

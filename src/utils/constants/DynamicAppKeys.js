@@ -46,8 +46,8 @@ const appIds = {
     android: 'com.bard.royoVendor',
   }),
   zoomi: Platform.select({
-    ios: 'com.orders.Zoomi',
-    android: 'com.orders.Zoomi',
+    ios: 'com.royovendor.zoomi',
+    android: 'com.royovendor.zoomi',
   }),
 };
 
