@@ -67,48 +67,55 @@ const RoyoOrderDetail = (props) => {
     isRejectResonModal,
     rejectedOrder,
   } = state;
-  const shareOptions = {
-    title: 'Share via',
-    message: 'some message',
-    url: 'some share url',
-    social: 'WHATSAPP',
-    whatsAppNumber: '917543875613',
-  };
-
   const fun = async () => {
     try {
-      // Check if WhatsApp is installed using Linking
-      const whatsappUrl = 'whatsapp://send';
-      const canOpen = await Linking.canOpenURL(whatsappUrl);
+      // Get customer phone number from orderInfo (like in reference file)
+      const vendorPhoneNumber = orderInfo?.user?.phone_number?.replace(/\s/g, '') || '';
+      const dialCode = orderInfo?.user?.dial_code || '';
       
-      if (!canOpen) {
+      if (!vendorPhoneNumber) {
         Alert.alert(
-          'WhatsApp Not Installed',
-          'Please make sure WhatsApp is installed on your device.',
+          'Error',
+          'Customer phone number not available.',
           [{ text: 'OK' }]
         );
         return;
       }
-
-      // If WhatsApp is installed, proceed with sharing
-      Share.shareSingle(shareOptions)
-        .then((res) => {
-          console.log(res, 'share response');
-          alert('successfully shared');
+      
+      // Construct WhatsApp URL (simple format like reference)
+      const url = `whatsapp://send?phone=${dialCode}${vendorPhoneNumber}`;
+      
+      // Try to open WhatsApp directly
+      Linking.openURL(url)
+        .then((data) => {
+          console.log('WhatsApp Opened successfully', data);
         })
-        .catch((err) => {
-          err && console.log(err, 'share response');
-          Alert.alert(
-            'Error',
-            'Sorry for inconvenience, we are unable to share. Please make sure WhatsApp is installed.',
-            [{ text: 'OK' }]
-          );
+        .catch((error) => {
+          console.log('WhatsApp open error:', error);
+          // Fallback: try with react-native-share
+          Share.shareSingle({
+            title: 'Share via',
+            message: '',
+            social: 'WHATSAPP',
+            whatsAppNumber: `${dialCode}${vendorPhoneNumber}`,
+          })
+            .then((res) => {
+              console.log('Share.shareSingle success:', res);
+            })
+            .catch((shareError) => {
+              console.log('Share.shareSingle failed:', shareError);
+              Alert.alert(
+                'Error',
+                'Make sure WhatsApp is installed on your device.',
+                [{ text: 'OK' }]
+              );
+            });
         });
     } catch (error) {
-      console.log(error, 'error checking WhatsApp');
+      console.log('Error in WhatsApp sharing:', error);
       Alert.alert(
         'Error',
-        'Please make sure WhatsApp is installed on your device.',
+        'Make sure WhatsApp is installed on your device.',
         [{ text: 'OK' }]
       );
     }
@@ -133,6 +140,8 @@ const RoyoOrderDetail = (props) => {
       })
       .then((res) => {
         console.log(res.data, '=====res >>>>>');
+        console.log('schedule_slot in res.data:', res?.data?.schedule_slot);
+        console.log('schedule_slot in data prop:', data?.schedule_slot);
         updateState({ isLoadingB: false });
         if (res?.data) {
           updateState({
@@ -324,6 +333,71 @@ const RoyoOrderDetail = (props) => {
             {/* {moment.utc(data?.date_time).local().format('DD-MMM-YYYY hh:mm:a')} */}
           </Text>
         </View>
+        {(!!data?.schedule_slot || !!orderInfo?.schedule_slot) && (
+          <View style={{ ...styles.orderNumberBox, zIndex: -1, marginTop: moderateScaleVertical(8) }}>
+            <Text style={[styles.orderNumber, { fontFamily: fontFamily.semiBold }]}>
+              {strings.SCHEDULE_FOR || strings.SCHEDULED_FOR || 'Schedule For'}:
+            </Text>
+            <Text style={[styles.orderNumber, { flex: 1, textAlign: 'right', fontFamily: fontFamily.medium, color: colors.themeColor2 }]}>
+              {(() => {
+                const slot = data?.schedule_slot || orderInfo?.schedule_slot;
+                
+                // If slot is an object with date and time properties
+                if (slot && typeof slot === 'object') {
+                  if (slot.date && slot.time) {
+                    // Format date if it's a valid date string
+                    let formattedDate = slot.date;
+                    if (moment(slot.date, 'DD-MM-YYYY', true).isValid()) {
+                      formattedDate = moment(slot.date, 'DD-MM-YYYY').format('DD MMM YYYY');
+                    } else if (moment(slot.date).isValid()) {
+                      formattedDate = moment(slot.date).format('DD MMM YYYY');
+                    }
+                    return `${formattedDate} (${slot.time})`;
+                  } else if (slot.slot_date && slot.slot_time) {
+                    let formattedDate = slot.slot_date;
+                    if (moment(slot.slot_date, 'DD-MM-YYYY', true).isValid()) {
+                      formattedDate = moment(slot.slot_date, 'DD-MM-YYYY').format('DD MMM YYYY');
+                    } else if (moment(slot.slot_date).isValid()) {
+                      formattedDate = moment(slot.slot_date).format('DD MMM YYYY');
+                    }
+                    return `${formattedDate} (${slot.slot_time})`;
+                  } else if (slot.start_time && slot.end_time) {
+                    return `(${slot.start_time} - ${slot.end_time})`;
+                  }
+                  // If it's an object, try to stringify it
+                  return JSON.stringify(slot);
+                }
+                
+                // If it's a string, try to parse and format it
+                if (typeof slot === 'string') {
+                  // Check if it contains date and time range (e.g., "23-12-2025 08:00 PM - 08:30 PM")
+                  const timeRangeMatch = slot.match(/(\d{2}-\d{2}-\d{4})\s+(\d{2}:\d{2}\s+[AP]M)\s*-\s*(\d{2}:\d{2}\s+[AP]M)/i);
+                  if (timeRangeMatch) {
+                    const [, dateStr, startTime, endTime] = timeRangeMatch;
+                    const formattedDate = moment(dateStr, 'DD-MM-YYYY').format('DD MMM YYYY');
+                    return `${formattedDate} (${startTime} - ${endTime})`;
+                  }
+                  
+                  // Check if it's just a date-time string
+                  if (moment(slot, 'DD-MM-YYYY HH:mm A', true).isValid()) {
+                    const formatted = moment(slot, 'DD-MM-YYYY HH:mm A');
+                    return `${formatted.format('DD MMM YYYY')} (${formatted.format('hh:mm A')})`;
+                  } else if (moment(slot, 'DD-MM-YYYY', true).isValid()) {
+                    return moment(slot, 'DD-MM-YYYY').format('DD MMM YYYY');
+                  } else if (moment(slot).isValid()) {
+                    const formatted = moment(slot);
+                    return `${formatted.format('DD MMM YYYY')} (${formatted.format('hh:mm A')})`;
+                  }
+                  
+                  // Return as is if can't parse
+                  return slot;
+                }
+                
+                return slot || '';
+              })()}
+            </Text>
+          </View>
+        )}
         <FlatList
           bounces={false}
           showsVerticalScrollIndicator={false}

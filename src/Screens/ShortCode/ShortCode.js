@@ -150,16 +150,28 @@ export default function ShortCode({route, navigation}) {
   };
 
   const initApiHit = async () => {
-    const res = await getItem('setPrimaryLanguage');
+    // Get selected language from Redux state or AsyncStorage
+    let selectedLanguageId = null;
+    
+    // First try to get from Redux state (most up-to-date)
+    if (languages?.primary_language?.id) {
+      selectedLanguageId = languages.primary_language.id;
+    } else {
+      // Fallback to AsyncStorage
+      const res = await getItem('setPrimaryLanguage');
+      if (res?.primary_language?.id) {
+        selectedLanguageId = res.primary_language.id;
+      }
+    }
 
     let header = {};
 
-    if (res?.primary_language?.id) {
+    if (selectedLanguageId) {
       header = {
         // code: 'afdb79be22d8',
         code: '2d98b5',
 
-        language: res?.primary_language?.id,
+        language: selectedLanguageId,
       };
     } else {
       header = {
@@ -277,12 +289,29 @@ export default function ShortCode({route, navigation}) {
     }
   };
 
-  const homeData = res => {
+  const homeData = async res => {
+    // Get selected language from Redux state or AsyncStorage, fallback to primary from API
+    let selectedLanguageId = null;
+    
+    // First try to get from Redux state (most up-to-date)
+    if (languages?.primary_language?.id) {
+      selectedLanguageId = languages.primary_language.id;
+    } else {
+      // Fallback to AsyncStorage
+      const savedLanguage = await getItem('setPrimaryLanguage');
+      if (savedLanguage?.primary_language?.id) {
+        selectedLanguageId = savedLanguage.primary_language.id;
+      } else {
+        // Final fallback to primary language from API response
+        selectedLanguageId = res?.languages?.find(x => x.is_primary)?.language_id;
+      }
+    }
+
     console.log(
       {
         code: res?.profile?.code,
         currency: res?.currencies?.find(x => x.is_primary).currency_id,
-        language: res?.languages?.find(x => x.is_primary).language_id,
+        language: selectedLanguageId,
       },
       'sjdfjdfsdfsdg>>',
     );
@@ -292,7 +321,7 @@ export default function ShortCode({route, navigation}) {
         {
           code: res?.profile?.code,
           currency: res?.currencies?.find(x => x.is_primary).currency_id,
-          language: res?.languages?.find(x => x.is_primary).language_id,
+          language: selectedLanguageId,
         },
         true,
       )
